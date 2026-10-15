@@ -5,7 +5,7 @@ Measure storefront visits and ecommerce activity with shop-specific GA4 configur
 | | |
 | --- | --- |
 | Module | `jooim_ga4_v2` |
-| Version | `1.00.00` |
+| Version | `1.01.00` |
 | Target platforms | PrestaShop 8.x and 9.x |
 | Author | JOO INTERNET MEDIA LTD |
 | License | [Joobox Module License 1.0](LICENSE), a custom MIT-derived license |
@@ -40,7 +40,11 @@ The installation ZIP contains a single `jooim_ga4_v2/` directory with `jooim_ga4
 
 Settings include analytics enablement, the GA4 Measurement ID and debug mode. Configuration changes require module-edit permission and access to the selected shop. Group-wide and all-shop configuration are not supported.
 
-The module does not include a cookie banner or automatically read another module's consent cookies. Your consent manager must supply the current state on every page and update it whenever consent changes.
+With `jooim_cookie_banner` 1.1.0 or newer enabled, integration is automatic: the banner owns Google defaults and updates, and this module reads its effective signals. Both initial consent and later decisions work regardless of script initialization order. An expected but missing banner API keeps tracking blocked; legacy flags cannot override the banner.
+
+The banner defaults to Basic mode. Its explicit Advanced setting enables restricted Google page and ecommerce measurement while analytics storage is denied. This module does not access sessionStorage or fetch cart snapshots before analytics consent. GPC/DNT still block its Google loader. When a GTM container is configured in the banner, this module publishes named events with `ecommerce` payloads instead of loading a second Google tag; configure GA4 tags and consent checks in GTM as described in the banner's GTM guide. Google Signals and advertising-personalization configuration remain disabled in this GA4 module; consent signals do not automatically enable those product features.
+
+Without the Joobox banner, connect an external CMP using the API below. The standalone adapter remains Basic-only; it requires an explicit grant and never manufactures consent.
 
 ```javascript
 // Before the module loads: provide the visitor's actual CMP decision.
@@ -59,7 +63,7 @@ if (window.jooboxGa4) {
 
 The example assumes the visitor has already granted analytics consent. Use `denied` when consent is absent or withdrawn; never grant consent merely because the module is enabled. Updates can also be dispatched as a `joobox:consent` custom event whose `detail` contains the same consent object.
 
-Before analytics consent, the module does not load the Google tag or request AJAX cart snapshots. After withdrawal, it blocks its own measurement events and updates Google consent settings. A Google tag already loaded cannot be unloaded, and the consent update may send a consent ping.
+In Basic mode, the module does not load the Google tag or request AJAX cart snapshots before analytics consent. Advanced mode changes Google tag loading only when explicitly enabled in the Joobox banner; cart snapshots still require consent. After withdrawal, it blocks its own measurement events and updates Google consent settings. A Google tag already loaded cannot be unloaded, and the consent update may send a consent ping.
 
 ## Ecommerce events
 
@@ -137,22 +141,22 @@ python3 tools/build.py
 The build creates:
 
 ```text
-dist/jooim_ga4_v2-v1.00.00.zip
-dist/jooim_ga4_v2-v1.00.00.zip.sha256
+dist/jooim_ga4_v2-v1.01.00.zip
+dist/jooim_ga4_v2-v1.01.00.zip.sha256
 ```
 
 Verify the checksum from the distribution directory:
 
 ```sh
 cd dist
-shasum -a 256 -c jooim_ga4_v2-v1.00.00.zip.sha256
+shasum -a 256 -c jooim_ga4_v2-v1.01.00.zip.sha256
 ```
 
 Full project documentation is maintained locally in `docs/`. The `docs/` and `dist/` directories are ignored by Git. Installation archives exclude documentation, Git metadata, tests and build tools.
 
 ### Validation status
 
-Version 1.00.00 passed 71 isolated PHP assertions, 16 JavaScriptCore assertions and PHP syntax checks for 15 files on PHP 8.4.23. XML parsing, archive integrity, reproducible packaging and SHA-256 checks also passed. Relevant APIs were compared with official PrestaShop and Google documentation. The tests use platform and browser doubles and do not establish full platform compatibility.
+Version 1.01.00 passed 71 isolated PHP assertions, 16 JavaScriptCore assertions and PHP syntax checks for 15 files on PHP 8.4.23. XML parsing, archive integrity, reproducible packaging and SHA-256 checks also passed. Relevant APIs were compared with official PrestaShop and Google documentation. The tests use platform and browser doubles and do not establish full platform compatibility.
 
 **Real PrestaShop 8/9 installation, multishop, theme, consent-manager and payment-flow testing, and GA4 DebugView validation remain pending.** PHPStan was not run because the required tooling and PrestaShop analysis environment were unavailable. Translations have not received native-speaker review.
 

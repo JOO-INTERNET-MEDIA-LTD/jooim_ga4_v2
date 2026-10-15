@@ -49,6 +49,8 @@ foreach (glob(__DIR__.'/../translations/*.json') as $file) {
 define('_PS_VERSION_', '9.0.0');
 #[AllowDynamicProperties]
 class Module {
+    public static $cmpEnabled = false;
+    public static function isEnabled($name) { return $name === 'jooim_cookie_banner' && self::$cmpEnabled; }
     public $context; public $active = true; public $_path = '/modules/jooim_ga4_v2/';
     public function __construct() { $this->context = $GLOBALS['context']; }
     public function install() { return true; }
@@ -125,6 +127,10 @@ check($data['params']['transaction_id']==='1-55' && strpos($smarty->values['joob
 Tools::$input=array();
 $GLOBALS['context']->customer->id=8;
 check($module->hookDisplayOrderConfirmation(array('order'=>$sameShopOrder))==='views/templates/hook/purchase.tpl', 'Owner purchase');
+Module::$cmpEnabled=true;
+$module->hookDisplayFooter(array());
+check(json_decode($smarty->values['joobox_ga4_config'],true)['cmpExpected']===true, 'Frontend knows active Joobox CMP is required');
+Module::$cmpEnabled=false;
 Configuration::$values[1]['JOOIM_GA4_ENABLED']=0;
 check($module->hookDisplayFooter(array())==='views/templates/hook/footer.tpl' && $smarty->values['joobox_ga4_config']==='', 'Attribution survives disabled analytics');
 echo 'PASS '.$count." assertions\n";

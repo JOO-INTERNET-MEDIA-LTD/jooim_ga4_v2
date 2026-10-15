@@ -6,7 +6,7 @@ import re
 import zipfile
 root = Path(__file__).resolve().parents[1]
 version = re.search(r"\$this->version = '([^']+)'", (root/'jooim_ga4_v2.php').read_text()).group(1)
-files = [root/p for p in ['jooim_ga4_v2.php','index.php','config.xml','logo.png','LICENSE']]
+files = [root/p for p in ['jooim_ga4_v2.php','index.php','config.xml','logo.png','LICENSE','README.md']]
 for directory in ['classes','controllers','views','translations']:
     files += [p for p in (root/directory).rglob('*') if p.is_file()]
 assert all(p.is_file() for p in files)

@@ -16,7 +16,7 @@ class Jooim_ga4_v2 extends Module
     {
         $this->name = 'jooim_ga4_v2';
         $this->tab = 'analytics_stats';
-        $this->version = '1.00.00';
+        $this->version = '1.01.00';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->need_instance = 0;
@@ -170,6 +170,7 @@ class Jooim_ga4_v2 extends Module
             }
             $this->context->smarty->assign('joobox_ga4_config', Ga4Payload::json(array(
                 'id' => $this->setting('MEASUREMENT_ID'), 'shop' => (int) $this->context->shop->id,
+                'cmpExpected' => Module::isEnabled('jooim_cookie_banner'),
                 'debug' => (bool) $this->setting('DEBUG'), 'cart' => $cart, 'events' => $events,
                 'endpoint' => $this->context->link->getModuleLink($this->name, 'cart', array(), true),
             )));
