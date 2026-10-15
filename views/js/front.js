@@ -14,8 +14,18 @@
   function cleanUrl(raw) {
     try { var url = new URL(raw); return url.origin + url.pathname; } catch (e) { return ''; }
   }
+  function cmp() { return window.JooboxConsent && window.JooboxConsent.version === '2.0' ? window.JooboxConsent : null; }
+  function advanced() { return !!cmp() && cmp().settings.mode === 'advanced' && !blocked; }
+  function viaGtm() { return !!cmp() && !!cmp().settings.gtm; }
+  function send(name, params) {
+    if (viaGtm()) {
+      window.dataLayer.push({ecommerce: null});
+      window.dataLayer.push({event: name, ecommerce: params});
+    }
+    else gtag('event', name, params);
+  }
   function emit(name, params) {
-    if (!consent || blocked || allowed.indexOf(name) < 0 || !params || !Array.isArray(params.items)) return;
+    if ((!consent && !advanced()) || blocked || allowed.indexOf(name) < 0 || !params || !Array.isArray(params.items)) return;
     // Whitelist ecommerce properties. Extensions cannot accidentally pass customer fields.
     var output = {currency: params.currency || cfg.cart.currency, items: params.items.slice(0, 200).map(function (item) {
       var result = {};
@@ -32,46 +42,51 @@
       if (!output.transaction_id) return;
       storageKey = 'joobox-ga4:' + cfg.shop + ':' + cfg.id + ':' + output.transaction_id;
       if (sent[storageKey]) return;
-      try { if (sessionStorage.getItem(storageKey)) return; } catch (e) {}
+      if (consent) { try { if (sessionStorage.getItem(storageKey)) return; } catch (e) {} }
     }
     output.send_to = cfg.id;
     output.debug_mode = cfg.debug;
     output.page_location = cleanUrl(window.location.href);
     output.page_referrer = cleanUrl(document.referrer);
     output.page_title = 'PrestaShop';
-    gtag('event', name, output);
+    send(name, output);
     if (storageKey) {
       sent[storageKey] = true;
-      try { sessionStorage.setItem(storageKey, '1'); } catch (e) {}
+      if (consent) { try { sessionStorage.setItem(storageKey, '1'); } catch (e) {} }
     }
   }
   function consentState(granted, ads) {
     return {analytics_storage: granted ? 'granted' : 'denied', ad_storage: ads ? 'granted' : 'denied', ad_user_data: ads ? 'granted' : 'denied', ad_personalization: ads ? 'granted' : 'denied'};
   }
   function setConsent(state) {
-    state = state || {};
+    if (cfg.cmpExpected && !cmp()) return;
+    state = cmp() ? cmp().googleState() : (state || {});
     var previousConsent = consent;
     consent = state.analytics_storage === 'granted' && !blocked;
     if (previousConsent !== consent) epoch += 1;
     var update = consentState(consent, false);
-    ['ad_storage', 'ad_user_data', 'ad_personalization'].forEach(function (key) { update[key] = consent && state[key] === 'granted' ? 'granted' : 'denied'; });
-    if (!loaded && consent) {
+    ['ad_storage', 'ad_user_data', 'ad_personalization'].forEach(function (key) { update[key] = !blocked && state[key] === 'granted' ? 'granted' : 'denied'; });
+    if (!loaded && (consent || advanced())) {
       loaded = true;
-      gtag('consent', 'default', consentState(false, false));
-      gtag('consent', 'update', update);
-      gtag('js', new Date());
-      gtag('config', cfg.id, {send_page_view: false, debug_mode: cfg.debug, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: cleanUrl(window.location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PrestaShop'});
-      var script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.id);
-      document.head.appendChild(script);
-    } else if (loaded) {
+      if (!cmp()) {
+        gtag('consent', 'default', consentState(false, false));
+        gtag('consent', 'update', update);
+      }
+      if (!viaGtm()) {
+        gtag('js', new Date());
+        gtag('config', cfg.id, {send_page_view: false, debug_mode: cfg.debug, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: cleanUrl(window.location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PrestaShop'});
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.id);
+        document.head.appendChild(script);
+      }
+    } else if (loaded && !cmp()) {
       gtag('consent', 'update', update);
     }
     if (consent && !previousConsent) syncCart(true);
-    if (consent && !pageSent) {
+    if ((consent || advanced()) && !pageSent) {
       pageSent = true;
-      gtag('event', 'page_view', {send_to: cfg.id, page_location: cleanUrl(window.location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PrestaShop', debug_mode: cfg.debug});
+      send('page_view', {send_to: cfg.id, page_location: cleanUrl(window.location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PrestaShop', debug_mode: cfg.debug});
       queue.forEach(function (event) { emit(event.name, event.params); });
       queue = [];
     }
@@ -82,6 +97,7 @@
     try { queue.push(JSON.parse(element.textContent)); } catch (e) {}
   });
   window.addEventListener('joobox:consent', function (event) { setConsent(event.detail); });
+  window.addEventListener('joobox:consent-ready', function () { setConsent(); });
   function itemKey(item) { return item.item_id + ':' + (item.item_variant || '0'); }
   function syncCart(baseline) {
     if (!consent) return;
@@ -111,5 +127,6 @@
     if (window.prestashop && typeof window.prestashop.on === 'function') window.prestashop.on('updatedCart', function () { syncCart(false); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindTheme); else bindTheme();
-  if (window.jooboxGa4Consent) setConsent(window.jooboxGa4Consent);
+  if (cmp()) setConsent();
+  else if (window.jooboxGa4Consent && !cfg.cmpExpected) setConsent(window.jooboxGa4Consent);
 }());
