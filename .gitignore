@@ -1,0 +1,7 @@
+/dist/
+/docs/
+/*.zip
+/vendor/
+/.phpstan-cache/
+.DS_Store
+.env*
