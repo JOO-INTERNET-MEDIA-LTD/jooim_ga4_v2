@@ -23,7 +23,7 @@ class Ga4ReleaseChecker
         $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         curl_close($curl);
         if ($ok && $status === 404) {
-            return array('checked_at' => $result['checked_at'], 'error' => false);
+            return array('checked_at' => $result['checked_at'], 'error' => false, 'status' => 'none');
         }
         if (!$ok || $status !== 200) {
             return $result;
@@ -42,6 +42,9 @@ class Ga4ReleaseChecker
         }
         // An automatic source archive does not constitute an installable module release.
         $expected = 'jooim_ga4_v2-v' . $match[1] . '.zip';
+        $assets = isset($data['assets']) && is_array($data['assets']) ? $data['assets'] : [];
+        $names = array_column($assets,'name');
+        if (!in_array($expected . '.sha256',$names,true)) return ['checked_at'=>$checkedAt,'error'=>true,'version'=>$match[1],'status'=>'source_only'];
         foreach (isset($data['assets']) && is_array($data['assets']) ? $data['assets'] : array() as $asset) {
             if (isset($asset['name']) && $asset['name'] === $expected) {
                 return array('checked_at' => $checkedAt, 'error' => false, 'version' => $match[1]);

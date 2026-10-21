@@ -69,5 +69,14 @@ function run(argv) {
   check(gtm.appended.length===0&&gtm.window.dataLayer.some(function(c){return c.event==='page_view';}),'GTM receives events without direct loader');
   var missing=environment({expected:true});missing.window.jooboxGa4.setConsent({analytics_storage:'granted'});
   check(missing.appended.length===0,'Missing active CMP fails closed');
+  var malformed=environment();malformed.window.jooboxGa4.setConsent({analytics_storage:'granted'});
+  malformed.window.JooboxConsent={version:'unsupported'};
+  var size=malformed.window.dataLayer.length;
+  malformed.window.jooboxGa4.event('view_item',{items:[]});
+  check(malformed.window.dataLayer.length===size,'Malformed authority blocks previously granted legacy integration immediately');
+  var custom=environment({cmp:{version:'2.0',settings:{mode:'basic',gtm:'',googleOwner:'ga4'},googleState:function(){return {analytics_storage:'granted'};}}});
+  check(custom.window.dataLayer.some(function(c){return c[0]==='consent'&&c[1]==='default';}),'Custom provider assigns Google defaults to GA4');
+  var conflict=environment({cmp:{version:'2.0',settings:{mode:'advanced',gtm:'',googleOwner:'joobox'},googleState:function(){return {analytics_storage:'denied'};},diagnostics:function(){return {conflict:true};}}});
+  check(conflict.appended.length===0,'Conflicting source cannot use Advanced exception');
   return 'PASS '+total+' JavaScriptCore assertions';
 }

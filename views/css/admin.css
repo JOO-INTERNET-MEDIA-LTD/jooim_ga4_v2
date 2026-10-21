@@ -1,4 +1,27 @@
-.joobox-ga4-support {border-top:4px solid #2273be!important;}
-.joobox-ga4-support h2 {font-weight:700;color:#153b5d;}
-.joobox-ga4-support p {max-width:960px;line-height:1.7;}
-.joobox-ga4-support .btn {margin:4px 8px 4px 0;}
+/* Joobox module configuration. All styles are scoped to this module. */
+.joobox-admin{--jb-ink:#123047;--jb-muted:#536b7d;--jb-accent:#008caf;max-width:1120px;color:var(--jb-ink)}
+.joobox-admin .panel{border:1px solid #dce5ec!important;border-radius:14px!important;padding:24px!important;margin-bottom:20px!important;box-shadow:0 4px 18px rgba(18,48,71,.045);background:#fff}
+.joobox-admin h2,.joobox-admin h3{font-weight:650!important;color:var(--jb-ink)!important;line-height:1.4!important;letter-spacing:normal!important;text-transform:none!important;background:transparent!important;border:0!important;height:auto!important;margin:0 0 14px!important;padding:0!important}
+.joobox-admin h2{font-size:22px!important;margin:0!important}.joobox-admin h3{font-size:17px!important}
+.joobox-admin p{line-height:1.65;color:var(--jb-muted);max-width:900px}.joobox-admin .jb-support{border-top:3px solid #00aecb!important}
+.joobox-admin .jb-support p{margin-bottom:18px}.joobox-admin .jb-updates{background:#f8fbfd}.joobox-admin .jb-updates>p{display:inline-block;vertical-align:top;margin:0 28px 12px 0}.joobox-admin .jb-updates>p:nth-of-type(n+4){display:block;margin-right:0}
+.joobox-admin .btn{box-sizing:border-box;line-height:20px;border-radius:8px;white-space:normal;font-weight:600;padding:10px 17px;min-height:42px}.joobox-admin .btn-primary{background:#087f9e!important;border-color:#087f9e!important;color:#fff!important}.joobox-admin .btn-primary:hover{background:#066982!important}.joobox-admin a:focus-visible,.joobox-admin button:focus-visible{outline:3px solid #00b6d5;outline-offset:3px}
+.joobox-admin .jb-heading{display:flex;align-items:center;gap:16px;margin-bottom:22px}.joobox-admin .jb-heading img{border-radius:12px;object-fit:cover;flex-shrink:0}.joobox-admin .jb-version{font-size:12px;color:var(--jb-muted);display:block;margin-top:4px}
+.joobox-admin .jb-description{margin-bottom:24px}.joobox-admin .jb-form{max-width:900px}
+.joobox-admin .jb-switches{display:grid;grid-template-columns:1fr 1fr;gap:16px}.joobox-admin .jb-switch-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px;background:#f4f8fb;border:1px solid #e0e9ef;border-radius:10px}.joobox-admin .jb-switch-row>label{margin:0;cursor:pointer;line-height:1.5}
+.joobox-admin .jb-switch{position:relative;display:inline-flex;width:46px;height:26px;flex:0 0 46px}.joobox-admin .jb-switch input[type=checkbox]{position:absolute!important;inset:0!important;width:46px!important;height:26px!important;opacity:0!important;margin:0!important;cursor:pointer;z-index:1;display:block!important}
+.joobox-admin .jb-switch-track{position:absolute;inset:0;border-radius:30px;background:#9aabb8;pointer-events:none;transition:background .15s}.joobox-admin .jb-switch-track:before{content:"";position:absolute;width:20px;height:20px;top:3px;left:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .15s}.joobox-admin .jb-switch input:checked+.jb-switch-track{background:#087f9e}.joobox-admin .jb-switch input:checked+.jb-switch-track:before{transform:translateX(20px)}.joobox-admin .jb-switch input:focus-visible+.jb-switch-track{outline:3px solid #00b6d5;outline-offset:3px}
+.joobox-admin .jb-consent{font-size:13px;margin:12px 0 26px}.joobox-admin .jb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;max-width:820px}
+.joobox-admin .jb-field label,.joobox-admin .jb-key>label{display:block;font-weight:600;margin:0 0 9px}.joobox-admin .form-control{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-height:44px!important;padding:10px 12px!important;background:#fff!important;border:1px solid #bccedb!important;border-radius:8px!important;color:var(--jb-ink)!important;font-size:14px!important;box-shadow:none!important}.joobox-admin .form-control:focus{border-color:#008caf!important;outline:2px solid #00b4d32b;outline-offset:1px}
+.joobox-admin .jb-key{margin-top:28px;max-width:680px}.joobox-admin .jb-key-status{display:inline-block;border-radius:20px;background:#e6f5ef;color:#166345;padding:5px 11px;font-size:12px;font-weight:600;margin-bottom:10px}.joobox-admin .jb-help{font-size:13px;margin:9px 0 0}.joobox-admin .jb-actions{border-top:1px solid #e2eaf0;margin-top:28px;padding-top:20px;display:flex;justify-content:flex-end}
+@media(max-width:700px){.joobox-admin .panel{padding:18px!important}.joobox-admin .jb-grid,.joobox-admin .jb-switches{grid-template-columns:1fr}.joobox-admin h2{font-size:19px!important}.joobox-admin .jb-heading{gap:12px}.joobox-admin .jb-support .btn{margin-bottom:8px}.joobox-admin .jb-actions .btn{width:100%}.joobox-admin .jb-updates>p{display:block;margin-right:0}}
+@media(prefers-reduced-motion:reduce){.joobox-admin .jb-switch-track,.joobox-admin .jb-switch-track:before{transition:none}}
+
+.joobox-admin .jb-field{min-width:0;margin-bottom:22px}.joobox-admin .jb-diagnostics{margin-top:28px;padding-top:20px;border-top:1px solid #e2eaf0}.joobox-admin dd{overflow-wrap:anywhere}.joobox-admin dt{font-weight:600}.joobox-admin input,.joobox-admin select,.joobox-admin textarea{max-width:100%;box-sizing:border-box}.joobox-admin .jb-grid{margin-top:22px}
+
+/* Shared accessible configuration tabs. */
+.joobox-admin .jb-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #dce5ec;margin:0 0 24px;padding:0}
+.joobox-admin .jb-tabs [role=tab]{appearance:none;box-shadow:none!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;background:transparent!important;color:#536b7d!important;padding:12px 18px;margin:0 0 -1px;min-height:44px;font:inherit;font-weight:600;line-height:1.4;cursor:pointer}
+.joobox-admin .jb-tabs [role=tab]:hover{color:#087f9e!important;border-bottom-color:#bccedb!important}
+.joobox-admin .jb-tabs [role=tab][aria-selected=true]{color:#087f9e!important;border-bottom-color:#087f9e!important}
+.joobox-admin [hidden]{display:none!important}

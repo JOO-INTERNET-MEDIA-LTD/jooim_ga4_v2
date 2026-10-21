@@ -33,7 +33,7 @@ for ($i=0; $i<201; ++$i) { $row=$products[0]; $row['id_product']=$i+1; $many[]=$
 check(count(Ga4Payload::cart($many, 'EUR')['items']) === 200, 'Google item limit');
 $merged = Ga4Payload::cart(array($products[0], $products[0]), 'EUR');
 check(count($merged['items']) === 1 && $merged['items'][0]['quantity'] === 4 && $merged['value'] === 41.0, 'Merge customized cart lines without losing quantity');
-$release = array('tag_name'=>'v1.01.00','draft'=>false,'prerelease'=>false,'assets'=>array(array('name'=>'jooim_ga4_v2-v1.01.00.zip')));
+$release = array('tag_name'=>'v1.01.00','draft'=>false,'prerelease'=>false,'assets'=>array(array('name'=>'jooim_ga4_v2-v1.01.00.zip'),array('name'=>'jooim_ga4_v2-v1.01.00.zip.sha256')));
 check(Ga4ReleaseChecker::parse(json_encode($release), 1)['version'] === '1.01.00', 'Installable release');
 $release['assets'] = array();
 check(Ga4ReleaseChecker::parse(json_encode($release), 1)['error'], 'Reject source-only release');
@@ -53,6 +53,7 @@ class Module {
     public static function isEnabled($name) { return $name === 'jooim_cookie_banner' && self::$cmpEnabled; }
     public $context; public $active = true; public $_path = '/modules/jooim_ga4_v2/';
     public function __construct() { $this->context = $GLOBALS['context']; }
+    public function getPermission($name) { return true; }
     public function install() { return true; }
     public function registerHook($name) { $GLOBALS['hooks'][] = $name; return true; }
     public function uninstall() { return true; }
@@ -67,10 +68,10 @@ class Configuration {
     public static function updateValue($key,$value,$html=false,$group=null,$shop=null) { self::$values[$shop][$key]=$value; return true; }
     public static function deleteByName($key) { foreach(self::$values as &$values) unset($values[$key]); return true; }
 }
-class Shop { const CONTEXT_SHOP=1; public static $scope=1; public static function getContext() { return self::$scope; } }
+class Shop { public static function isFeatureActive() { return true; } const CONTEXT_SHOP=1; public static $scope=1; public static function getContext() { return self::$scope; } }
 class Tools {
     public static $input=array();
-    public static function getValue($key) { return isset(self::$input[$key]) ? self::$input[$key] : false; }
+    public static function getValue($key, $default=false) { return isset(self::$input[$key]) ? self::$input[$key] : $default; }
     public static function isSubmit($key) { return isset(self::$input[$key]); }
     public static function getAdminTokenLite($controller) { return 'isolated-test-nonce'; }
 }
@@ -88,7 +89,7 @@ $controller = new class { public $php_self='index'; public function addCSS($path
 $link = new class { public function getAdminLink($name,$token,$route,$params) { return '/admin?configure=jooim_ga4_v2'; } public function getModuleLink($name,$controller,$params,$ssl) { return '/module/jooim_ga4_v2/cart'; } };
 $GLOBALS['context']=(object)array('shop'=>(object)array('id'=>1,'id_shop_group'=>1),'language'=>(object)array('locale'=>'sk-SK','iso_code'=>'sk'),'currency'=>(object)array('iso_code'=>'EUR'),'employee'=>$employee,'smarty'=>$smarty,'controller'=>$controller,'link'=>$link,'cart'=>null,'customer'=>(object)array('id'=>8));
 require __DIR__.'/../jooim_ga4_v2.php';
-$module=new Jooim_ga4_v2();
+$module=new class extends Jooim_ga4_v2 { protected function fetchRelease() { return ['checked_at'=>time(),'error'=>false]; } };
 check($module->install() && $GLOBALS['hooks']===array('displayFooter','displayOrderConfirmation'), 'Hook registration');
 check(!$module->enabled(), 'Disabled until configured');
 $_SERVER['REQUEST_METHOD']='POST';
@@ -132,5 +133,5 @@ $module->hookDisplayFooter(array());
 check(json_decode($smarty->values['joobox_ga4_config'],true)['cmpExpected']===true, 'Frontend knows active Joobox CMP is required');
 Module::$cmpEnabled=false;
 Configuration::$values[1]['JOOIM_GA4_ENABLED']=0;
-check($module->hookDisplayFooter(array())==='views/templates/hook/footer.tpl' && $smarty->values['joobox_ga4_config']==='', 'Attribution survives disabled analytics');
+check(strpos($module->hookDisplayFooter(array()), 'views/templates/hook/footer.tpl')!==false && $smarty->values['joobox_ga4_config']==='', 'Attribution survives disabled analytics');
 echo 'PASS '.$count." assertions\n";
