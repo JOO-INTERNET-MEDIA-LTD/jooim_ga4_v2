@@ -3,15 +3,19 @@
 from pathlib import Path
 import hashlib
 import re
+import sys
 import zipfile
 root = Path(__file__).resolve().parents[1]
 version = re.search(r"\$this->version = '([^']+)'", (root/'jooim_ga4_v2.php').read_text()).group(1)
 files = [root/p for p in ['jooim_ga4_v2.php','index.php','config.xml','logo.png','LICENSE','README.md']]
 for directory in ['classes','controllers','views','translations']:
-    files += [p for p in (root/directory).rglob('*') if p.is_file()]
+    for path in (root/directory).rglob('*'):
+        assert not path.is_symlink(), 'Symlinks cannot be packaged'
+        if path.is_file() and path.suffix in ['.php', '.tpl', '.js', '.css', '.json', '.xlf', '.svg', '.png'] and not any(part.startswith('.') for part in path.relative_to(root).parts):
+            files.append(path)
 assert all(p.is_file() for p in files)
-output = root/'dist'/('jooim_ga4_v2-v'+version+'.zip')
-output.parent.mkdir(exist_ok=True)
+output = root/'dist'/('audit-candidate' if '--candidate' in sys.argv else '')/('jooim_ga4_v2-v'+version+'.zip')
+output.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
     for path in sorted(files):
         entry = zipfile.ZipInfo('jooim_ga4_v2/'+path.relative_to(root).as_posix(), (2026,1,1,0,0,0))

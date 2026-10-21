@@ -5,3 +5,16 @@
 /.phpstan-cache/
 .DS_Store
 .env*
+
+/AGENTS.md
+/.idea/
+/.vscode/
+/.tools/
+*.log
+
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key

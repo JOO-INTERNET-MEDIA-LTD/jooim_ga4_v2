@@ -3,6 +3,8 @@
 if (!defined('_PS_VERSION_')) {
     exit;
 }
+require_once __DIR__ . '/classes/JooboxAdminUi.php';
+require_once __DIR__ . '/classes/JooboxTranslations.php';
 require_once __DIR__ . '/classes/Ga4Payload.php';
 require_once __DIR__ . '/classes/ReleaseChecker.php';
 
@@ -22,25 +24,11 @@ class Jooim_ga4_v2 extends Module
         $this->need_instance = 0;
         $this->ps_versions_compliancy = array('min' => '8.0.0', 'max' => '9.99.99');
         parent::__construct();
-        $this->displayName = 'Joobox GA4 v2';
-        $this->description = $this->text('description');
+        $this->displayName = $this->text('module_name');
+        $this->description = $this->text('module_description');
     }
 
-    public function text($key)
-    {
-        if ($this->catalog === null) {
-            $english = json_decode(file_get_contents(__DIR__ . '/translations/en.json'), true);
-            $locale = isset($this->context->language->locale) ? $this->context->language->locale : 'en';
-            $iso = isset($this->context->language->iso_code) ? $this->context->language->iso_code : 'en';
-            $locale = strtolower(str_replace('_', '-', $locale));
-            $file = __DIR__ . '/translations/' . preg_replace('/[^a-z-]/', '', $locale) . '.json';
-            if (!is_file($file)) {
-                $file = __DIR__ . '/translations/' . preg_replace('/[^a-z]/', '', $iso) . '.json';
-            }
-            $this->catalog = array_merge($english, is_file($file) ? (array) json_decode(file_get_contents($file), true) : array());
-        }
-        return isset($this->catalog[$key]) ? $this->catalog[$key] : $key;
-    }
+    public function text($key) { return JooboxModuleTranslations::text(__DIR__, $this->name, $this->context, $key); }
 
     public function install()
     {
@@ -51,7 +39,7 @@ class Jooim_ga4_v2 extends Module
 
     public function uninstall()
     {
-        foreach (array('ENABLED', 'MEASUREMENT_ID', 'DEBUG', 'RELEASE') as $key) {
+        foreach (array('ENABLED', 'MEASUREMENT_ID', 'DEBUG', 'RELEASE', 'CONSENT_SOURCE') as $key) {
             if (!Configuration::deleteByName(self::PREFIX . $key)) {
                 return false;
             }
@@ -74,29 +62,39 @@ class Jooim_ga4_v2 extends Module
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     }
 
+    public function isUsingNewTranslationSystem()
+    {
+        return true;
+    }
+
     public function getContent()
     {
         $this->context->controller->addCSS($this->_path . 'views/css/admin.css');
         $html = '';
-        $singleShop = Shop::getContext() === Shop::CONTEXT_SHOP;
+        $singleShop = !Shop::isFeatureActive() || Shop::getContext() === Shop::CONTEXT_SHOP;
+        if (!$singleShop) return $this->displayWarning($this->text('choose_shop'));
+        if (!$this->context->employee || !$this->context->employee->hasAuthOnShop((int) $this->context->shop->id)) return $this->displayError($this->text('forbidden'));
+        $values = ['enabled' => (bool) $this->setting('ENABLED'), 'debug' => (bool) $this->setting('DEBUG'), 'measurement_id' => $this->setting('MEASUREMENT_ID'), 'consent_source' => $this->setting('CONSENT_SOURCE') ?: 'auto'];
         $posted = isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST';
         if ($posted && (Tools::isSubmit('saveGa4') || Tools::isSubmit('checkGa4'))) {
             $token = Tools::getValue('ga4_token');
             $allowed = $singleShop && is_string($token)
                 && hash_equals(Tools::getAdminTokenLite('AdminModules'), $token)
-                && $this->context->employee && $this->context->employee->can('edit', 'AdminModules')
+                && $this->context->employee && $this->context->employee->can('edit', 'AdminModulesSf') && $this->getPermission('configure')
                 && $this->context->employee->hasAuthOnShop((int) $this->context->shop->id);
             if (!$allowed) {
-                $html .= $this->displayError($this->text('forbidden'));
+                return $this->displayError($this->text('forbidden'));
             } elseif (Tools::isSubmit('saveGa4')) {
                 $id = Tools::getValue('measurement_id');
                 $id = is_string($id) ? strtoupper(trim($id)) : '';
                 $enabled = Tools::getValue('enabled') === '1';
-                if (($id !== '' && !Ga4Payload::validMeasurementId($id)) || ($enabled && $id === '')) {
+                $source = Tools::getValue('consent_source', $values['consent_source']);
+                $values = ['enabled' => $enabled, 'debug' => Tools::getValue('debug') === '1', 'measurement_id' => $id, 'consent_source' => is_string($source) ? $source : 'auto'];
+                if (!JooboxModuleAdminUi::validSource($source) || ($id !== '' && !Ga4Payload::validMeasurementId($id)) || ($enabled && $id === '')) {
                     $html .= $this->displayError($this->text('invalid_id'));
                 } else {
                     $ok = true;
-                    foreach (array('MEASUREMENT_ID' => $id, 'ENABLED' => (int) $enabled, 'DEBUG' => (int) (Tools::getValue('debug') === '1')) as $key => $value) {
+                    foreach (array('CONSENT_SOURCE' => $source, 'MEASUREMENT_ID' => $id, 'ENABLED' => (int) $enabled, 'DEBUG' => (int) (Tools::getValue('debug') === '1')) as $key => $value) {
                         $ok = Configuration::updateValue(self::PREFIX . $key, $value, false, (int) $this->context->shop->id_shop_group, (int) $this->context->shop->id) && $ok;
                     }
                     $html .= $ok ? $this->displayConfirmation($this->text('saved')) : $this->displayError($this->text('failed'));
@@ -104,37 +102,30 @@ class Jooim_ga4_v2 extends Module
             } else {
                 $previous = json_decode((string) $this->setting('RELEASE'), true);
                 if (empty($previous['checked_at']) || time() - (int) $previous['checked_at'] >= 300) {
-                    $result = Ga4ReleaseChecker::check();
+                    $result = $this->fetchRelease();
                     Configuration::updateValue(self::PREFIX . 'RELEASE', json_encode($result), false, (int) $this->context->shop->id_shop_group, (int) $this->context->shop->id);
                 }
             }
         }
-        $html .= '<div class="panel joobox-ga4-support"><h2>Joobox GA4 v2</h2><p>' . $this->escape($this->text('support')) . '</p>'
-            . '<a class="btn btn-primary" href="https://joobox.eu/" target="_blank" rel="noopener noreferrer">' . $this->escape($this->text('support_button')) . '</a> '
-            . '<a class="btn btn-default" href="' . self::REPOSITORY . '" target="_blank" rel="noopener noreferrer">GitHub</a></div>';
-        if (!$singleShop) {
-            return $html . $this->displayWarning($this->text('choose_shop'));
+        $ui = new JooboxModuleAdminUi([$this, 'text']);
+        $release = (array) json_decode((string) $this->setting('RELEASE'), true);
+        if (empty($release['checked_at']) || (int) $release['checked_at'] < time() - 21600) {
+            $release = $this->fetchRelease();
+            Configuration::updateValue(self::PREFIX . 'RELEASE', json_encode($release), false, (int) $this->context->shop->id_shop_group, (int) $this->context->shop->id);
         }
-        $action = $this->context->link->getAdminLink('AdminModules', true, array(), array('configure' => $this->name));
-        $html .= '<form method="post" action="' . $this->escape($action) . '" class="panel"><h3>' . $this->escape($this->text('settings')) . '</h3>'
-            . '<input type="hidden" name="ga4_token" value="' . $this->escape(Tools::getAdminTokenLite('AdminModules')) . '">';
-        foreach (array('enabled' => 'ENABLED', 'debug' => 'DEBUG') as $field => $key) {
-            $html .= '<p><label><input type="checkbox" name="' . $field . '" value="1"' . ($this->setting($key) ? ' checked' : '') . '> ' . $this->escape($this->text($field)) . '</label></p>';
-        }
-        $html .= '<p><label>' . $this->escape($this->text('measurement_id')) . ' <input class="form-control" name="measurement_id" maxlength="32" placeholder="G-XXXXXXXXXX" value="' . $this->escape($this->setting('MEASUREMENT_ID')) . '"></label></p>'
-            . '<p>' . $this->escape($this->text('consent_help')) . '</p><button class="btn btn-primary" name="saveGa4" value="1">' . $this->escape($this->text('save')) . '</button>';
-        $release = json_decode((string) $this->setting('RELEASE'), true);
-        $status = empty($release['version']) ? 'unknown' : (version_compare($release['version'], $this->version, '>') ? 'available' : 'current');
-        if (!empty($release['error'])) {
-            $status = 'failed';
-        }
-        $html .= '<hr><h3>' . $this->escape($this->text('updates')) . '</h3>';
-        foreach (array('current_version' => $this->version, 'latest_version' => isset($release['version']) ? $release['version'] : '—', 'last_checked' => empty($release['checked_at']) ? '—' : gmdate('Y-m-d H:i:s', $release['checked_at']) . ' UTC', 'update_status' => $this->text($status)) as $key => $value) {
-            $html .= '<p><strong>' . $this->escape($this->text($key)) . ':</strong> ' . $this->escape($value) . '</p>';
-        }
-        return $html . '<p>' . $this->escape($this->text('zip_warning')) . '</p><button class="btn btn-default" name="checkGa4" value="1">' . $this->escape($this->text('check')) . '</button> '
-            . '<a class="btn btn-default" href="' . self::REPOSITORY . '/releases">' . $this->escape($this->text('releases')) . '</a></form>';
+        $status = ($release['status'] ?? '') === 'source_only' ? 'The release has no installation ZIP and SHA-256 assets.' : (!empty($release['error']) ? 'The update check is unavailable.' : (empty($release['version']) ? 'No published release is available.' : (version_compare($release['version'], $this->version, '>') ? 'A new module version is available.' : 'The module is up to date.')));
+        $token = $ui->token('ga4_token', Tools::getAdminTokenLite('AdminModules'));
+        $html .= '<link rel="stylesheet" href="' . $this->escape($this->_path . 'views/css/admin.css?v=' . substr(hash_file('sha256', __DIR__ . '/views/css/admin.css'), 0, 12)) . '"><div class="joobox-admin">' . $ui->support(self::REPOSITORY);
+        $html .= $ui->updates($this->version, $release['version'] ?? '', empty($release['checked_at']) ? '' : gmdate('Y-m-d H:i:s', (int) $release['checked_at']) . ' UTC', $status, $token, 'checkGa4');
+        $html .= '<section class="panel jb-settings" data-joo-tabs>' . $ui->heading('module_name', $this->version, $this->_path . 'logo.png') . $ui->tabs() . '<form method="post" class="jb-form">' . $token;
+        $html .= '<div class="jb-switches">' . $ui->toggle('enabled', 'Enable tracking', $values['enabled']) . $ui->toggle('debug', 'Debug / Test mode', $values['debug']) . '</div><div class="jb-grid">';
+        $html .= $ui->field('measurement_id', 'Measurement ID', $values['measurement_id'], 'text', [], 'Use the G- identifier of the selected shop.');
+        $html .= $ui->field('consent_source', 'Consent source', $values['consent_source'], 'select', JooboxModuleAdminUi::sourceOptions());
+        $html .= '</div>' . $ui->diagnostics(['Possible duplicate tracking' => JooboxModuleAdminUi::duplicateWarning('ga4'), 'GA4 Measurement ID' => Ga4Payload::validMeasurementId($this->setting('MEASUREMENT_ID')) ? 'Yes' : 'No', 'Consent source' => $values['consent_source'], 'Google signal owner' => Module::isEnabled('jooim_cookie_banner') ? 'GDPR Cookie Consent & Google Consent Mode v2' : 'Custom CMP adapter', 'Runtime readiness' => 'Verify on storefront', 'Remote acceptance' => 'Not verified']);
+        return $html . $ui->save('saveGa4') . '</form>' . $ui->appearanceInfo() . '</section></div><script src="' . $this->escape($this->_path.'views/js/admin.js?v='.substr(hash_file('sha256',__DIR__.'/views/js/admin.js'),0,12)) . '"></script>';
     }
+
+    protected function fetchRelease() { return Ga4ReleaseChecker::check(); }
 
     public function cartPayload()
     {
@@ -170,15 +161,15 @@ class Jooim_ga4_v2 extends Module
             }
             $this->context->smarty->assign('joobox_ga4_config', Ga4Payload::json(array(
                 'id' => $this->setting('MEASUREMENT_ID'), 'shop' => (int) $this->context->shop->id,
-                'cmpExpected' => Module::isEnabled('jooim_cookie_banner'),
+                'cmpExpected' => Module::isEnabled('jooim_cookie_banner') || (($this->setting('CONSENT_SOURCE') ?: 'auto') !== 'auto'),
                 'debug' => (bool) $this->setting('DEBUG'), 'cart' => $cart, 'events' => $events,
                 'endpoint' => $this->context->link->getModuleLink($this->name, 'cart', array(), true),
             )));
         } else {
             $this->context->smarty->assign('joobox_ga4_config', '');
         }
-        $this->context->smarty->assign(array('joobox_ga4_footer' => $this->text('footer'), 'joobox_ga4_js' => $this->_path . 'views/js/front.js?v=' . $this->version));
-        return $this->display(__FILE__, 'views/templates/hook/footer.tpl');
+        $this->context->smarty->assign(array('joobox_ga4_footer' => $this->text('footer'), 'joobox_ga4_js' => $this->_path . 'views/js/front.js?v=' . $this->version . '-' . substr(hash_file('sha256', __DIR__ . '/views/js/front.js'), 0, 12)));
+        return JooboxModuleAdminUi::provider($this->_path . 'views/js/consent-provider.js?v=' . substr(hash_file('sha256', __DIR__ . '/views/js/consent-provider.js'), 0, 12), $this->context->shop->id, $this->setting('CONSENT_SOURCE') ?: 'auto', Module::isEnabled('jooim_cookie_banner')) . $this->display(__FILE__, 'views/templates/hook/footer.tpl');
     }
 
     public function hookDisplayOrderConfirmation($params)
