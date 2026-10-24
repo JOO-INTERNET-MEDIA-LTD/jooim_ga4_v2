@@ -60,5 +60,22 @@ class JooimGa4V2TranslationSources
         $translator->trans('GDPR Cookie Consent & Google Consent Mode v2', [], 'Modules.Jooimga4v2.Admin');
         $translator->trans('Cookiebot', [], 'Modules.Jooimga4v2.Admin');
         $translator->trans('Custom CMP adapter', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Measurement', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Orders', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Advanced', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Product categories', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('No categories', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Default category', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Category hierarchy', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Order identifier', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Order ID', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Order reference', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Send orders from ID', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Enable User-ID', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Enhanced conversions for purchases', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('New orders only; zero means no limit. Changing identifiers can duplicate purchases.', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Invalid settings.', [], 'Modules.Jooimga4v2.Admin');
     }
 }

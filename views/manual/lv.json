@@ -1,0 +1,84 @@
+{
+  "language": "lv",
+  "title": "Rokasgrāmata",
+  "settings": "Iestatījumi",
+  "scope": "Reģionālajiem variantiem kopīga lietotāja rokasgrāmata; dzimtās valodas pārbaude nav veikta. Papildu izstrādātāju informācija angļu tehniskajā atsaucē.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Pārskats",
+      "text": "GA4 apmeklējumu un e-komercijas mērījumi pēc piekrišanas."
+    },
+    {
+      "id": "features",
+      "title": "Galvenās funkcijas",
+      "text": "Automātiski page_view, sākotnējais view_item, view_cart, begin_checkout, daudzuma izmaiņas un atļauts purchase. Sarakstiem, atlasei, piegādei/maksāšanai vajag adapterus; refund nav."
+    },
+    {
+      "id": "requirements",
+      "title": "Prasības",
+      "text": "Nepieciešams administrators, strādājošs veikals, JavaScript un tēmas āķi. Katru veikalu konfigurējiet atsevišķi."
+    },
+    {
+      "id": "platforms",
+      "title": "Atbalstītās versijas",
+      "text": "Mērķis: PrestaShop 8.x/9.x. Ar PHP 7.4 saderīga sintakse; izmantojiet konkrētā PrestaShop prasīto PHP un pārbaudiet instalāciju."
+    },
+    {
+      "id": "installation",
+      "title": "Instalēšana",
+      "text": "Veidojiet dublējumu un testējiet testa vidē. Lejupielādējiet instalācijas ZIP un SHA256 no GitHub laidiena pielikumiem, pārbaudiet summu un augšupielādējiet moduļu pārvaldniekā. Neizmantojiet automātisko Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigurācija",
+      "text": "Ievadiet GA4 Measurement ID G-…, atbilstošo avotu un izvēles Debug. Pasūtījumi: darījuma identitāte/minimālais ID. Papildu: kategorijas, izvēles User-ID/uzlabotie pirkumi; Google/GTM atsevišķi."
+    },
+    {
+      "id": "consent",
+      "title": "Piekrišanas integrācija",
+      "text": "Automātiski: iebūvētais JOObox vai nepārprotams Cookiebot. Basic bloķē nezināmu/noraidītu analītiku; skaidri izvēlēts Advanced ir ierobežots Google izņēmums. Reklāmas piekrišanas neatkarīgas; atsaukšana bloķē turpmākos neatļautos notikumus."
+    },
+    {
+      "id": "usage",
+      "title": "Lietošana",
+      "text": "Izmantojiet GA4 DebugView un diagnostiku. Grozs1→2 nosūta quantity 1; dubulti paziņojumi bez notikumu dublēšanas. Summas bez nodokļiem; purchase pēc atlaidēm bez piegādes/iepakošanas. scroll/user_engagement paliek Google automātiski. Labojums gaida tirgotāja DebugView pieņemšanu."
+    },
+    {
+      "id": "verification",
+      "title": "Testēšana un pārbaude",
+      "text": "Pārbaudiet nezināmu, noraidītu, dotu, atjaunotu un atsauktu piekrišanu; tīklu, glabāšanu, summas un veikalu izolāciju. Diagnostika nepierāda pieņemšanu piegādātāja pusē."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Problēmu novēršana",
+      "text": "Pārbaudiet veikalu, piekrišanas avotu, iestatījumus, āķus, CSP, reklāmu bloķētājus un kešatmiņu. Neuzspiediet piekrišanu un neizpaudiet atslēgas/klientu datus."
+    },
+    {
+      "id": "limitations",
+      "title": "Saderība un ierobežojumi",
+      "text": "Nav vispārējas juridiskas vai platformas sertifikācijas. Testējiet tēmu, kasi, optimizāciju, pārlūkus un vairākus veikalus. Nosūtītos datus nevar atsaukt; SDK tīrīšana atkarīga no piegādātāja."
+    },
+    {
+      "id": "faq",
+      "title": "Bieži jautājumi",
+      "text": "Nav mērījumu? Vispirms pārbaudiet īsto analītikas piekrišanu. Modulis nekonfigurē Google/Heureka kontus un automātiski nebloķē svešus skriptus."
+    },
+    {
+      "id": "updates",
+      "title": "Atjauninājumi",
+      "text": "Dublējiet, testējiet apstiprināto ZIP un atkārtojiet pieņemšanu. Versiju pārbaude automātiski neinstalē atjauninājumus."
+    },
+    {
+      "id": "license",
+      "title": "Licence",
+      "text": "Pielāgota MIT atvasināta licence, nevis standarta MIT. Katrā veikala kājenē saglabājiet redzamu klikšķināmu joobox.eu saiti; moduļi koplieto vienu saiti."
+    },
+    {
+      "id": "support",
+      "title": "Autors un atbalsts",
+      "text": "Bezmaksas GitHub modulis neietver individuālu tehnisko atbalstu. Instalēšana, konfigurācija, ražošanas testi, atjauninājumi un problēmu novēršana ir maksas Joobox PrestaShop Cloud pakalpojumi vai saskaņoti ar JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

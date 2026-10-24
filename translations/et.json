@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Paigaldatud versioon on ajakohane või uuem.",
   "Check GitHub": "Kontrolli GitHubi",
   "Release assets": "Väljalaske failid",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – e-kaubanduse jälgimine"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – e-kaubanduse jälgimine",
+  "Measurement": "Mõõtmine",
+  "Orders": "Tellimused",
+  "Advanced": "Täpsemad",
+  "Product categories": "Tootekategooriad",
+  "No categories": "Kategooriateta",
+  "Default category": "Vaikekategooria",
+  "Category hierarchy": "Kategooriate hierarhia",
+  "Order identifier": "Tellimuse identifikaator",
+  "Order ID": "Tellimuse ID",
+  "Order reference": "Tellimuse viide",
+  "Send orders from ID": "Saada tellimused alates ID-st",
+  "Enable User-ID": "Luba User-ID",
+  "Enhanced conversions for purchases": "Ostude täiustatud konversioonid",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Ainult uued tellimused; null tähendab piiranguta. Identifikaatorite muutmine võib oste dubleerida.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Väärtus ei sisalda makse, tarnet ega pakkimist ning arvestab allahindlusi. Maksud ja tarne saadetakse eraldi.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Valikulised identifikaatorid nõuavad analüütika ja reklaamiandmete nõusolekut. Täiustatud konversioonid nõuavad ka Google’i seadistust.",
+  "Invalid settings.": "Vigased seaded."
 }

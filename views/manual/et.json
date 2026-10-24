@@ -1,0 +1,84 @@
+{
+  "language": "et",
+  "title": "Juhend",
+  "settings": "Seaded",
+  "scope": "Piirkondlike variantide ühine kasutusjuhend; emakeelse kõneleja kontrolli pole tehtud. Täiendavad arendajadetailid on ingliskeelses tehnilises viites.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Ülevaade",
+      "text": "Nõusolekupõhine GA4 külastuste ja e-kaubanduse mõõtmine."
+    },
+    {
+      "id": "features",
+      "title": "Põhifunktsioonid",
+      "text": "Automaatsed page_view, esmane view_item, view_cart, begin_checkout, kogusevahed ja lubatud purchase. Loendid, valik, tarne/makse vajavad adaptereid; refund puudub."
+    },
+    {
+      "id": "requirements",
+      "title": "Nõuded",
+      "text": "Vajalikud on administraator, töötav pood, JavaScript ja teema hook’id. Seadistage iga pood eraldi."
+    },
+    {
+      "id": "platforms",
+      "title": "Toetatud versioonid",
+      "text": "Siht: PrestaShop 8.x/9.x. PHP 7.4-ga ühilduv süntaks; kasutage konkreetsele PrestaShopile sobivat PHP-d ja testige paigaldust."
+    },
+    {
+      "id": "installation",
+      "title": "Paigaldamine",
+      "text": "Varundage ja testige katsekeskkonnas. Laadige GitHubi väljalaske manustest paigaldus-ZIP ja SHA256, kontrollige räsi ning laadige moodulihaldurisse. Ärge kasutage automaatset Source code ZIP-i."
+    },
+    {
+      "id": "configuration",
+      "title": "Seadistamine",
+      "text": "Sisestage GA4 Measurement ID G-…, õige allikas ja valikuline Debug. Tellimused: tehingutunnus/minimaalne ID. Täpsemalt: kategooriad, valikuline User-ID/täiustatud ostud; Google/GTM seadistage eraldi."
+    },
+    {
+      "id": "consent",
+      "title": "Nõusoleku integreerimine",
+      "text": "Automaatne: kohalik JOObox või üheselt tuvastatud Cookiebot. Basic blokeerib tundmatu/keelatud analüütika; selgesõnaline Advanced on piiratud Google’i erand. Reklaaminõusolekud on sõltumatud; tagasivõtmine blokeerib tulevased lubamata sündmused."
+    },
+    {
+      "id": "usage",
+      "title": "Kasutamine",
+      "text": "Kasutage GA4 DebugView’d ja diagnostikat. Ostukorv1→2 saadab quantity 1; topeltteated ei tohi sündmusi dubleerida. Summad maksuta; purchase pärast allahindlusi ilma tarne/pakendita. scroll/user_engagement jäävad Google’i automaatseks. Parandus ootab kaupmehe DebugView vastuvõttu."
+    },
+    {
+      "id": "verification",
+      "title": "Testimine ja kontroll",
+      "text": "Testige tundmatut, keelatud, antud, taastatud ja tagasi võetud nõusolekut; võrku, salvestust, summasid ja poodide eraldamist. Diagnostika ei tõenda teenusepakkuja vastuvõttu."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Tõrkeotsing",
+      "text": "Kontrollige poodi, nõusolekuallikat, seadeid, hook’e, CSP-d, reklaamiblokeerijaid ja vahemälu. Ärge sundige nõusolekut ega jagage võtmeid/kliendiandmeid."
+    },
+    {
+      "id": "limitations",
+      "title": "Ühilduvus ja piirangud",
+      "text": "Üldine õigus- või platvormisertifikaat puudub. Testige teemat, kassat, optimeerimist, brausereid ja mitut poodi. Saadetud andmeid ei saa tagasi kutsuda; SDK puhastus sõltub teenusepakkujast."
+    },
+    {
+      "id": "faq",
+      "title": "Korduvad küsimused",
+      "text": "Mõõtmine puudub? Kontrollige esmalt tegelikku analüütikanõusolekut. Moodul ei seadista Google/Heureka kontosid ega blokeeri automaatselt võõraid skripte."
+    },
+    {
+      "id": "updates",
+      "title": "Uuendused",
+      "text": "Varundage, testige heakskiidetud ZIP-i ja korrake vastuvõtuteste. Versioonikontroll ei paigalda uuendusi automaatselt."
+    },
+    {
+      "id": "license",
+      "title": "Litsents",
+      "text": "Kohandatud MIT-põhine litsents, mitte tavaline MIT. Säilitage iga poe jaluses nähtav klõpsatav joobox.eu link; moodulid jagavad ühte linki."
+    },
+    {
+      "id": "support",
+      "title": "Autor ja tugi",
+      "text": "Tasuta GitHubi moodul ei sisalda individuaalset tehnilist tuge. Paigaldus, seadistus, tootmistestid, uuendused ja tõrkeotsing on tasulised Joobox PrestaShop Cloudi teenused või kokku lepitud JOO INTERNET MEDIA LTD-ga."
+    }
+  ]
+}

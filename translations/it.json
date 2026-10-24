@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "La versione installata è aggiornata o più recente.",
   "Check GitHub": "Controlla GitHub",
   "Release assets": "File della versione",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – monitoraggio e-commerce"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – monitoraggio e-commerce",
+  "Measurement": "Misurazione",
+  "Orders": "Ordini",
+  "Advanced": "Avanzate",
+  "Product categories": "Categorie di prodotti",
+  "No categories": "Nessuna categoria",
+  "Default category": "Categoria predefinita",
+  "Category hierarchy": "Gerarchia delle categorie",
+  "Order identifier": "Identificativo ordine",
+  "Order ID": "ID ordine",
+  "Order reference": "Riferimento ordine",
+  "Send orders from ID": "Invia ordini a partire da questo ID",
+  "Enable User-ID": "Abilita User-ID",
+  "Enhanced conversions for purchases": "Conversioni avanzate degli acquisti",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Solo nuovi ordini; zero significa nessun limite. Cambiare gli identificativi può duplicare gli acquisti.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Il valore esclude imposte, spedizione e confezione e sottrae gli sconti. Imposte e spedizione sono inviate separatamente.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Gli identificativi facoltativi richiedono consenso per analisi e dati pubblicitari. Le conversioni avanzate richiedono anche la configurazione Google.",
+  "Invalid settings.": "Impostazioni non valide."
 }

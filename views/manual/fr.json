@@ -1,0 +1,84 @@
+{
+  "language": "fr",
+  "title": "Manuel",
+  "settings": "Paramètres",
+  "scope": "Guide utilisateur. Les variantes régionales partagent cette traduction; aucune révision par un locuteur natif. La référence technique anglaise fournit les détails supplémentaires destinés aux développeurs.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Présentation",
+      "text": "Mesure GA4 des visites et du commerce électronique selon le consentement."
+    },
+    {
+      "id": "features",
+      "title": "Fonctionnalités",
+      "text": "page_view, view_item initial, view_cart, begin_checkout, écarts de quantité et purchase autorisé automatiques. Listes, sélection, livraison/paiement nécessitent des adaptateurs; refund absent."
+    },
+    {
+      "id": "requirements",
+      "title": "Prérequis",
+      "text": "Accès administrateur, boutique opérationnelle, JavaScript et hooks du thème requis. Configurez chaque boutique séparément."
+    },
+    {
+      "id": "platforms",
+      "title": "Versions prises en charge",
+      "text": "Cible: PrestaShop 8.x/9.x. Syntaxe compatible PHP 7.4; respectez la version PHP exigée par votre PrestaShop et testez l’installation."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Sauvegardez et testez en préproduction. Téléchargez le ZIP d’installation et SHA256 des pièces jointes GitHub, vérifiez la somme et importez via le gestionnaire de modules. N’utilisez pas le Source code ZIP automatique."
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration",
+      "text": "Saisissez GA4 Measurement ID G-…, la source correspondante et éventuellement Debug. Commandes: identifiant de transaction/ID minimal. Avancé: catégories, User-ID et achats enrichis facultatifs; configurez Google/GTM séparément."
+    },
+    {
+      "id": "consent",
+      "title": "Intégration du consentement",
+      "text": "Sélection automatique: JOObox natif ou Cookiebot non ambigu. Basic bloque l’analyse inconnue/refusée; Advanced explicite est une exception Google limitée. Les consentements publicitaires sont indépendants; le retrait bloque les futurs événements non autorisés."
+    },
+    {
+      "id": "usage",
+      "title": "Utilisation",
+      "text": "Utilisez GA4 DebugView et le diagnostic. Panier1→2 envoie quantity 1; pas de doublons entre notifications. Valeurs hors taxes; purchase après remises sans livraison/emballage. scroll/user_engagement restent automatiques Google. Le correctif panier attend la validation du marchand dans DebugView."
+    },
+    {
+      "id": "verification",
+      "title": "Tests et vérification",
+      "text": "Testez les consentements inconnu, refusé, accordé, restauré et retiré; vérifiez réseau, stockage, montants et séparation des boutiques. Le diagnostic ne prouve pas la réception du fournisseur."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Dépannage",
+      "text": "Vérifiez boutique, source du consentement, réglages, hooks, CSP, bloqueurs et cache. Ne forcez pas le consentement et ne partagez ni clés ni données clients."
+    },
+    {
+      "id": "limitations",
+      "title": "Compatibilité et limites",
+      "text": "Aucune certification juridique ou plateforme générale. Testez thème, paiement, optimisation, navigateurs et multiboutique. Les données envoyées ne peuvent être rappelées; le nettoyage du SDK dépend du fournisseur."
+    },
+    {
+      "id": "faq",
+      "title": "Questions fréquentes",
+      "text": "Aucune mesure? Vérifiez d’abord le consentement analytique réel. Le module ne configure pas les comptes Google/Heureka et ne bloque pas automatiquement les scripts tiers."
+    },
+    {
+      "id": "updates",
+      "title": "Mises à jour",
+      "text": "Sauvegardez, testez le ZIP validé et répétez la recette. La vérification des versions n’installe pas automatiquement les mises à jour."
+    },
+    {
+      "id": "license",
+      "title": "Licence",
+      "text": "Licence personnalisée dérivée de MIT, pas la licence MIT standard. Conservez le lien joobox.eu visible et cliquable en pied de chaque boutique; les modules partagent un seul lien."
+    },
+    {
+      "id": "support",
+      "title": "Auteur et assistance",
+      "text": "Ce module GitHub gratuit ne comprend pas d’assistance technique individuelle. Installation, configuration, tests en production, mises à jour et dépannage relèvent des services payants Joobox PrestaShop Cloud ou convenus expressément avec JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

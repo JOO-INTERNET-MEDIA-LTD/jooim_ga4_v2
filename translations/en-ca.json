@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "The installed version is current or newer.",
   "Check GitHub": "Check GitHub",
   "Release assets": "Release assets",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – Ecommerce Tracking"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – Ecommerce Tracking",
+  "Measurement": "Measurement",
+  "Orders": "Orders",
+  "Advanced": "Advanced",
+  "Product categories": "Product categories",
+  "No categories": "No categories",
+  "Default category": "Default category",
+  "Category hierarchy": "Category hierarchy",
+  "Order identifier": "Order identifier",
+  "Order ID": "Order ID",
+  "Order reference": "Order reference",
+  "Send orders from ID": "Send orders from ID",
+  "Enable User-ID": "Enable User-ID",
+  "Enhanced conversions for purchases": "Enhanced conversions for purchases",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "New orders only; zero means no limit. Changing identifiers can duplicate purchases.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.",
+  "Invalid settings.": "Invalid settings."
 }

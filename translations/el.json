@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Η εγκατεστημένη έκδοση είναι τρέχουσα ή νεότερη.",
   "Check GitHub": "Έλεγχος GitHub",
   "Release assets": "Αρχεία έκδοσης",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – παρακολούθηση ηλεκτρονικού εμπορίου"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – παρακολούθηση ηλεκτρονικού εμπορίου",
+  "Measurement": "Μέτρηση",
+  "Orders": "Παραγγελίες",
+  "Advanced": "Για προχωρημένους",
+  "Product categories": "Κατηγορίες προϊόντων",
+  "No categories": "Χωρίς κατηγορίες",
+  "Default category": "Προεπιλεγμένη κατηγορία",
+  "Category hierarchy": "Ιεραρχία κατηγοριών",
+  "Order identifier": "Αναγνωριστικό παραγγελίας",
+  "Order ID": "ID παραγγελίας",
+  "Order reference": "Αναφορά παραγγελίας",
+  "Send orders from ID": "Αποστολή παραγγελιών από ID",
+  "Enable User-ID": "Ενεργοποίηση User-ID",
+  "Enhanced conversions for purchases": "Βελτιωμένες μετατροπές αγορών",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Μόνο νέες παραγγελίες· μηδέν σημαίνει χωρίς όριο. Η αλλαγή αναγνωριστικών μπορεί να διπλασιάσει αγορές.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Η αξία εξαιρεί φόρους, μεταφορικά και συσκευασία και αφαιρεί εκπτώσεις. Φόροι και μεταφορικά αποστέλλονται χωριστά.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Τα προαιρετικά αναγνωριστικά απαιτούν συγκατάθεση για αναλύσεις και διαφημιστικά δεδομένα. Οι βελτιωμένες μετατροπές απαιτούν και ρύθμιση Google.",
+  "Invalid settings.": "Μη έγκυρες ρυθμίσεις."
 }

@@ -1,0 +1,84 @@
+{
+  "language": "da",
+  "title": "Vejledning",
+  "settings": "Indstillinger",
+  "scope": "Brugervejledning fælles for regionale varianter; ingen modersmålsrevision. Flere udviklerdetaljer findes i den engelske tekniske reference.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Oversigt",
+      "text": "Samtykkestyret GA4-besøgs- og e-handelsmåling."
+    },
+    {
+      "id": "features",
+      "title": "Vigtigste funktioner",
+      "text": "Automatisk page_view, første view_item, view_cart, begin_checkout, antalændringer og autoriseret purchase. Lister, valg, fragt/betaling kræver adaptere; refund mangler."
+    },
+    {
+      "id": "requirements",
+      "title": "Krav",
+      "text": "Kræver administrator, fungerende butik, JavaScript og tema-hooks. Konfigurer hver butik separat."
+    },
+    {
+      "id": "platforms",
+      "title": "Understøttede versioner",
+      "text": "Mål: PrestaShop 8.x/9.x. PHP 7.4-kompatibel syntaks; brug PHP-versionen til din PrestaShop og test installationen."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Sikkerhedskopiér og test i staging. Hent installations-ZIP og SHA256 fra GitHub-releasebilag, kontrollér hash og upload via moduladministrationen. Brug ikke automatisk Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfiguration",
+      "text": "Indtast GA4 Measurement ID G-…, korrekt kilde og valgfri Debug. Ordrer: transaktionsidentitet/minimum-ID. Avanceret: kategorier, valgfri User-ID/udvidede køb; indstil Google/GTM separat."
+    },
+    {
+      "id": "consent",
+      "title": "Samtykkeintegration",
+      "text": "Automatisk: indbygget JOObox eller entydig Cookiebot. Basic blokerer ukendt/afvist analyse; udtrykkeligt Advanced er begrænset Google-undtagelse. Reklamesamtykker er uafhængige; tilbagekaldelse blokerer fremtidige uautoriserede hændelser."
+    },
+    {
+      "id": "usage",
+      "title": "Brug",
+      "text": "Brug GA4 DebugView og diagnostik. Kurv1→2 sender quantity 1; dobbelte beskeder må ikke duplikere hændelser. Beløb uden moms; purchase efter rabat uden fragt/indpakning. scroll/user_engagement er fortsat automatiske Google-hændelser. Kurverettelsen afventer forhandlerens DebugView-accept."
+    },
+    {
+      "id": "verification",
+      "title": "Test og kontrol",
+      "text": "Test ukendt, afvist, givet, gendannet og tilbagekaldt samtykke; netværk, lager, beløb og butiksadskillelse. Diagnostik beviser ikke leverandørmodtagelse."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Fejlfinding",
+      "text": "Kontrollér butik, samtykkekilde, indstillinger, hooks, CSP, reklameblokering og cache. Tving ikke samtykke; del ikke nøgler/kundedata."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilitet og begrænsninger",
+      "text": "Ingen generel juridisk eller platformcertificering. Test tema, checkout, optimering, browsere og multibutik. Sendte data kan ikke tilbagekaldes; SDK-oprydning afhænger af leverandøren."
+    },
+    {
+      "id": "faq",
+      "title": "Ofte stillede spørgsmål",
+      "text": "Ingen måling? Kontrollér først det faktiske analysesamtykke. Modulet konfigurerer ikke Google/Heureka-konti og blokerer ikke andre scripts automatisk."
+    },
+    {
+      "id": "updates",
+      "title": "Opdateringer",
+      "text": "Sikkerhedskopiér, test den godkendte ZIP og gentag accept. Versionskontrol installerer ikke opdateringer automatisk."
+    },
+    {
+      "id": "license",
+      "title": "Licens",
+      "text": "Egen MIT-afledt licens, ikke standard-MIT. Bevar et synligt klikbart joobox.eu-link i hver butiks sidefod; moduler deler ét link."
+    },
+    {
+      "id": "support",
+      "title": "Forfatter og support",
+      "text": "Dette gratis GitHub-modul har ingen individuel teknisk support. Installation, konfiguration, produktionstest, opdateringer og fejlfinding er betalte Joobox PrestaShop Cloud-tjenester eller aftalt med JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

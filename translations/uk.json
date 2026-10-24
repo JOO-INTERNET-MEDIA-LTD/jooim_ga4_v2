@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Встановлена версія актуальна або новіша.",
   "Check GitHub": "Перевірити GitHub",
   "Release assets": "Файли випуску",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – відстеження електронної торгівлі"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – відстеження електронної торгівлі",
+  "Measurement": "Вимірювання",
+  "Orders": "Замовлення",
+  "Advanced": "Розширені",
+  "Product categories": "Категорії товарів",
+  "No categories": "Без категорій",
+  "Default category": "Типова категорія",
+  "Category hierarchy": "Ієрархія категорій",
+  "Order identifier": "Ідентифікатор замовлення",
+  "Order ID": "ID замовлення",
+  "Order reference": "Номер замовлення",
+  "Send orders from ID": "Надсилати замовлення починаючи з ID",
+  "Enable User-ID": "Увімкнути User-ID",
+  "Enhanced conversions for purchases": "Розширені конверсії покупок",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Лише нові замовлення; нуль означає без обмежень. Зміна ідентифікаторів може дублювати покупки.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Сума не включає податки, доставку та пакування і враховує знижки. Податки й доставка надсилаються окремо.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Необов’язкові ідентифікатори потребують згоди на аналітику та рекламні дані. Розширені конверсії також потребують налаштування Google.",
+  "Invalid settings.": "Некоректні налаштування."
 }

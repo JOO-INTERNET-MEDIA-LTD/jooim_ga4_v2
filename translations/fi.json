@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Asennettu versio on nykyinen tai uudempi.",
   "Check GitHub": "Tarkista GitHub",
   "Release assets": "Julkaisutiedostot",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – verkkokaupan seuranta"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – verkkokaupan seuranta",
+  "Measurement": "Mittaus",
+  "Orders": "Tilaukset",
+  "Advanced": "Lisäasetukset",
+  "Product categories": "Tuoteluokat",
+  "No categories": "Ei luokkia",
+  "Default category": "Oletusluokka",
+  "Category hierarchy": "Luokkahierarkia",
+  "Order identifier": "Tilauksen tunniste",
+  "Order ID": "Tilaustunnus",
+  "Order reference": "Tilausviite",
+  "Send orders from ID": "Lähetä tilaukset tunnuksesta alkaen",
+  "Enable User-ID": "Ota User-ID käyttöön",
+  "Enhanced conversions for purchases": "Ostojen tehostetut konversiot",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Vain uudet tilaukset; nolla tarkoittaa rajatonta. Tunnisteiden muuttaminen voi monistaa ostot.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Arvo ei sisällä veroja, toimitusta eikä paketointia, ja alennukset vähennetään. Verot ja toimitus lähetetään erikseen.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Valinnaiset tunnisteet edellyttävät suostumusta analytiikkaan ja mainonnan käyttäjätietoihin. Tehostetut konversiot edellyttävät myös Googlen määritystä.",
+  "Invalid settings.": "Virheelliset asetukset."
 }

@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Installert versjon er gjeldende eller nyere.",
   "Check GitHub": "Sjekk GitHub",
   "Release assets": "Utgivelsesfiler",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – netthandelssporing"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – netthandelssporing",
+  "Measurement": "Måling",
+  "Orders": "Bestillinger",
+  "Advanced": "Avansert",
+  "Product categories": "Produktkategorier",
+  "No categories": "Ingen kategorier",
+  "Default category": "Standardkategori",
+  "Category hierarchy": "Kategorihierarki",
+  "Order identifier": "Bestillingsidentifikator",
+  "Order ID": "Bestillings-ID",
+  "Order reference": "Bestillingsreferanse",
+  "Send orders from ID": "Send bestillinger fra ID",
+  "Enable User-ID": "Aktiver User-ID",
+  "Enhanced conversions for purchases": "Forbedrede konverteringer for kjøp",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Bare nye bestillinger; null betyr ingen grense. Endrede identifikatorer kan duplisere kjøp.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Verdien utelater avgifter, frakt og innpakning og trekker fra rabatter. Avgifter og frakt sendes separat.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Valgfrie identifikatorer krever samtykke til analyse og annonsedata. Forbedrede konverteringer krever også Google-konfigurasjon.",
+  "Invalid settings.": "Ugyldige innstillinger."
 }

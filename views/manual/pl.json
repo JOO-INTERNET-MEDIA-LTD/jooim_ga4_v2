@@ -1,0 +1,84 @@
+{
+  "language": "pl",
+  "title": "Instrukcja",
+  "settings": "Ustawienia",
+  "scope": "Instrukcja użytkownika. Warianty regionalne współdzielą tłumaczenie; nie przeprowadzono weryfikacji przez rodzimego użytkownika języka. Dodatkowe szczegóły techniczne są po angielsku.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Przegląd",
+      "text": "Pomiar wizyt i e-commerce GA4 zależny od zgody."
+    },
+    {
+      "id": "features",
+      "title": "Główne funkcje",
+      "text": "Automatyczne page_view, początkowe view_item, view_cart, begin_checkout, różnice ilości i autoryzowany purchase. Listy, wybór, dostawa/płatność wymagają adapterów; refund niezaimplementowany."
+    },
+    {
+      "id": "requirements",
+      "title": "Wymagania",
+      "text": "Wymagane: administrator, działający sklep, JavaScript i hooki motywu. Każdy sklep konfiguruj osobno."
+    },
+    {
+      "id": "platforms",
+      "title": "Obsługiwane wersje",
+      "text": "Cel: PrestaShop 8.x/9.x. Składnia zgodna z PHP 7.4; użyj PHP wymaganego przez konkretną wersję PrestaShop i przetestuj instalację."
+    },
+    {
+      "id": "installation",
+      "title": "Instalacja",
+      "text": "Wykonaj kopię i testuj poza produkcją. Pobierz instalacyjny ZIP i SHA256 z załączników wydania GitHub, sprawdź sumę i wgraj przez menedżera modułów. Nie instaluj automatycznego Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfiguracja",
+      "text": "Wpisz GA4 Measurement ID G-…, zgodne źródło i opcjonalny Debug. Zamówienia: identyfikator transakcji/minimalne ID. Zaawansowane: kategorie, opcjonalne User-ID i rozszerzone zakupy; Google/GTM ustaw osobno."
+    },
+    {
+      "id": "consent",
+      "title": "Integracja zgody",
+      "text": "Automatyka używa natywnego JOObox lub jednoznacznego Cookiebot. Basic blokuje nieznaną/odrzuconą analitykę; jawny Advanced jest ograniczonym wyjątkiem Google. Zgody reklamowe są niezależne; wycofanie blokuje przyszłe niedozwolone zdarzenia."
+    },
+    {
+      "id": "usage",
+      "title": "Użytkowanie",
+      "text": "Użyj GA4 DebugView i diagnostyki. Koszyk1→2 wysyła quantity 1; podwójne powiadomienia bez duplikatów. Wartości netto; purchase po rabatach bez dostawy/pakowania. scroll/user_engagement zbiera Google. Poprawka koszyka wymaga odbioru sprzedawcy w DebugView."
+    },
+    {
+      "id": "verification",
+      "title": "Testy i weryfikacja",
+      "text": "Sprawdź zgodę nieznaną, odmowę, akceptację, przywrócenie i wycofanie; sieć, pamięć, kwoty i rozdzielenie sklepów. Diagnostyka nie dowodzi przyjęcia przez dostawcę."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Rozwiązywanie problemów",
+      "text": "Sprawdź sklep, źródło zgody, ustawienia, hooki, CSP, blokery i cache. Nie wymuszaj zgody ani nie ujawniaj kluczy lub danych klientów."
+    },
+    {
+      "id": "limitations",
+      "title": "Zgodność i ograniczenia",
+      "text": "Brak ogólnej certyfikacji prawnej lub platformowej. Sprawdź motyw, kasę, optymalizacje, przeglądarki i multisklep. Wysłanych danych nie można cofnąć; usuwanie danych SDK zależy od dostawcy."
+    },
+    {
+      "id": "faq",
+      "title": "Częste pytania",
+      "text": "Brak pomiaru? Najpierw sprawdź rzeczywistą zgodę analityczną. Moduł nie konfiguruje kont Google/Heureka ani automatycznie nie blokuje obcych skryptów."
+    },
+    {
+      "id": "updates",
+      "title": "Aktualizacje",
+      "text": "Wykonaj kopię, przetestuj zatwierdzony ZIP i powtórz odbiór. Kontrola wersji nie instaluje aktualizacji automatycznie."
+    },
+    {
+      "id": "license",
+      "title": "Licencja",
+      "text": "Licencja własna oparta na MIT, nie standardowa MIT. Zachowaj widoczny klikalny odnośnik joobox.eu w stopce każdego sklepu; moduły współdzielą jeden odnośnik."
+    },
+    {
+      "id": "support",
+      "title": "Autor i wsparcie",
+      "text": "Bezpłatny moduł GitHub nie obejmuje indywidualnej pomocy technicznej. Instalacja, konfiguracja, testy produkcyjne, aktualizacje i naprawy to płatne usługi Joobox PrestaShop Cloud lub uzgodnione z JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "language": "fi",
+  "title": "Käyttöohje",
+  "settings": "Asetukset",
+  "scope": "Aluevarianttien yhteinen käyttöopas; ei äidinkielisen tarkistusta. Englanninkielinen tekninen viite sisältää kehittäjien lisätiedot.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Yleiskuva",
+      "text": "Suostumukseen perustuva GA4-käyntien ja verkkokaupan mittaus."
+    },
+    {
+      "id": "features",
+      "title": "Pääominaisuudet",
+      "text": "Automaattiset page_view, ensimmäinen view_item, view_cart, begin_checkout, määräerot ja valtuutettu purchase. Listat, valinta, toimitus/maksu tarvitsevat sovittimet; refund puuttuu."
+    },
+    {
+      "id": "requirements",
+      "title": "Vaatimukset",
+      "text": "Tarvitaan ylläpitäjä, toimiva kauppa, JavaScript ja teeman hookit. Määritä kukin kauppa erikseen."
+    },
+    {
+      "id": "platforms",
+      "title": "Tuetut versiot",
+      "text": "Kohde: PrestaShop 8.x/9.x. PHP 7.4-yhteensopiva syntaksi; käytä PrestaShop-versiosi edellyttämää PHP:tä ja testaa asennus."
+    },
+    {
+      "id": "installation",
+      "title": "Asennus",
+      "text": "Varmuuskopioi ja testaa testiympäristössä. Lataa asennus-ZIP ja SHA256 GitHub-julkaisun liitteistä, tarkista summa ja tuo moduulienhallinnasta. Älä asenna automaattista Source code ZIP:iä."
+    },
+    {
+      "id": "configuration",
+      "title": "Asetukset",
+      "text": "Syötä GA4 Measurement ID G-…, oikea lähde ja valinnainen Debug. Tilaukset: tapahtumatunniste/vähimmäis-ID. Lisäasetukset: kategoriat, valinnainen User-ID/tehostetut ostot; määritä Google/GTM erikseen."
+    },
+    {
+      "id": "consent",
+      "title": "Suostumuksen integrointi",
+      "text": "Automaattinen: natiivi JOObox tai yksiselitteinen Cookiebot. Basic estää tuntemattoman/evätyn analytiikan; erikseen valittu Advanced on rajoitettu Google-poikkeus. Mainossuostumukset ovat erillisiä; peruminen estää tulevat luvattomat tapahtumat."
+    },
+    {
+      "id": "usage",
+      "title": "Käyttö",
+      "text": "Käytä GA4 DebugView’ta ja diagnostiikkaa. Kori1→2 lähettää quantity 1; kaksoisilmoitukset eivät saa monistaa tapahtumia. Arvot verottomina; purchase alennusten jälkeen ilman toimitusta/pakkausta. scroll/user_engagement ovat Googlen automaattisia. Korikorjaus odottaa kauppiaan DebugView-hyväksyntää."
+    },
+    {
+      "id": "verification",
+      "title": "Testaus ja tarkistus",
+      "text": "Testaa tuntematon, evätty, myönnetty, palautettu ja peruttu suostumus; verkko, tallennus, summat ja kauppojen eristys. Diagnostiikka ei todista toimittajan vastaanottoa."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Vianmääritys",
+      "text": "Tarkista kauppa, suostumuslähde, asetukset, hookit, CSP, mainosestot ja välimuisti. Älä pakota suostumusta tai jaa avaimia/asiakastietoja."
+    },
+    {
+      "id": "limitations",
+      "title": "Yhteensopivuus ja rajoitukset",
+      "text": "Ei yleistä oikeudellista tai alustasertifiointia. Testaa teema, kassa, optimointi, selaimet ja monikauppa. Lähetettyjä tietoja ei voi perua; SDK:n siivous riippuu toimittajasta."
+    },
+    {
+      "id": "faq",
+      "title": "Usein kysytyt kysymykset",
+      "text": "Ei mittausta? Tarkista ensin todellinen analytiikkasuostumus. Moduuli ei määritä Google/Heureka-tilejä eikä estä muita skriptejä automaattisesti."
+    },
+    {
+      "id": "updates",
+      "title": "Päivitykset",
+      "text": "Varmuuskopioi, testaa hyväksytty ZIP ja toista hyväksyntätestit. Versiotarkistus ei asenna päivityksiä automaattisesti."
+    },
+    {
+      "id": "license",
+      "title": "Lisenssi",
+      "text": "Oma MIT-johdannaislisenssi, ei tavallinen MIT. Säilytä näkyvä napsautettava joobox.eu-linkki jokaisen kaupan alatunnisteessa; moduulit jakavat yhden linkin."
+    },
+    {
+      "id": "support",
+      "title": "Tekijä ja tuki",
+      "text": "Ilmainen GitHub-moduuli ei sisällä henkilökohtaista teknistä tukea. Asennus, asetukset, tuotantotestaus, päivitykset ja vianmääritys ovat maksullisia Joobox PrestaShop Cloud-palveluja tai sovitaan JOO INTERNET MEDIA LTD:n kanssa."
+    }
+  ]
+}

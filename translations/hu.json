@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "A telepített verzió aktuális vagy újabb.",
   "Check GitHub": "GitHub ellenőrzése",
   "Release assets": "Kiadási fájlok",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – e-kereskedelmi követés"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – e-kereskedelmi követés",
+  "Measurement": "Mérés",
+  "Orders": "Rendelések",
+  "Advanced": "Speciális",
+  "Product categories": "Termékkategóriák",
+  "No categories": "Kategóriák nélkül",
+  "Default category": "Alapértelmezett kategória",
+  "Category hierarchy": "Kategóriahierarchia",
+  "Order identifier": "Rendelésazonosító",
+  "Order ID": "Rendelés ID",
+  "Order reference": "Rendelési hivatkozás",
+  "Send orders from ID": "Rendelések küldése ettől az ID-től",
+  "Enable User-ID": "User-ID engedélyezése",
+  "Enhanced conversions for purchases": "Vásárlások speciális konverziói",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Csak új rendelések; a nulla korlátlant jelent. Az azonosítók módosítása megkettőzheti a vásárlásokat.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Az érték nem tartalmaz adót, szállítást és csomagolást, és levonja a kedvezményeket. Az adó és szállítás külön kerül elküldésre.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Az opcionális azonosítókhoz analitikai és hirdetési adatokra vonatkozó hozzájárulás kell. A speciális konverziókhoz Google-beállítás is szükséges.",
+  "Invalid settings.": "Érvénytelen beállítások."
 }

@@ -8,6 +8,8 @@
   var consent = false, loaded = false, pageSent = false, sent = {}, queue = [], cart = cfg.cart;
   var blocked = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
   var allowed = ['view_item', 'view_cart', 'begin_checkout', 'add_to_cart', 'remove_from_cart', 'view_item_list', 'select_item', 'add_shipping_info', 'add_payment_info', 'add_to_wishlist', 'purchase'];
+  var identityReady = false, identityPending = false, identityVersion = 0, identityUser = null, purchaseUserData = null, identityController = null;
+  var cartRevision = 0, cartStats = {updateCart:0,updatedCart:0,transitions:0,duplicates:0,failed:0,unpriced:0,stale:0}, pendingCartEvents = [], cartDirtyWhileDenied = false, cartBaselineReady = true;
   var serial = Promise.resolve(), epoch = 0, boundApi = null, nativeSeen = false, controller = null;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -21,18 +23,20 @@
   function send(name, params) {
     if (viaGtm()) {
       window.dataLayer.push({ecommerce: null});
-      window.dataLayer.push({event: name, ecommerce: params});
+      window.dataLayer.push({event: name, ecommerce: params, user_data: name === 'purchase' ? purchaseUserData : null});
+      if (name === 'purchase' && purchaseUserData) window.dataLayer.push({user_data:null});
     }
-    else gtag('event', name, params);
+    else { if (name === 'purchase' && purchaseUserData) params.user_data = purchaseUserData; gtag('event', name, params); }
   }
   function emit(name, params) {
-    if ((cfg.cmpExpected || nativeSeen || window.JooboxConsent) && !cmp()) return;
-    if (cmp() && cmp().googleState().analytics_storage !== 'granted' && !advanced()) return;
+    if ((cfg.cmpExpected || nativeSeen || window.JooboxConsent) && !cmp()) { clearIdentity(); return; }
+    if (cmp() && cmp().googleState().analytics_storage !== 'granted' && !advanced()) { clearIdentity(); return; }
     if ((!consent && !advanced()) || blocked || allowed.indexOf(name) < 0 || !params || !Array.isArray(params.items)) return;
+    if (needsIdentity() && !identityReady) { if(name==='add_to_cart'||name==='remove_from_cart')pendingCartEvents.push({name:name,params:params,epoch:epoch}); return; }
     // Whitelist ecommerce properties. Extensions cannot accidentally pass customer fields.
     var output = {currency: params.currency || cfg.cart.currency, items: params.items.slice(0, 200).map(function (item) {
       var result = {};
-      ['item_id', 'item_name', 'item_variant', 'item_brand', 'item_category', 'item_list_id', 'item_list_name', 'price', 'quantity', 'discount'].forEach(function (key) {
+      ['item_id', 'item_name', 'item_variant', 'id_customization', 'item_brand', 'item_category', 'item_category2', 'item_category3', 'item_category4', 'item_category5', 'item_list_id', 'item_list_name', 'price', 'quantity', 'discount'].forEach(function (key) {
         if (typeof item[key] === 'string' || (typeof item[key] === 'number' && isFinite(item[key]))) result[key] = item[key];
       });
       return result;
@@ -58,16 +62,64 @@
       if (consent) { try { sessionStorage.setItem(storageKey, '1'); } catch (e) {} }
     }
   }
+  function identifierConsent() {
+    var state = cmp() ? cmp().googleState() : window.jooboxGa4Consent || {};
+    return consent && state.analytics_storage === 'granted' && state.ad_user_data === 'granted' && !(cmp() && typeof cmp().diagnostics === 'function' && cmp().diagnostics().conflict);
+  }
+  function needsIdentity() { return !!cfg.identity && identifierConsent() && (cfg.identity.userId || (cfg.identity.enhanced && queue.some(function(event){return event.name==='purchase' && event.identityOrder>0;}))); }
+  function applyIdentity(id) {
+    if (identityUser === id) return;
+    identityUser = id;
+    if (viaGtm()) window.dataLayer.push({event:'jooim_ga4_identity',user_id:id});
+    else if (loaded) gtag('config', cfg.id, {user_id:id,send_page_view:false});
+  }
+  function clearIdentity() {
+    identityVersion++;identityReady=false;identityPending=false;purchaseUserData=null;
+    if(identityController){identityController.abort();identityController=null;}
+    applyIdentity(null);
+    if (viaGtm()) window.dataLayer.push({user_data:null});
+  }
+  function flushPage() {
+    if ((consent || advanced()) && !pageSent && (!needsIdentity() || identityReady)) {
+      pageSent=true;
+      send('page_view',{send_to:cfg.id,page_location:cleanUrl(window.location.href),page_referrer:cleanUrl(document.referrer),page_title:'PrestaShop',debug_mode:cfg.debug});
+      queue.forEach(function(event){emit(event.name,event.params);});queue=[];
+    }
+  }
+  function prepareIdentity() {
+    if (!needsIdentity() || identityPending || identityReady) return;
+    identityPending=true;
+    var version=++identityVersion;
+    var identityAbort = typeof window.AbortController === 'function' ? new window.AbortController() : null;
+    identityController=identityAbort;
+    var timeout = typeof window.setTimeout === 'function' && identityAbort ? window.setTimeout(function(){identityAbort.abort();},8000) : null;
+    var purchaseEvent=queue.filter(function(event){return event.name==='purchase';})[0];
+    var purchase=cfg.identity.enhanced && purchaseEvent && purchaseEvent.identityOrder > 0 ? String(purchaseEvent.identityOrder) : '0';
+    fetch(cfg.identity.endpoint,{credentials:'same-origin',cache:'no-store',signal:identityAbort?identityAbort.signal:undefined,headers:{Accept:'application/json','X-Jooim-Analytics':'granted','X-Jooim-Ad-User-Data':'granted','X-Jooim-Order':purchase}})
+      .then(function(response){if(!response.ok)throw new Error('identity');return response.json();})
+      .then(function(data){
+        if(version!==identityVersion || !needsIdentity())return;
+        if(cfg.identity.userId && typeof data.user_id==='string' && /^[a-f0-9]{64}$/.test(data.user_id))applyIdentity(data.user_id);
+        if(purchase !== '0' && data.user_data && /^[a-f0-9]{64}$/.test(data.user_data.sha256_email_address))purchaseUserData={sha256_email_address:data.user_data.sha256_email_address};
+      }).catch(function(){/* Optional identifiers never prevent anonymous ecommerce. */})
+      .then(function(){if(timeout!==null)window.clearTimeout(timeout);if(identityController===identityAbort)identityController=null;if(version!==identityVersion || !needsIdentity())return;identityPending=false;identityReady=true;flushPage();flushCartEvents();purchaseUserData=null;});
+  }
+  function flushCartEvents() {
+    if(!consent || (needsIdentity()&&!identityReady))return;
+    var pending=pendingCartEvents;pendingCartEvents=[];pending.forEach(function(event){if(event.epoch===epoch)emit(event.name,event.params);});
+  }
   function consentState(granted, ads) {
     return {analytics_storage: granted ? 'granted' : 'denied', ad_storage: ads ? 'granted' : 'denied', ad_user_data: ads ? 'granted' : 'denied', ad_personalization: ads ? 'granted' : 'denied'};
   }
   function setConsent(state) {
-    if ((cfg.cmpExpected || nativeSeen || window.JooboxConsent) && !cmp()) { consent=false;epoch++;if(controller)controller.abort();return; }
+    if ((cfg.cmpExpected || nativeSeen || window.JooboxConsent) && !cmp()) { consent=false;epoch++;if(controller)controller.abort();clearIdentity();return; }
     state = cmp() ? cmp().googleState() : (state || {});
+    if (!cmp()) window.jooboxGa4Consent = state;
     var previousConsent = consent;
     consent = state.analytics_storage === 'granted' && !blocked;
     if (previousConsent !== consent) epoch += 1;
-    if (!consent && controller) controller.abort();
+    if (!consent) { pendingCartEvents=[]; if(controller)controller.abort(); }
+    if (!identifierConsent()) clearIdentity();
     var update = consentState(consent, false);
     ['ad_storage', 'ad_user_data', 'ad_personalization'].forEach(function (key) { update[key] = !blocked && state[key] === 'granted' ? 'granted' : 'denied'; });
     if (!loaded && (consent || advanced())) {
@@ -78,7 +130,7 @@
       }
       if (!viaGtm()) {
         gtag('js', new Date());
-        gtag('config', cfg.id, {send_page_view: false, debug_mode: cfg.debug, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: cleanUrl(window.location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PrestaShop'});
+        gtag('config', cfg.id, {user_id:null, send_page_view: false, debug_mode: cfg.debug, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: cleanUrl(window.location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PrestaShop'});
         var existing = Array.prototype.some.call(document.querySelectorAll('script[src]'),function(tag){return typeof tag.src==='string'&&tag.src.indexOf('https://www.googletagmanager.com/gtag/js')===0;});
         var script = document.createElement('script');
         script.async = true;
@@ -88,15 +140,16 @@
     } else if (loaded && ownSignals()) {
       gtag('consent', 'update', update);
     }
-    if (consent && !previousConsent) syncCart(true);
-    if ((consent || advanced()) && !pageSent) {
-      pageSent = true;
-      send('page_view', {send_to: cfg.id, page_location: cleanUrl(window.location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PrestaShop', debug_mode: cfg.debug});
-      queue.forEach(function (event) { emit(event.name, event.params); });
-      queue = [];
+    if (consent && !previousConsent) {
+      cartBaselineReady=!cartDirtyWhileDenied;
+      var restored=window.prestashop ? responseCart({resp:{cart:window.prestashop.cart}}) : null;
+      if(restored && restored.items.every(function(item){return typeof item.price==='number';})){cart=restored;cartBaselineReady=true;}
+      cartDirtyWhileDenied=false;syncCart(true);
     }
+    prepareIdentity();
+    flushPage();flushCartEvents();
   }
-  window.jooboxGa4 = {setConsent: setConsent, event: emit, diagnostics:function(){return {loaded:loaded,analyticsConsent:consent,source:cmp()&&cmp().source?cmp().source.id:'legacy-adapter',remoteAcceptance:'not-verified'};}};
+  window.jooboxGa4 = {setConsent: setConsent, event: emit, refreshIdentity:function(){clearIdentity();prepareIdentity();}, diagnostics:function(){return {loaded:loaded,analyticsConsent:consent,source:cmp()&&cmp().source?cmp().source.id:'legacy-adapter',remoteAcceptance:'not-verified',cart:Object.assign({},cartStats),cartSourceBound:!!(window.prestashop&&typeof window.prestashop.on==='function')};}};
   queue = (cfg.events || []).slice();
   document.querySelectorAll('.joobox-ga4-event').forEach(function (element) {
     try { queue.push(JSON.parse(element.textContent)); } catch (e) {}
@@ -108,36 +161,87 @@
   }
   window.addEventListener('joobox:consent', function (event) { if(!boundApi)setConsent(event.detail); });
   window.addEventListener('joobox:consent-ready', bindConsent);
-  function itemKey(item) { return item.item_id + ':' + (item.item_variant || '0'); }
-  function syncCart(baseline) {
-    if (!consent) return;
-    var startEpoch = epoch;
-    serial = serial.then(function () {
-      if (!consent || epoch !== startEpoch) return;
+  function itemKey(item) { return item.item_id + ':' + (item.item_variant || '0') + ':' + (item.id_customization || '0'); }
+  // Only raw tax-exclusive prices are accepted. Formatted theme prices may include VAT.
+  function responseCart(event) {
+    var resp=event && event.resp;
+    if(!resp || !resp.cart || !Array.isArray(resp.cart.products))return null;
+    var items=[], valid=true;
+    resp.cart.products.forEach(function(row){
+      var id=row.id_product || row.id, variant=row.id_product_attribute || 0;
+      var quantity=Number(row.cart_quantity === undefined ? row.quantity : row.cart_quantity);
+      var price=row.price_with_reduction_without_tax;
+      if(!/^\d+$/.test(String(id)) || !/^\d+$/.test(String(variant)) || !isFinite(quantity) || quantity<0 || Math.floor(quantity)!==quantity){valid=false;return;}
+      if(quantity===0)return;
+      var item={item_id:String(id),item_variant:String(variant),item_name:String(row.name || ''),quantity:quantity};
+      if(row.id_customization){if(!/^\d+$/.test(String(row.id_customization))){valid=false;return;}item.id_customization=String(row.id_customization);}
+      if((typeof price==='number'||typeof price==='string') && String(price).trim()!=='' && isFinite(Number(price)) && Number(price)>=0)item.price=Number(price);
+      items.push(item);
+    });
+    // Ambiguous duplicate identities must be resolved by the canonical endpoint.
+    var keys={};items.forEach(function(item){var key=itemKey(item);if(keys[key])valid=false;keys[key]=true;});
+    return valid ? {currency:cart.currency,items:items,addOnly:!!(event.reason&&event.reason.linkAction==='add-to-cart')} : null;
+  }
+  function failedMutation(event) {
+    var resp=event && event.resp;
+    return !!(resp && (resp.success===false || resp.hasError || resp.hasErrors || (resp.errors && (!Array.isArray(resp.errors)||resp.errors.length))));
+  }
+  function applyCart(next, baseline) {
+    if(!next || !Array.isArray(next.items))return;
+    if(baseline || !cartBaselineReady){cart=next;cartBaselineReady=true;return;}
+    var before={},after={},changed=false;
+    cart.items.forEach(function(item){before[itemKey(item)]=item;});
+    next.items.forEach(function(item){after[itemKey(item)]=item;});
+    if(next.addOnly && Object.keys(before).some(function(key){return (after[key]?after[key].quantity:0)<before[key].quantity;})){cartStats.stale++;return;}
+    Object.keys(Object.assign({},before,after)).forEach(function(key){
+      var delta=(after[key]?after[key].quantity:0)-(before[key]?before[key].quantity:0);
+      if(!delta || !consent)return;
+      var item=Object.assign({},delta>0?after[key]:before[key],{quantity:Math.abs(delta)});
+      if(typeof item.price!=='number'||!isFinite(item.price)||item.price<0){cartStats.unpriced++;return;}
+      changed=true;
+      emit(delta>0?'add_to_cart':'remove_from_cart',{currency:next.currency,value:Math.round(item.price*item.quantity*1000000)/1000000,items:[item]});
+    });
+    if(changed)cartStats.transitions++;else cartStats.duplicates++;
+    cart=next;
+  }
+  function syncCart(baseline, captured) {
+    if(!consent)return;
+    var startEpoch=epoch, revision=cartRevision;
+    serial=serial.then(function(){
+      if(!consent || epoch!==startEpoch)return;
+      // An event snapshot is immutable: rapid changes cannot collapse into the latest GET.
+      if(captured && captured.items.every(function(item){return typeof item.price==='number';})){
+        applyCart(captured,false);return;
+      }
       if(typeof window.AbortController==='function')controller=new window.AbortController();
-      return fetch(cfg.endpoint, {credentials: 'same-origin', cache: 'no-store',signal:controller?controller.signal:undefined}).then(function (response) {
-        if (!response.ok) throw new Error('cart');
-        return response.json();
-      }).then(function (next) {
-        if (!consent || epoch !== startEpoch || !next || !Array.isArray(next.items)) return;
-        if (baseline === true) { cart = next; return; }
-        var before = {}, after = {};
-        cart.items.forEach(function (item) { before[itemKey(item)] = item; });
-        next.items.forEach(function (item) { after[itemKey(item)] = item; });
-        Object.keys(Object.assign({}, before, after)).forEach(function (key) {
-          var delta = (after[key] ? after[key].quantity : 0) - (before[key] ? before[key].quantity : 0);
-          if (!delta || !consent) return;
-          var item = Object.assign({}, delta > 0 ? after[key] : before[key], {quantity: Math.abs(delta)});
-          emit(delta > 0 ? 'add_to_cart' : 'remove_from_cart', {currency: next.currency, value: item.price * item.quantity, items: [item]});
-        });
-        cart = next;
-      }).catch(function () { /* Never interfere with checkout. */ });
+      return fetch(cfg.endpoint,{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'},signal:controller?controller.signal:undefined}).then(function(response){
+        if(!response.ok)throw new Error('cart');return response.json();
+      }).then(function(next){
+        if(!consent || epoch!==startEpoch || !next || !Array.isArray(next.items))return;
+        // A baseline or fallback GET started before a newer notification is stale.
+        if(!captured && revision!==cartRevision){cartStats.stale++;return;}
+        if(captured){
+          var prices={};cart.items.concat(next.items).forEach(function(item){prices[itemKey(item)]=item;});
+          captured.items=captured.items.map(function(item){var known=prices[itemKey(item)];return Object.assign({},known||{},item,typeof item.price==='number'?{}:(known?{price:known.price}:{}));});
+          next=captured;
+        }
+        applyCart(next,baseline===true);
+      }).catch(function(){cartStats.failed++;/* Never interfere with checkout. */});
     });
   }
   function bindTheme() {
-    if (window.prestashop && typeof window.prestashop.on === 'function') window.prestashop.on('updatedCart', function () { syncCart(false); });
+    if(!window.prestashop || typeof window.prestashop.on!=='function')return;
+    ['updateCart','updatedCart'].forEach(function(source){window.prestashop.on(source,function(event){
+      cartStats[source]++;
+      if(!consent){cartDirtyWhileDenied=true;return;}
+      if(failedMutation(event)){cartStats.failed++;return;}
+      cartRevision++;
+      syncCart(false,responseCart(event));
+    });});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindTheme); else bindTheme();
+  window.addEventListener('joobox:ga4-identity-refresh', function(){clearIdentity();prepareIdentity();});
+  window.addEventListener('pageshow', function(event){if(event.persisted && consent){clearIdentity();prepareIdentity();}});
   if (cmp()) bindConsent();
   else if (window.jooboxGa4Consent && !cfg.cmpExpected) setConsent(window.jooboxGa4Consent);
 }());

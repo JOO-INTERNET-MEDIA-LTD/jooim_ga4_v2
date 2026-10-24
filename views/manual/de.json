@@ -1,0 +1,84 @@
+{
+  "language": "de",
+  "title": "Handbuch",
+  "settings": "Einstellungen",
+  "scope": "Benutzerhandbuch. Regionale Varianten verwenden dieselbe Sprachfassung; keine muttersprachliche Prüfung. Weitere Entwicklerdetails stehen in der englischen technischen Referenz.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Überblick",
+      "text": "Einwilligungsabhängige GA4-Besuchs- und E-Commerce-Messung."
+    },
+    {
+      "id": "features",
+      "title": "Hauptfunktionen",
+      "text": "Automatische page_view, anfängliche view_item, view_cart, begin_checkout, Warenkorb-Mengendifferenzen und autorisierte purchase. Listen, Auswahl, Versand/Zahlung benötigen Adapter; refund fehlt."
+    },
+    {
+      "id": "requirements",
+      "title": "Voraussetzungen",
+      "text": "Administratorzugriff, funktionsfähiger Shop, JavaScript und Theme-Hooks erforderlich. Jeden Multishop getrennt konfigurieren."
+    },
+    {
+      "id": "platforms",
+      "title": "Unterstützte Versionen",
+      "text": "Ziel: PrestaShop 8.x/9.x. PHP 7.4-kompatible Syntax; die PHP-Vorgaben der jeweiligen PrestaShop-Version gelten. Installation testen."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Sichern und im Testshop prüfen. Installations-ZIP und SHA256 aus den GitHub-Release-Anlagen laden, Prüfsumme kontrollieren und im Modulmanager hochladen. Nicht das automatische Source code ZIP installieren."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfiguration",
+      "text": "GA4 Measurement ID G-…, passende Einwilligungsquelle und optional Debug eintragen. Bestellungen: Transaktionskennung/Mindest-ID. Erweitert: Kategorien, optional User-ID/erweiterte Käufe; Google/GTM separat konfigurieren."
+    },
+    {
+      "id": "consent",
+      "title": "Einwilligungsintegration",
+      "text": "Automatisch: natives JOObox oder eindeutig erkanntes Cookiebot. Basic blockiert unbekannte/verweigerte Analyse; ausdrücklich aktiviertes Advanced ist eine eingeschränkte Google-Ausnahme. Werbeeinwilligungen bleiben unabhängig; Widerruf stoppt künftige unzulässige Ereignisse."
+    },
+    {
+      "id": "usage",
+      "title": "Verwendung",
+      "text": "GA4 DebugView und Diagnose nutzen. Warenkorb1→2 sendet quantity 1; doppelte Meldungen dürfen nicht doppelt messen. Werte ohne Steuer; purchase nach Rabatten ohne Versand/Verpackung. scroll/user_engagement bleiben Google-automatisch. Warenkorbreparatur benötigt noch Händlerabnahme in DebugView."
+    },
+    {
+      "id": "verification",
+      "title": "Tests und Prüfung",
+      "text": "Unbekannte, verweigerte, erteilte, wiederhergestellte und widerrufene Einwilligung testen; Netzwerk, Speicher, Beträge und Shop-Trennung prüfen. Diagnose bestätigt keinen Anbieterempfang."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Fehlerbehebung",
+      "text": "Shop, Einwilligungsquelle, Einstellungen, Hooks, CSP, Werbeblocker und Cache prüfen. Einwilligung nicht erzwingen; keine Schlüssel oder Kundendaten veröffentlichen."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilität und Grenzen",
+      "text": "Keine allgemeine Rechts- oder Plattformzertifizierung. Theme, Checkout, Optimierung, Browser und Multishop testen. Gesendete Daten sind nicht rückholbar; SDK-Bereinigung ist anbieterspezifisch."
+    },
+    {
+      "id": "faq",
+      "title": "Häufige Fragen",
+      "text": "Keine Messung? Zuerst tatsächliche Analyse-Einwilligung prüfen. Das Modul konfiguriert keine Google/Heureka-Konten und blockiert keine fremden Skripte automatisch."
+    },
+    {
+      "id": "updates",
+      "title": "Aktualisierungen",
+      "text": "Sichern, geprüftes ZIP zunächst testen und Abnahme wiederholen. Die Versionsprüfung installiert keine Updates automatisch."
+    },
+    {
+      "id": "license",
+      "title": "Lizenz",
+      "text": "Eigene MIT-abgeleitete Lizenz, keine Standard-MIT. Sichtbaren anklickbaren joobox.eu-Link im Footer jedes Shops behalten; Joobox-Module teilen einen Link."
+    },
+    {
+      "id": "support",
+      "title": "Autor und Support",
+      "text": "Dieses kostenlose GitHub-Modul bietet keinen individuellen technischen Support. Installation, Konfiguration, Produktionstests, Updates und Fehlerbehebung sind kostenpflichtige Joobox-PrestaShop-Cloud-Leistungen oder ausdrücklich mit JOO INTERNET MEDIA LTD vereinbarte Dienste."
+    }
+  ]
+}
