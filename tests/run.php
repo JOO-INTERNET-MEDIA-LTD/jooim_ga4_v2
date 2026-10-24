@@ -33,6 +33,10 @@ for ($i=0; $i<201; ++$i) { $row=$products[0]; $row['id_product']=$i+1; $many[]=$
 check(count(Ga4Payload::cart($many, 'EUR')['items']) === 200, 'Google item limit');
 $merged = Ga4Payload::cart(array($products[0], $products[0]), 'EUR');
 check(count($merged['items']) === 1 && $merged['items'][0]['quantity'] === 4 && $merged['value'] === 41.0, 'Merge customized cart lines without losing quantity');
+$customA = $products[0]; $customA['id_customization'] = 88;
+$customB = $products[0]; $customB['id_customization'] = 89;
+$customized = Ga4Payload::cart(array($products[0], $customA, $customB), 'EUR');
+check(count($customized['items']) === 3 && $customized['items'][1]['id_customization'] === '88' && $customized['items'][2]['id_customization'] === '89', 'Keep numeric customization identities separate');
 $release = array('tag_name'=>'v1.01.00','draft'=>false,'prerelease'=>false,'assets'=>array(array('name'=>'jooim_ga4_v2-v1.01.00.zip'),array('name'=>'jooim_ga4_v2-v1.01.00.zip.sha256')));
 check(Ga4ReleaseChecker::parse(json_encode($release), 1)['version'] === '1.01.00', 'Installable release');
 $release['assets'] = array();
@@ -77,9 +81,10 @@ class Tools {
 }
 class Validate { public static function isLoadedObject($object) { return !empty($object->id); } }
 class Order {
+    public static $fixtures = []; public $reference = 'SYNTHETIC-55';
     public $id=55; public $id_shop=2; public $id_customer=8; public $id_currency=1; public $secure_key;
     public $total_paid_tax_incl=24.6; public $total_paid_tax_excl=20.5; public $total_shipping_tax_excl=0; public $total_wrapping_tax_excl=0;
-    public function __construct() { $this->secure_key=bin2hex(random_bytes(16)); }
+    public function __construct($id = null) { $this->secure_key=bin2hex(random_bytes(16)); if ($id !== null) { $this->id = (int) $id; foreach (self::$fixtures[$id] ?? [] as $key=>$value) { $this->$key=$value; } } }
     public function getOrderDetailList() { return $GLOBALS['details']; }
 }
 class Currency { public $iso_code='EUR'; public function __construct($id) {} }
@@ -107,6 +112,10 @@ check(Configuration::$values===array(), 'Reject employee without shop access');
 $employee->shopAccess=true;
 $module->getContent();
 check($module->enabled(), 'Save single shop settings');
+$admin = $module->getContent();
+check(strpos($admin, 'joo-tab-appearance') === false && substr_count($admin, 'role="tab"') === 4, 'Four functional settings tabs including Manual without appearance');
+check(strpos($admin, 'views/js/admin.js') === false, 'Unused tab script not loaded');
+check(strpos($admin, ': auto</dd>') === false, 'Diagnostics display provider label, not technical key');
 $GLOBALS['context']->shop->id=2;
 check(!$module->enabled(), 'Shop settings cannot leak');
 Shop::$scope=2;

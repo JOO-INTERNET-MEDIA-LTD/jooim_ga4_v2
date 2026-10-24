@@ -1,0 +1,84 @@
+{
+  "language": "mt",
+  "title": "Manwal",
+  "settings": "Konfigurazzjoni",
+  "scope": "Gwida komuni għall-varjanti reġjonali; mingħajr reviżjoni minn kelliem nattiv. Id-dettalji tekniċi addizzjonali għall-iżviluppaturi jinsabu fir-referenza Ingliża.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Ħarsa ġenerali",
+      "text": "Kejl GA4 taż-żjarat u tal-kummerċ elettroniku skont il-kunsens."
+    },
+    {
+      "id": "features",
+      "title": "Karatteristiċi ewlenin",
+      "text": "page_view, view_item inizjali, view_cart, begin_checkout, differenzi fil-kwantità u purchase awtorizzat awtomatiċi. Listi, għażla, tbaħħir/ħlas jeħtieġu adattaturi; refund mhux implimentat."
+    },
+    {
+      "id": "requirements",
+      "title": "Rekwiżiti",
+      "text": "Jeħtieġ amministratur, ħanut li jaħdem, JavaScript u hooks tat-tema. Ikkonfigura kull ħanut separatament."
+    },
+    {
+      "id": "platforms",
+      "title": "Verżjonijiet appoġġjati",
+      "text": "Mira: PrestaShop 8.x/9.x. Sintassi kompatibbli ma’ PHP 7.4; uża l-PHP meħtieġ mill-PrestaShop tiegħek u ttestja l-installazzjoni."
+    },
+    {
+      "id": "installation",
+      "title": "Installazzjoni",
+      "text": "Agħmel kopja u ttestja f’ambjent ta’ prova. Niżżel ZIP tal-installazzjoni u SHA256 mill-annessi tar-rilaxx GitHub, ivverifika s-somma u tella’ mill-maniġer tal-moduli. Tinstallax Source code ZIP awtomatiku."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigurazzjoni",
+      "text": "Daħħal GA4 Measurement ID G-…, is-sors it-tajjeb u Debug fakultattiv. Ordnijiet: identità tat-tranżazzjoni/ID minimu. Avvanzat: kategoriji, User-ID/xiri mtejjeb fakultattiv; Google/GTM separatament."
+    },
+    {
+      "id": "consent",
+      "title": "Integrazzjoni tal-kunsens",
+      "text": "Awtomatiku: JOObox nattiv jew Cookiebot ċar. Basic jimblokka analiżi mhux magħrufa/miċħuda; Advanced espliċitu huwa eċċezzjoni Google ristretta. Kunsensi tar-reklami indipendenti; l-irtirar jimblokka avvenimenti futuri mhux awtorizzati."
+    },
+    {
+      "id": "usage",
+      "title": "Użu",
+      "text": "Uża GA4 DebugView u dijanjostika. Qoffa1→2 tibgħat quantity 1; notifiki doppji mingħajr avvenimenti doppji. Valuri mingħajr taxxa; purchase wara skontijiet mingħajr tbaħħir/ippakkjar. scroll/user_engagement jibqgħu awtomatiċi Google. It-tiswija tal-qoffa tistenna aċċettazzjoni f’DebugView."
+    },
+    {
+      "id": "verification",
+      "title": "Testijiet u verifika",
+      "text": "Ittestja kunsens mhux magħruf, miċħud, mogħti, restawrat u rtirat; netwerk, ħażna, ammonti u separazzjoni tal-ħwienet. Id-dijanjostika ma tipprovax aċċettazzjoni mill-fornitur."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Soluzzjoni tal-problemi",
+      "text": "Iċċekkja ħanut, sors tal-kunsens, settings, hooks, CSP, imblokkaturi u cache. Tisforzax kunsens u taqsamx ċwievet/data tal-klijenti."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibbiltà u limitazzjonijiet",
+      "text": "Ebda ċertifikazzjoni legali jew tal-pjattaforma ġenerali. Ittestja tema, checkout, ottimizzazzjoni, browsers u multiħanut. Data mibgħuta ma tistax tissejjaħ lura; tindif SDK jiddependi mill-fornitur."
+    },
+    {
+      "id": "faq",
+      "title": "Mistoqsijiet komuni",
+      "text": "Ebda kejl? L-ewwel iċċekkja l-kunsens analitiku reali. Il-modulu ma jikkonfigurax kontijiet Google/Heureka u ma jimblokkax skripts oħra awtomatikament."
+    },
+    {
+      "id": "updates",
+      "title": "Aġġornamenti",
+      "text": "Agħmel kopja, ittestja ZIP approvat u rrepeti l-aċċettazzjoni. Il-kontroll tal-verżjonijiet ma jinstallax aġġornamenti awtomatikament."
+    },
+    {
+      "id": "license",
+      "title": "Liċenzja",
+      "text": "Liċenzja personalizzata derivata minn MIT, mhux MIT standard. Żomm link joobox.eu viżibbli u li tista’ tikklikkja fil-footer ta’ kull ħanut; il-moduli jaqsmu link waħda."
+    },
+    {
+      "id": "support",
+      "title": "Awtur u appoġġ",
+      "text": "Dan il-modulu GitHub b’xejn ma jinkludix appoġġ tekniku individwali. Installazzjoni, konfigurazzjoni, testijiet fil-produzzjoni, aġġornamenti u soluzzjoni tal-problemi huma servizzi mħallsa Joobox PrestaShop Cloud jew miftiehma ma’ JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "language": "nb",
+  "title": "Brukerveiledning",
+  "settings": "Innstillinger",
+  "scope": "Brukerveiledning felles for regionale varianter; ikke morsmålsvurdert. Norsk no/nn viser til bokmål, ikke egen nynorsk oversettelse. Flere utviklerdetaljer finnes i engelsk teknisk referanse.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Oversikt",
+      "text": "Samtykkestyrt GA4-måling av besøk og netthandel."
+    },
+    {
+      "id": "features",
+      "title": "Hovedfunksjoner",
+      "text": "Automatisk page_view, første view_item, view_cart, begin_checkout, antallsforskjeller og autorisert purchase. Lister, valg, frakt/betaling trenger adaptere; refund mangler."
+    },
+    {
+      "id": "requirements",
+      "title": "Krav",
+      "text": "Krever administrator, fungerende butikk, JavaScript og temahooker. Konfigurer hver butikk separat."
+    },
+    {
+      "id": "platforms",
+      "title": "Støttede versjoner",
+      "text": "Mål: PrestaShop 8.x/9.x. PHP 7.4-kompatibel syntaks; bruk PHP som din PrestaShop-versjon krever og test installasjonen."
+    },
+    {
+      "id": "installation",
+      "title": "Installasjon",
+      "text": "Sikkerhetskopier og test i staging. Last ned installasjons-ZIP og SHA256 fra GitHub-utgivelsesvedlegg, kontroller hash og last opp i modulbehandleren. Ikke installer automatisk Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigurasjon",
+      "text": "Angi GA4 Measurement ID G-…, riktig kilde og valgfri Debug. Ordrer: transaksjonsidentitet/minimum-ID. Avansert: kategorier, valgfri User-ID/utvidede kjøp; sett opp Google/GTM separat."
+    },
+    {
+      "id": "consent",
+      "title": "Samtykkeintegrasjon",
+      "text": "Automatisk: innebygd JOObox eller entydig Cookiebot. Basic blokkerer ukjent/avslått analyse; uttrykkelig Advanced er begrenset Google-unntak. Reklamesamtykker er uavhengige; tilbaketrekking blokkerer fremtidige uautoriserte hendelser."
+    },
+    {
+      "id": "usage",
+      "title": "Bruk",
+      "text": "Bruk GA4 DebugView og diagnostikk. Handlekurv1→2 sender quantity 1; doble varsler uten doble hendelser. Verdier uten skatt; purchase etter rabatt uten frakt/innpakking. scroll/user_engagement forblir automatiske Google-hendelser. Kurvrettelsen venter på forhandlerens DebugView-akseptanse."
+    },
+    {
+      "id": "verification",
+      "title": "Testing og kontroll",
+      "text": "Test ukjent, avslått, gitt, gjenopprettet og trukket samtykke; nettverk, lagring, beløp og butikkisolasjon. Diagnostikk beviser ikke leverandørmottak."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Feilsøking",
+      "text": "Kontroller butikk, samtykkekilde, innstillinger, hooker, CSP, annonseblokkering og hurtigbuffer. Ikke tving samtykke eller del nøkler/kundedata."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilitet og begrensninger",
+      "text": "Ingen generell juridisk eller plattformsertifisering. Test tema, kasse, optimalisering, nettlesere og multibutikk. Sendte data kan ikke tilbakekalles; SDK-opprydding er leverandørspesifikk."
+    },
+    {
+      "id": "faq",
+      "title": "Vanlige spørsmål",
+      "text": "Ingen måling? Kontroller først faktisk analysesamtykke. Modulen konfigurerer ikke Google/Heureka-kontoer og blokkerer ikke andre skript automatisk."
+    },
+    {
+      "id": "updates",
+      "title": "Oppdateringer",
+      "text": "Sikkerhetskopier, test godkjent ZIP og gjenta akseptanse. Versjonskontroll installerer ikke oppdateringer automatisk."
+    },
+    {
+      "id": "license",
+      "title": "Lisens",
+      "text": "Egen MIT-avledet lisens, ikke standard-MIT. Behold synlig klikkbar joobox.eu-lenke i hver butikks bunntekst; moduler deler én lenke."
+    },
+    {
+      "id": "support",
+      "title": "Forfatter og støtte",
+      "text": "Denne gratis GitHub-modulen har ikke individuell teknisk støtte. Installasjon, konfigurasjon, produksjonstester, oppdateringer og feilsøking er betalte Joobox PrestaShop Cloud-tjenester eller avtalt med JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

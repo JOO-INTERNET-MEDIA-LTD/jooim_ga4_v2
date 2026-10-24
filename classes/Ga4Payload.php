@@ -22,13 +22,16 @@ class Ga4Payload
             if ($quantity === 0) {
                 continue;
             }
-            $key = (string) $row['id_product'] . ':' . (string) $row['id_product_attribute'];
+            $key = (string) $row['id_product'] . ':' . (string) $row['id_product_attribute'] . ':' . (string) (isset($row['id_customization']) ? (int) $row['id_customization'] : 0);
             if (isset($items[$key])) {
                 $oldQuantity = $items[$key]['quantity'];
                 $items[$key]['price'] = ($items[$key]['price'] * $oldQuantity + $price * $quantity) / ($oldQuantity + $quantity);
                 $items[$key]['quantity'] += $quantity;
             } else {
                 $items[$key] = array('item_id' => (string) $row['id_product'], 'item_variant' => (string) $row['id_product_attribute'], 'item_name' => (string) $row['name'], 'price' => $price, 'quantity' => $quantity);
+            }
+            if (!empty($row['id_customization'])) {
+                $items[$key]['id_customization'] = (string) (int) $row['id_customization'];
             }
             $value += $quantity * $price;
         }

@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "De geïnstalleerde versie is actueel of nieuwer.",
   "Check GitHub": "GitHub controleren",
   "Release assets": "Releasebestanden",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – e-commercetracking"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – e-commercetracking",
+  "Measurement": "Meting",
+  "Orders": "Bestellingen",
+  "Advanced": "Geavanceerd",
+  "Product categories": "Productcategorieën",
+  "No categories": "Geen categorieën",
+  "Default category": "Standaardcategorie",
+  "Category hierarchy": "Categoriehiërarchie",
+  "Order identifier": "Bestellingsidentificatie",
+  "Order ID": "Bestellings-ID",
+  "Order reference": "Bestellingsreferentie",
+  "Send orders from ID": "Bestellingen versturen vanaf ID",
+  "Enable User-ID": "User-ID inschakelen",
+  "Enhanced conversions for purchases": "Verbeterde conversies voor aankopen",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Alleen nieuwe bestellingen; nul betekent geen limiet. Gewijzigde identificaties kunnen aankopen dupliceren.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "De waarde sluit belasting, verzending en verpakking uit en trekt kortingen af. Belasting en verzending worden apart verstuurd.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Optionele identificaties vereisen toestemming voor analyse en advertentiegebruikersgegevens. Verbeterde conversies vereisen ook Google-configuratie.",
+  "Invalid settings.": "Ongeldige instellingen."
 }

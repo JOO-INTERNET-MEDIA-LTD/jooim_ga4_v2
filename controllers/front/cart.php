@@ -7,6 +7,22 @@ class Jooim_ga4_v2CartModuleFrontController extends ModuleFrontController
 {
     public $ssl = true;
     public $ajax = true;
+    public $display_header = false;
+    public $display_footer = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+        // Core Controller overwrites the property based on Accept/ajax request input.
+        // This dedicated JSON endpoint must also work with previously cached clients.
+        $this->ajax = true;
+    }
+
+    public function initContent()
+    {
+        // No theme/template variables or displayHeader hooks for a cart snapshot.
+        // Dispatcher init, shop resolution and access checks remain authoritative.
+    }
 
     public function displayAjax()
     {

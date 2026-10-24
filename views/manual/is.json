@@ -1,0 +1,84 @@
+{
+  "language": "is",
+  "title": "Handbók",
+  "settings": "Stillingar",
+  "scope": "Notendaleiðbeiningar sameiginlegar svæðisbundnum afbrigðum; ekki yfirfarnar af móðurmálshafa. Nánari upplýsingar fyrir forritara eru í enskri tæknilýsingu.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Yfirlit",
+      "text": "GA4-mæling heimsókna og netverslunar samkvæmt samþykki."
+    },
+    {
+      "id": "features",
+      "title": "Helstu eiginleikar",
+      "text": "Sjálfvirk page_view, upphafleg view_item, view_cart, begin_checkout, magnmunur og heimiluð purchase. Listar, val, sending/greiðsla þurfa aðlögun; refund vantar."
+    },
+    {
+      "id": "requirements",
+      "title": "Kröfur",
+      "text": "Stjórnandaaðgangur, virk verslun, JavaScript og krókar þemans nauðsynleg. Stillið hverja verslun sérstaklega."
+    },
+    {
+      "id": "platforms",
+      "title": "Studdar útgáfur",
+      "text": "Markmið: PrestaShop 8.x/9.x. Málskipan samhæfð PHP 7.4; notið PHP sem viðkomandi PrestaShop-útgáfa krefst og prófið uppsetningu."
+    },
+    {
+      "id": "installation",
+      "title": "Uppsetning",
+      "text": "Takið afrit og prófið í prófunarumhverfi. Sækið uppsetningar-ZIP og SHA256 úr GitHub-útgáfuviðhengjum, staðfestið gátsummu og hlaðið upp í einingastjóra. Ekki setja upp sjálfvirkt Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Stillingar",
+      "text": "Sláið inn GA4 Measurement ID G-…, réttan gjafa og valfrjálst Debug. Pantanir: færsluauðkenni/lágmarks-ID. Ítarlegt: flokkar, valfrjálst User-ID/auðguð kaup; stillið Google/GTM sérstaklega."
+    },
+    {
+      "id": "consent",
+      "title": "Samþætting samþykkis",
+      "text": "Sjálfvirkt: innbyggt JOObox eða ótvírætt Cookiebot. Basic lokar óþekktri/hafnaðri greiningu; sérstaklega valið Advanced er takmörkuð Google-undantekning. Auglýsingasamþykki óháð; afturköllun lokar framtíðaratburðum án heimildar."
+    },
+    {
+      "id": "usage",
+      "title": "Notkun",
+      "text": "Notið GA4 DebugView og greiningu. Karfa1→2 sendir quantity 1; tvöfaldar tilkynningar án tvöfaldra atburða. Fjárhæðir án skatta; purchase eftir afslátt án sendingar/pökkunar. scroll/user_engagement áfram sjálfvirk hjá Google. Körfuleiðrétting bíður samþykkis söluaðila í DebugView."
+    },
+    {
+      "id": "verification",
+      "title": "Prófanir og staðfesting",
+      "text": "Prófið óþekkt, hafnað, veitt, endurheimt og afturkallað samþykki; net, geymslu, fjárhæðir og aðskilnað verslana. Greining sannar ekki móttöku þjónustuveitanda."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Úrræðaleit",
+      "text": "Athugið verslun, samþykkisgjafa, stillingar, króka, CSP, auglýsingablokkara og skyndiminni. Ekki þvinga samþykki eða deila lyklum/viðskiptavinagögnum."
+    },
+    {
+      "id": "limitations",
+      "title": "Samhæfni og takmarkanir",
+      "text": "Engin almenn laga- eða vettvangsvottun. Prófið þema, greiðsluferli, hagræðingu, vafra og margar verslanir. Send gögn verða ekki afturkölluð; hreinsun SDK fer eftir þjónustuveitanda."
+    },
+    {
+      "id": "faq",
+      "title": "Algengar spurningar",
+      "text": "Engin mæling? Athugið fyrst raunverulegt greiningarsamþykki. Einingin stillir ekki Google/Heureka-reikninga og lokar ekki sjálfkrafa fyrir önnur skriftuforrit."
+    },
+    {
+      "id": "updates",
+      "title": "Uppfærslur",
+      "text": "Takið afrit, prófið samþykkt ZIP og endurtakið samþykkisprófanir. Útgáfuathugun setur ekki upp uppfærslur sjálfkrafa."
+    },
+    {
+      "id": "license",
+      "title": "Leyfi",
+      "text": "Sérsniðið leyfi byggt á MIT, ekki staðlað MIT. Haldið sýnilegum smellanlegum joobox.eu-tengli í fæti hverrar verslunar; einingar deila einum tengli."
+    },
+    {
+      "id": "support",
+      "title": "Höfundur og aðstoð",
+      "text": "Þessi ókeypis GitHub-eining býður ekki einstaklingsbundna tækniaðstoð. Uppsetning, stillingar, framleiðsluprófanir, uppfærslur og úrræðaleit eru gjaldskyld Joobox PrestaShop Cloud-þjónusta eða sérstaklega samið við JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

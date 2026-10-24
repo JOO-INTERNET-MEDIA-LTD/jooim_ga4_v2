@@ -13,6 +13,7 @@ for directory in ['classes','controllers','views','translations']:
         assert not path.is_symlink(), 'Symlinks cannot be packaged'
         if path.is_file() and path.suffix in ['.php', '.tpl', '.js', '.css', '.json', '.xlf', '.svg', '.png'] and not any(part.startswith('.') for part in path.relative_to(root).parts):
             files.append(path)
+files.extend(root.glob('README.*.md'))
 assert all(p.is_file() for p in files)
 output = root/'dist'/('audit-candidate' if '--candidate' in sys.argv else '')/('jooim_ga4_v2-v'+version+'.zip')
 output.parent.mkdir(parents=True, exist_ok=True)

@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Installerad version är aktuell eller nyare.",
   "Check GitHub": "Kontrollera GitHub",
   "Release assets": "Utgåvans filer",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – e-handelsspårning"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – e-handelsspårning",
+  "Measurement": "Mätning",
+  "Orders": "Beställningar",
+  "Advanced": "Avancerat",
+  "Product categories": "Produktkategorier",
+  "No categories": "Inga kategorier",
+  "Default category": "Standardkategori",
+  "Category hierarchy": "Kategorihierarki",
+  "Order identifier": "Beställningsidentifierare",
+  "Order ID": "Beställnings-ID",
+  "Order reference": "Beställningsreferens",
+  "Send orders from ID": "Skicka beställningar från ID",
+  "Enable User-ID": "Aktivera User-ID",
+  "Enhanced conversions for purchases": "Förbättrade konverteringar för köp",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Endast nya beställningar; noll betyder ingen gräns. Ändrade identifierare kan duplicera köp.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Värdet utesluter skatt, frakt och inslagning och drar av rabatter. Skatt och frakt skickas separat.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Valfria identifierare kräver samtycke till analys och annonsdata. Förbättrade konverteringar kräver också Google-konfiguration.",
+  "Invalid settings.": "Ogiltiga inställningar."
 }

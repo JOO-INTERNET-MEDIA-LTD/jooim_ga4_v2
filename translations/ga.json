@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Tá an leagan suiteáilte cothrom le dáta nó níos nuaí.",
   "Check GitHub": "Seiceáil GitHub",
   "Release assets": "Comhaid eisiúna",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – rianú ríomhthráchtála"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – rianú ríomhthráchtála",
+  "Measurement": "Tomhas",
+  "Orders": "Orduithe",
+  "Advanced": "Ardroghanna",
+  "Product categories": "Catagóirí táirgí",
+  "No categories": "Gan chatagóirí",
+  "Default category": "Catagóir réamhshocraithe",
+  "Category hierarchy": "Ordlathas catagóirí",
+  "Order identifier": "Aitheantóir ordaithe",
+  "Order ID": "ID ordaithe",
+  "Order reference": "Tagairt ordaithe",
+  "Send orders from ID": "Seol orduithe ón ID",
+  "Enable User-ID": "Cumasaigh User-ID",
+  "Enhanced conversions for purchases": "Tiontuithe feabhsaithe do cheannacháin",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Orduithe nua amháin; ciallaíonn náid gan teorainn. Féadfaidh aitheantóirí athraithe ceannacháin a dhúbailt.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Ní áirítear cáin, seachadadh ná pacáistiú sa luach agus baintear lascainí. Seoltar cáin agus seachadadh ar leithligh.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Teastaíonn toiliú le hanailísíocht agus sonraí fógraíochta ó aitheantóirí roghnacha. Teastaíonn cumraíocht Google ó thiontuithe feabhsaithe freisin.",
+  "Invalid settings.": "Socruithe neamhbhailí."
 }

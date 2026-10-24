@@ -1,0 +1,84 @@
+{
+  "language": "ro",
+  "title": "Manual",
+  "settings": "Setări",
+  "scope": "Ghid comun variantelor regionale; fără revizuire de către vorbitor nativ. Referința tehnică engleză conține detalii suplimentare pentru dezvoltatori.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Prezentare",
+      "text": "Măsurare GA4 a vizitelor și comerțului electronic în funcție de consimțământ."
+    },
+    {
+      "id": "features",
+      "title": "Funcții principale",
+      "text": "Automate: page_view, view_item inițial, view_cart, begin_checkout, diferențe de cantitate și purchase autorizat. Listele, selecția, livrarea/plata necesită adaptoare; refund lipsește."
+    },
+    {
+      "id": "requirements",
+      "title": "Cerințe",
+      "text": "Necesită administrator, magazin funcțional, JavaScript și hook-uri ale temei. Configurați fiecare magazin separat."
+    },
+    {
+      "id": "platforms",
+      "title": "Versiuni acceptate",
+      "text": "Țintă: PrestaShop 8.x/9.x. Sintaxă compatibilă PHP 7.4; utilizați PHP cerut de versiunea PrestaShop și testați instalarea."
+    },
+    {
+      "id": "installation",
+      "title": "Instalare",
+      "text": "Faceți copie și testați în staging. Descărcați ZIP de instalare și SHA256 din anexele GitHub, verificați suma și încărcați prin managerul modulelor. Nu instalați Source code ZIP automat."
+    },
+    {
+      "id": "configuration",
+      "title": "Configurare",
+      "text": "Introduceți GA4 Measurement ID G-…, sursa potrivită și Debug opțional. Comenzi: identitate tranzacție/ID minim. Avansat: categorii, User-ID/achiziții îmbunătățite opționale; Google/GTM separat."
+    },
+    {
+      "id": "consent",
+      "title": "Integrarea consimțământului",
+      "text": "Automat: JOObox nativ sau Cookiebot neechivoc. Basic blochează analiza necunoscută/refuzată; Advanced explicit este excepție Google limitată. Acordurile publicitare sunt independente; retragerea blochează evenimente viitoare neautorizate."
+    },
+    {
+      "id": "usage",
+      "title": "Utilizare",
+      "text": "Folosiți GA4 DebugView și diagnosticul. Coș1→2 trimite quantity 1; notificări duble fără duplicări. Valori fără taxe; purchase după reduceri fără transport/ambalare. scroll/user_engagement rămân automate Google. Corecția coșului așteaptă acceptarea comerciantului în DebugView."
+    },
+    {
+      "id": "verification",
+      "title": "Testare și verificare",
+      "text": "Testați consimțământ necunoscut, refuzat, acordat, restaurat și retras; rețea, stocare, sume și izolarea magazinelor. Diagnosticul nu dovedește acceptarea furnizorului."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Depanare",
+      "text": "Verificați magazinul, sursa consimțământului, setările, hook-urile, CSP, blocatoarele și cache-ul. Nu forțați consimțământul și nu divulgați chei/date clienți."
+    },
+    {
+      "id": "limitations",
+      "title": "Compatibilitate și limite",
+      "text": "Fără certificare juridică sau universală a platformei. Testați tema, finalizarea comenzii, optimizarea, browserele și multimagazinul. Datele trimise nu pot fi retrase; curățarea SDK depinde de furnizor."
+    },
+    {
+      "id": "faq",
+      "title": "Întrebări frecvente",
+      "text": "Nu măsoară? Verificați întâi consimțământul analitic real. Modulul nu configurează conturi Google/Heureka și nu blochează automat scripturi străine."
+    },
+    {
+      "id": "updates",
+      "title": "Actualizări",
+      "text": "Faceți copie, testați ZIP aprobat și repetați acceptarea. Verificarea versiunilor nu instalează automat actualizări."
+    },
+    {
+      "id": "license",
+      "title": "Licență",
+      "text": "Licență proprie derivată din MIT, nu MIT standard. Păstrați linkul joobox.eu vizibil și accesibil în subsolul fiecărui magazin; modulele partajează un link."
+    },
+    {
+      "id": "support",
+      "title": "Autor și asistență",
+      "text": "Modulul GitHub gratuit nu include suport tehnic individual. Instalarea, configurarea, testele productive, actualizările și depanarea sunt servicii plătite Joobox PrestaShop Cloud sau convenite cu JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

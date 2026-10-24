@@ -1,0 +1,84 @@
+{
+  "language": "sv",
+  "title": "Handbok",
+  "settings": "Inställningar",
+  "scope": "Användarhandbok gemensam för regionala varianter; ingen modersmålsgranskning. Fler utvecklardetaljer finns i den engelska tekniska referensen.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Översikt",
+      "text": "Samtyckesstyrd GA4-mätning av besök och e-handel."
+    },
+    {
+      "id": "features",
+      "title": "Huvudfunktioner",
+      "text": "Automatisk page_view, första view_item, view_cart, begin_checkout, kvantitetsändringar och behörig purchase. Listor, val, leverans/betalning kräver adaptrar; refund saknas."
+    },
+    {
+      "id": "requirements",
+      "title": "Krav",
+      "text": "Kräver administratör, fungerande butik, JavaScript och temahookar. Konfigurera varje butik separat."
+    },
+    {
+      "id": "platforms",
+      "title": "Versioner som stöds",
+      "text": "Mål: PrestaShop 8.x/9.x. PHP 7.4-kompatibel syntax; använd PHP-versionen som din PrestaShop kräver och testa installationen."
+    },
+    {
+      "id": "installation",
+      "title": "Installation",
+      "text": "Säkerhetskopiera och testa i staging. Hämta installations-ZIP och SHA256 från GitHub-releasebilagor, kontrollera hash och ladda upp via modulhanteraren. Installera inte automatiskt Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfiguration",
+      "text": "Ange GA4 Measurement ID G-…, rätt källa och valfri Debug. Ordrar: transaktionsidentitet/minsta ID. Avancerat: kategorier, valfri User-ID/utökade köp; konfigurera Google/GTM separat."
+    },
+    {
+      "id": "consent",
+      "title": "Samtyckesintegration",
+      "text": "Automatiskt: inbyggd JOObox eller entydig Cookiebot. Basic blockerar okänd/nekad analys; uttryckligt Advanced är begränsat Google-undantag. Reklamsamtycken är oberoende; återkallelse blockerar framtida obehöriga händelser."
+    },
+    {
+      "id": "usage",
+      "title": "Användning",
+      "text": "Använd GA4 DebugView och diagnostik. Varukorg1→2 skickar quantity 1; dubbla aviseringar utan dubbla händelser. Belopp exklusive skatt; purchase efter rabatt utan frakt/inslagning. scroll/user_engagement förblir automatiska Google-händelser. Korrigeringen väntar på handlarens DebugView-godkännande."
+    },
+    {
+      "id": "verification",
+      "title": "Test och verifiering",
+      "text": "Testa okänt, nekat, givet, återställt och återkallat samtycke; nätverk, lagring, belopp och butiksisolering. Diagnostik bevisar inte mottagande hos leverantören."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Felsökning",
+      "text": "Kontrollera butik, samtyckeskälla, inställningar, hookar, CSP, annonsblockerare och cache. Tvinga inte samtycke; dela inte nycklar/kunddata."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilitet och begränsningar",
+      "text": "Ingen generell juridisk eller plattformscertifiering. Testa tema, kassa, optimering, webbläsare och multibutik. Skickade data kan inte återtas; SDK-rensning är leverantörsspecifik."
+    },
+    {
+      "id": "faq",
+      "title": "Vanliga frågor",
+      "text": "Ingen mätning? Kontrollera först verkligt analyssamtycke. Modulen konfigurerar inte Google/Heureka-konton och blockerar inte andra skript automatiskt."
+    },
+    {
+      "id": "updates",
+      "title": "Uppdateringar",
+      "text": "Säkerhetskopiera, testa godkänd ZIP och upprepa acceptans. Versionskontrollen installerar inte uppdateringar automatiskt."
+    },
+    {
+      "id": "license",
+      "title": "Licens",
+      "text": "Egen MIT-härledd licens, inte standard-MIT. Behåll synlig klickbar joobox.eu-länk i varje butiks sidfot; moduler delar en länk."
+    },
+    {
+      "id": "support",
+      "title": "Författare och support",
+      "text": "Denna kostnadsfria GitHub-modul saknar individuell teknisk support. Installation, konfiguration, produktionstester, uppdateringar och felsökning är betalda Joobox PrestaShop Cloud-tjänster eller avtalas med JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Instalirana verzija je aktualna ili novija.",
   "Check GitHub": "Provjeri GitHub",
   "Release assets": "Datoteke izdanja",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – praćenje e-trgovine"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – praćenje e-trgovine",
+  "Measurement": "Mjerenje",
+  "Orders": "Narudžbe",
+  "Advanced": "Napredno",
+  "Product categories": "Kategorije proizvoda",
+  "No categories": "Bez kategorija",
+  "Default category": "Zadana kategorija",
+  "Category hierarchy": "Hijerarhija kategorija",
+  "Order identifier": "Identifikator narudžbe",
+  "Order ID": "ID narudžbe",
+  "Order reference": "Referenca narudžbe",
+  "Send orders from ID": "Šalji narudžbe od ID-a",
+  "Enable User-ID": "Omogući User-ID",
+  "Enhanced conversions for purchases": "Poboljšane konverzije kupnji",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Samo nove narudžbe; nula znači bez ograničenja. Promjena identifikatora može udvostručiti kupnje.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Vrijednost isključuje porez, dostavu i pakiranje te odbija popuste. Porez i dostava šalju se odvojeno.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Neobavezni identifikatori zahtijevaju privolu za analitiku i oglasne podatke. Poboljšane konverzije zahtijevaju i postavke Googlea.",
+  "Invalid settings.": "Nevaljane postavke."
 }

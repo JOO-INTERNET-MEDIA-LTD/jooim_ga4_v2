@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Nainstalovaná verze je aktuální nebo novější.",
   "Check GitHub": "Zkontrolovat GitHub",
   "Release assets": "Přílohy vydání",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – měření elektronického obchodu"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – měření elektronického obchodu",
+  "Measurement": "Měření",
+  "Orders": "Objednávky",
+  "Advanced": "Pokročilé",
+  "Product categories": "Kategorie produktů",
+  "No categories": "Bez kategorií",
+  "Default category": "Výchozí kategorie",
+  "Category hierarchy": "Hierarchie kategorií",
+  "Order identifier": "Identifikátor objednávky",
+  "Order ID": "ID objednávky",
+  "Order reference": "Reference objednávky",
+  "Send orders from ID": "Odesílat objednávky od ID",
+  "Enable User-ID": "Povolit User-ID",
+  "Enhanced conversions for purchases": "Rozšířené konverze nákupů",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Pouze nové objednávky; nula znamená bez omezení. Změna identifikátorů může zdvojit nákupy.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Hodnota je bez daně, dopravy a balného a po odečtení slev. Daň a doprava se odesílají samostatně.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Volitelné identifikátory vyžadují souhlas s analytikou a reklamními údaji uživatele. Rozšířené konverze vyžadují také nastavení v Google.",
+  "Invalid settings.": "Neplatné nastavení."
 }

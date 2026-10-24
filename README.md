@@ -1,11 +1,118 @@
 # Google Analytics 4 – Ecommerce Tracking
 
+[English](README.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Polski](README.pl.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Suomi](README.fi.md) · [Українська](README.uk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Slovenščina](README.sl.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Íslenska](README.is.md) · [Lëtzebuergesch](README.lb.md) · [Gaeilge](README.ga.md) · [Malti](README.mt.md)
+
+`en-us` → [English](README.md) · `en-ca` → [English](README.md) · `en-ie` → [English](README.md) · `fr-fr` → [Français](README.fr.md) · `fr-be` → [Français](README.fr.md) · `fr-ca` → [Français](README.fr.md) · `fr-lu` → [Français](README.fr.md) · `de-de` → [Deutsch](README.de.md) · `de-be` → [Deutsch](README.de.md) · `de-lu` → [Deutsch](README.de.md) · `nl-nl` → [Nederlands](README.nl.md) · `nl-be` → [Nederlands](README.nl.md) · `lb-lu` → [Lëtzebuergesch](README.lb.md) · `nb-no` → [Norsk bokmål](README.nb.md) · `no` → [Norsk bokmål](README.nb.md) · `nn` → [Norsk bokmål](README.nb.md) · `nn-no` → [Norsk bokmål](README.nb.md) · `is-is` → [Íslenska](README.is.md)
+
+`jooim_ga4_v2` · `1.01.01`
+
+User guide. Regional variants share this language guide; no native-speaker review is claimed. The English technical reference below contains additional developer details.
+
+<!-- user-guide:overview -->
+## Overview
+
+Consent-aware GA4 visits and ecommerce measurement.
+
+<!-- user-guide:features -->
+## Main features
+
+Automatic page_view, initial view_item, view_cart, begin_checkout, cart quantity deltas and authorized purchase. Product-list, selection, shipping and payment events require adapters; refunds are not implemented.
+
+<!-- user-guide:requirements -->
+## Requirements
+
+Administrator access, a working shop, JavaScript and the theme hooks are required. Configure each multishop store separately.
+
+<!-- user-guide:platforms -->
+## Supported versions
+
+Target: PrestaShop 8.x and 9.x. Runtime syntax is PHP 7.4-compatible; use the PHP version supported by your exact PrestaShop release. Test the actual installation.
+
+<!-- user-guide:installation -->
+## Installation
+
+Back up and test on staging. Download the installation ZIP and SHA256 from GitHub release assets, verify the checksum and upload through Module Manager. Do not install the automatic Source code ZIP.
+
+<!-- user-guide:configuration -->
+## Configuration
+
+Enter GA4 Measurement ID G-…, choose the matching consent source and optional Debug mode. Orders: transaction identity and minimum order ID. Advanced: categories, opt-in User-ID and enhanced purchases; configure the Google/GTM side separately.
+
+<!-- user-guide:consent -->
+## Consent integration
+
+Automatic selection uses native JOObox or unambiguous Cookiebot. Basic blocks unknown/denied analytics; explicit Advanced is a restricted Google exception. Advertising grants stay independent; withdrawal blocks future unauthorized events.
+
+<!-- user-guide:usage -->
+## Usage
+
+Use GA4 DebugView and local diagnostics. Cart 1→2 sends quantity 1; dual notifications must not duplicate events. Values exclude tax; purchase excludes shipping/wrapping after discounts. scroll and user_engagement remain Google automatic. The cart fix still needs merchant DebugView acceptance.
+
+<!-- user-guide:verification -->
+## Testing and verification
+
+Test unknown, denied, granted, restored and withdrawn consent; inspect actual network requests and browser storage. Check product/order amounts and two-shop isolation. Diagnostics do not prove vendor acceptance.
+
+<!-- user-guide:troubleshooting -->
+## Troubleshooting
+
+Check the selected shop, consent source, saved settings, theme hooks, CSP, ad blockers and caches. Never force consent or share keys/customer data in diagnostic output.
+
+<!-- user-guide:limitations -->
+## Compatibility and limitations
+
+No blanket legal or platform certification. Test themes, checkout, cache optimizers, browsers and multishop. Already transmitted data cannot be recalled; external SDK cleanup needs vendor-specific handling.
+
+<!-- user-guide:faq -->
+## Frequently asked questions
+
+No tracking? Check actual analytics consent first. Installing a module does not configure Google/Heureka accounts or automatically block unrelated scripts.
+
+<!-- user-guide:updates -->
+## Updates
+
+Back up, install a reviewed release ZIP on staging and repeat acceptance checks. The update panel checks metadata; it does not install updates automatically.
+
+<!-- user-guide:license -->
+## License
+
+Custom MIT-derived license, not standard MIT. Retain the visible clickable joobox.eu footer credit in every shop; installed Joobox modules share one credit.
+
+[Joobox Module License 1.0](LICENSE) · [joobox.eu](https://joobox.eu/)
+
+<!-- user-guide:support -->
+## Author and support
+
+This free GitHub module has no individual technical support. Installation, configuration, production testing, updates and troubleshooting are paid Joobox PrestaShop Cloud services or services expressly agreed with JOO INTERNET MEDIA LTD.
+
+[JOO INTERNET MEDIA LTD](https://joobox.eu/) · [Joobox](https://support.joobox.eu) · [GitHub](https://github.com/JOO-INTERNET-MEDIA-LTD/jooim_ga4_v2)
+
+<!-- user-guide:example -->
+```text
+PrestaShop 8.x / 9.x
+jooim_ga4_v2 1.01.01
+```
+
+```js
+window.jooboxGa4.diagnostics();
+```
+
+`page_view` · `view_item` · `view_cart` · `begin_checkout` · `add_to_cart` · `remove_from_cart` · `purchase`
+
+[English](README.md#technical-reference)
+
+<a id="technical-reference"></a>
+
+<!-- preserved-technical-reference -->
+
+# Google Analytics 4 – Ecommerce Tracking
+
 Measure storefront visits and ecommerce activity with shop-specific GA4 configuration and explicit analytics consent.
 
 | | |
 | --- | --- |
 | Module | `jooim_ga4_v2` |
-| Version | `1.01.00` |
+| Version | `1.01.01` |
 | Target platforms | PrestaShop 8.x and 9.x |
 | PHP | 7.4-compatible module syntax; use the PHP version required by your PrestaShop release |
 | Author | JOO INTERNET MEDIA LTD |
@@ -21,7 +128,7 @@ Measure storefront visits and ecommerce activity with shop-specific GA4 configur
 - Product combination identifiers, tax-exclusive ecommerce prices and the relevant cart or order currency.
 - Purchase deduplication within a browser tab and stable transaction identifiers containing the shop and order IDs.
 - Integration API for additional product-list, shipping, payment and wishlist events.
-- English base text and 37 language catalogues, including regional variants.
+- English base text and 38 locale catalogues, including regional variants.
 - Joobox support links, manual GitHub release checks and frontend footer attribution linking to [joobox.eu](https://joobox.eu/).
 
 ## Installation
@@ -39,7 +146,7 @@ The installation ZIP contains a single `jooim_ga4_v2/` directory with `jooim_ga4
 
 ## Configuration and consent
 
-Settings include analytics enablement, the GA4 Measurement ID and debug mode. Configuration changes require module-edit permission and access to the selected shop. Group-wide and all-shop configuration are not supported.
+Settings are grouped into Measurement, Orders and Advanced tabs, with a shared explicit Save action. Measurement includes enablement, Measurement ID, debug mode, consent provider and product category mode. Orders includes transaction identifiers and a minimum internal order ID. Advanced contains opt-in User-ID and enhanced purchase conversions. Configuration changes require module-edit permission and access to the selected shop. Group-wide and all-shop configuration are not supported.
 
 With `jooim_cookie_banner` 1.1.0 or newer enabled, integration is automatic: the banner owns Google defaults and updates, and this module reads its effective signals. Both initial consent and later decisions work regardless of script initialization order. An expected but missing banner API keeps tracking blocked; legacy flags cannot override the banner.
 
@@ -74,9 +181,17 @@ In Basic mode, the module does not load the Google tag or request AJAX cart snap
 | `view_item` | Initial product-page render |
 | `view_cart` | Cart-page render |
 | `begin_checkout` | Checkout-page render |
-| `add_to_cart` | Positive quantity change following the theme's `updatedCart` event |
-| `remove_from_cart` | Negative quantity change following the theme's `updatedCart` event |
+| `add_to_cart` | Positive quantity delta after `updateCart` or `updatedCart` |
+| `remove_from_cart` | Negative quantity delta after `updateCart` or `updatedCart` |
 | `purchase` | Authorized order-confirmation render |
+
+Cart tracking compares confirmed cart states, rather than button clicks or the AJAX response's resulting line quantity. For example, 1 → 2 sends quantity 1. Full `resp.cart.products` snapshots preserve rapid successive changes; duplicate notifications with the same quantities produce no additional event. Product, combination and numeric customization identifiers form the line identity. Failed mutations are ignored. Missing tax-exclusive prices are resolved through the private current-cart endpoint, never inferred from formatted tax-inclusive prices. Cart event values are rounded to six decimal places, consistent with the existing payload mapper.
+
+Themes providing only refresh notifications use a serialized current-cart fetch. Such notifications cannot reconstruct intermediate mutations or arbitrary response ordering without full snapshots/server revisions. An unavailable price suppresses the affected event rather than inventing a value. After consent restoration, initialization establishes a baseline without replaying previously denied mutations. Cart state remains in memory, without new persistent browser storage.
+
+`scroll` is supplied by GA4 Enhanced Measurement when enabled; `user_engagement` is collected automatically by Google. This module adds neither event manually and preserves `send_page_view: false` together with its explicit page view. Check your GA4/GTM configuration for additional page-view or ecommerce publishers. See [Google's event documentation](https://developers.google.com/analytics/devguides/collection/ga4/events).
+
+The merchant previously confirmed `page_view`, `view_item`, `view_cart`, `purchase`, `remove_from_cart`, `scroll` and `user_engagement` in DebugView. The 1.01.01 cart fix is locally regression-tested; corrected `add_to_cart` still requires merchant DebugView acceptance after installation.
 
 Prices use PrestaShop's current pricing context. Cart events use the visitor's currency and product prices after product-level reductions, excluding tax; separate cart-rule coupons are not allocated to these events. Purchase events use the order's stored currency and totals, with product revenue excluding tax, shipping and wrapping. Order-level adjustments are allocated proportionally to purchase item prices; the tax field contains the order's total tax.
 
@@ -99,7 +214,7 @@ Send these events after the relevant action succeeds, using real tax-exclusive p
 
 ## Privacy
 
-The module does not map customer names, email addresses, addresses or customer IDs into analytics events. It removes query strings and fragments from page and referrer URLs, uses a generic page title and restricts custom events to supported ecommerce fields. It does not create its own persistent visitor identifier or analytics tables.
+By default the module sends no customer identifiers. Optional User-ID uses an opaque, shop-scoped HMAC for signed-in non-guest customers. Optional enhanced purchase conversions send only a normalized SHA-256 email hash for a purchase owned by the current customer session and shop. Both features require analytics_storage and ad_user_data grants, remain disabled by default and respect DNT/GPC. Email hashes and User-ID remain pseudonymous personal data. No raw email, names, phone numbers or addresses are sent by these features. Page and referrer query strings/fragments are removed, and custom ecommerce fields remain allowlisted. No identifier is stored in sessionStorage by this module; ordinary purchase deduplication continues to use sessionStorage after consent.
 
 Google Analytics may create cookies and process visitor data after consent. URL paths, product names and custom integrations must also be kept free of personal data. Site-wide privacy compliance depends on the consent manager, Google stream settings and the store's complete configuration.
 
@@ -150,7 +265,7 @@ English, French, German, Polish, Czech, Slovak, Spanish, Italian, Portuguese, Du
 
 Regional catalogues cover French, Dutch and German for Belgium; English and French for Canada; and French, German and Luxembourgish for Luxembourg. Norwegian `nb` and Irish English `en-ie` aliases are also included.
 
-Administration text follows the employee's language; storefront attribution follows the visitor's language. English is the fallback. Catalogues are maintained in `translations/*.json`; editing them through PrestaShop's Translation Manager is not supported. Native-speaker review is recommended.
+Administration text follows the employee's language; storefront attribution follows the visitor's language. English is the fallback. Bundled JSON catalogs provide deterministic fallback; native XLIFF catalogs expose supported texts in PrestaShop’s module translation editor. Native-speaker review is recommended.
 
 ## Support
 
@@ -183,15 +298,15 @@ python3 tools/build.py --candidate
 The build creates:
 
 ```text
-dist/audit-candidate/jooim_ga4_v2-v1.01.00.zip
-dist/audit-candidate/jooim_ga4_v2-v1.01.00.zip.sha256
+dist/audit-candidate/jooim_ga4_v2-v1.01.01.zip
+dist/audit-candidate/jooim_ga4_v2-v1.01.01.zip.sha256
 ```
 
 Verify the checksum from the distribution directory:
 
 ```sh
 cd dist/audit-candidate
-shasum -a 256 -c jooim_ga4_v2-v1.01.00.zip.sha256
+shasum -a 256 -c jooim_ga4_v2-v1.01.01.zip.sha256
 ```
 
 Full project documentation is maintained locally in `docs/`. The `docs/` and `dist/` directories are ignored by Git. Installation archives exclude documentation, Git metadata, tests and build tools.
@@ -219,10 +334,68 @@ This version is distributed under **[Joobox Module License 1.0](LICENSE)**, a cu
 Each online store using this module, including modified versions and every shop in a multishop installation, must retain a visible, readable and clickable footer link with the anchor text **joobox.eu** pointing to **https://joobox.eu/**. Distributors must preserve the attribution condition and functionality. See the license for the full terms.
 
 
-## Localization and appearance
+## Localization
 
 English is the source language. Bundled JSON dictionaries provide deterministic locale → language → English fallback; native PrestaShop XLIFF dictionaries and literal extraction manifests expose the same wordings under `International > Translations > Installed modules translations`. Installed languages are required for the native editor. Existing classic dictionaries remain available where present. Belgian locales use Dutch, French or German; Canadian locales use English or French. Norwegian Bokmål, Luxembourgish and Icelandic catalogs are included. These regional names do not imply separate languages.
 
 Catalog presence and structural validation do not certify translation quality. Some diagnostic and legacy wordings still fall back to English. Run `python3 tools/check-translations.py` for exact per-locale unchanged-English inventories in the ignored local `docs/appearance-localization/` directory. Native speaker review and installation-level native editor checks remain required.
 
-The `Appearance & Colors` tab explains why this tracking module has no customer-facing banner or dialog to style. Its shared footer credit follows the storefront theme. Configure consent appearance in the active consent manager. No additional consent prompt or nonfunctional color settings are introduced.
+
+## Cart endpoint troubleshooting
+
+The read-only `/module/jooim_ga4_v2/cart` route returns a JSON snapshot of the current visitor’s current-shop cart. It is always dispatched as AJAX after native controller construction, even for an older cached client without a JSON Accept header. It does not render theme content/header/footer. Current clients explicitly request `application/json`. Cross-origin requests and disabled tracking remain rejected; no supplied cart/shop ID selects another visitor’s cart.
+
+If a previous installation returns HTTP 500, update the module files, clear PrestaShop/Smarty and external caches, then check the cart request in browser developer tools after analytics consent. The expected response is HTTP 200 with JSON. A separate bot-protection HTML response is not JSON; a persistent failure requires the matching PHP error-log entry. No live production fix is implied by local regression tests.
+
+Settings use three functional, localized tabs: Measurement, Orders and Advanced. There is no appearance tab. Diagnostics display the translated configured provider name. Automatic refunds, historic order backfill and conversion-value switches remain outside this implementation. Purchase values remain tax/shipping/wrapping-exclusive after discounts.
+
+## Additional ecommerce settings
+
+| Tab / option | Default | Behavior |
+| --- | --- | --- |
+| Measurement / Product categories | No categories | Optionally send the current shop/language’s default product category or root-to-leaf hierarchy, up to item_category5. Home/root categories are excluded from the hierarchy. Historical orders use the current product taxonomy; deleted products cannot be reconstructed. |
+| Orders / Order identifier | Order ID | Preserve existing shop-ID + order-ID. Reference mode sends shop-ID + reference + internal order-ID because multiple native orders can share one reference. Changing modes may bypass previously recorded deduplication identities. |
+| Orders / Send orders from ID | 0 | Inclusive lower bound on internal order ID for future confirmation events; zero imposes no limit. This does not import historical orders or confirm payment settlement. |
+| Advanced / User-ID | Off | An authenticated, non-guest customer receives a shop-scoped opaque identifier through the private endpoint after both required consents. It is a Google configuration value, not a user property or custom event field. |
+| Advanced / Enhanced conversions for purchases | Off | On an eligible purchase only, send sha256_email_address under user_data. Guests qualify only with a live guest session owning that order; possession of an order URL alone does not expose an email hash. |
+
+Before enabling enhanced conversions, enable **User-provided data collection** and the corresponding Google tag capabilities in the correct GA4 property, review Google’s terms, update your privacy/CMP disclosures, and validate the setup. Enabling this module option cannot configure or certify the Google account. Automatic scraping of form fields is not implemented. Google Ads enhanced conversions are a separate setup.
+
+For direct tagging, User-ID is configured for the selected Measurement ID and the hash is scoped to the purchase event. For GTM, map the data-layer `user_id` into the Google tag configuration. Fire/update that Google tag on the module’s `jooim_ga4_identity` custom event with automatic page views disabled, so the configuration is updated before following measurement events. Map purchase-event `user_data` into the GA4 purchase event tag. Use the module’s event triggers; avoid duplicate automatic purchase tags. Hash data is cleared from the data-layer model immediately after the purchase event. No direct Google loader is added in GTM mode. Test your actual container configuration.
+
+The private identity endpoint uses the current first-party customer session and shop; it never accepts a customer ID from the caller. It requires same-origin/custom consent-intent headers, refuses DNT/GPC and sends private/no-store responses. These browser headers are not a signed consent receipt and must not be treated as authorization for a server-side tracking job. The browser’s authoritative CMP state gates both requests and measurement. Identifier responses arriving after withdrawal are ignored and pending requests are aborted. Identifier failure/timeouts do not prevent anonymous ecommerce measurement.
+
+Normal login/logout navigation starts a new page with cleared identifier configuration. BFCache restoration refreshes identifiers. Custom AJAX login/logout implementations must call `window.jooboxGa4.refreshIdentity()` or dispatch `joobox:ga4-identity-refresh` after the session change; this prevents stale account identity in an existing document. Initial page/purchase events wait for the optional identifier request (bounded to eight seconds in browsers with AbortController). An identifier grant after an already emitted purchase does not resend that purchase.
+
+All settings are stored for the selected shop. A random User-ID signing salt is created only by an authorized settings save when User-ID is first enabled; never publish configuration/database backups containing that salt. No customer-specific fields or hashes are embedded in cacheable storefront HTML. No database migration, queue or external dependency is added.
+
+Official implementation references: [GA4 User-ID](https://developers.google.com/analytics/devguides/collection/ga4/user-id), [user-provided data with gtag.js](https://support.google.com/analytics/answer/14171598?hl=en) and [GA4 ecommerce](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce).
+
+### Local cart regression test
+
+On macOS with JavaScriptCore:
+
+```sh
+/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc tests/cart-events.js -- views/js/front.js
+```
+
+This uses native promises and synthetic event/fetch doubles, with no Google requests. `window.jooboxGa4.diagnostics()` exposes cart source counts, state transitions, duplicate/stale suppression and failures, without cart contents or customer identifiers. `remoteAcceptance` remains `not-verified`; counters do not prove Google receipt.
+
+## Multilingual user documentation and Back Office Manual
+
+The language selector links to 28 equivalent user guides in root-level `README.<language>.md` files. English remains `README.md`. Regional French/Dutch/German Belgian variants and English/French Canadian variants use their canonical language guides. Norwegian `no`/`nn` use the Bokmål guide; a separate Nynorsk translation is not supplied. Icelandic and Luxembourgish guides are included. The original extended English technical reference is retained here for developer and detailed integration information.
+
+Open the module configuration and choose **Manual** below the module icon/title. The tab caption and its 15 user-guide sections follow the Back Office language, with regional-language and English fallback. It is read-only, works without external requests and shares its source paragraphs with the localized README. Existing configuration permissions, save forms and frontend consent/measurement behavior remain unchanged. The Heureka settings panel now has Settings and Manual tabs; GA4 keeps Measurement, Orders and Advanced plus Manual; the banner appends Manual to its existing tabs.
+
+Documentation maintenance:
+
+```sh
+python3 tools/readme/make.py
+python3 tools/readme/make.py --check
+python3 tools/readme/check.py
+php tools/readme/test.php
+```
+
+Edit `tools/readme/locales.json`, update every affected language, regenerate README/Manual files and update the internal project records with every functional change. Commit the public user guides, source messages, renderer and runtime Manual JSON together. `check.py` checks required sections/locales, navigation and local links, technical tokens, API spellings, versions, encoding and exact generated content. Identical untranslated English paragraphs are errors; this cannot certify semantic translation quality. Native-speaker review is not claimed. Internal reports remain in ignored `docs/`; they are not runtime documentation.
+
+Installation archives include localized user README files so their language links work after extraction, as well as the local Manual content. They exclude the documentation generator, tests, internal reports and AGENTS.md. Local candidates are not published releases.

@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Versiunea instalată este actuală sau mai nouă.",
   "Check GitHub": "Verifică GitHub",
   "Release assets": "Fișierele versiunii",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – urmărire comerț electronic"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – urmărire comerț electronic",
+  "Measurement": "Măsurare",
+  "Orders": "Comenzi",
+  "Advanced": "Avansat",
+  "Product categories": "Categorii de produse",
+  "No categories": "Fără categorii",
+  "Default category": "Categoria implicită",
+  "Category hierarchy": "Ierarhia categoriilor",
+  "Order identifier": "Identificatorul comenzii",
+  "Order ID": "ID comandă",
+  "Order reference": "Referința comenzii",
+  "Send orders from ID": "Trimite comenzi începând cu ID",
+  "Enable User-ID": "Activează User-ID",
+  "Enhanced conversions for purchases": "Conversii îmbunătățite pentru achiziții",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Doar comenzi noi; zero înseamnă fără limită. Schimbarea identificatorilor poate dubla achizițiile.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Valoarea exclude taxele, livrarea și ambalarea și scade reducerile. Taxele și livrarea sunt trimise separat.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Identificatorii opționali necesită consimțământ pentru analiză și date publicitare. Conversiile îmbunătățite necesită și configurarea Google.",
+  "Invalid settings.": "Setări nevalide."
 }

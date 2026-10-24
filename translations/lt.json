@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Įdiegta versija yra dabartinė arba naujesnė.",
   "Check GitHub": "Tikrinti GitHub",
   "Release assets": "Leidimo failai",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – el. prekybos sekimas"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – el. prekybos sekimas",
+  "Measurement": "Matavimas",
+  "Orders": "Užsakymai",
+  "Advanced": "Išplėstinės",
+  "Product categories": "Produktų kategorijos",
+  "No categories": "Be kategorijų",
+  "Default category": "Numatytoji kategorija",
+  "Category hierarchy": "Kategorijų hierarchija",
+  "Order identifier": "Užsakymo identifikatorius",
+  "Order ID": "Užsakymo ID",
+  "Order reference": "Užsakymo nuoroda",
+  "Send orders from ID": "Siųsti užsakymus nuo ID",
+  "Enable User-ID": "Įjungti User-ID",
+  "Enhanced conversions for purchases": "Patobulintos pirkimų konversijos",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Tik nauji užsakymai; nulis reiškia be ribos. Pakeisti identifikatoriai gali dubliuoti pirkimus.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Vertė neapima mokesčių, pristatymo ir pakavimo, o nuolaidos atimamos. Mokesčiai ir pristatymas siunčiami atskirai.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Pasirenkamiems identifikatoriams reikia sutikimo dėl analizės ir reklamos duomenų. Patobulintoms konversijoms reikia ir Google nustatymų.",
+  "Invalid settings.": "Netinkami nustatymai."
 }

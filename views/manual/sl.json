@@ -1,0 +1,84 @@
+{
+  "language": "sl",
+  "title": "Priročnik",
+  "settings": "Nastavitve",
+  "scope": "Uporabniški priročnik za regionalne različice; brez pregleda maternega govorca. Dodatne razvojne podrobnosti so v angleški tehnični dokumentaciji.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Pregled",
+      "text": "Merjenje obiskov in e-trgovine GA4 glede na soglasje."
+    },
+    {
+      "id": "features",
+      "title": "Glavne funkcije",
+      "text": "Samodejni page_view, začetni view_item, view_cart, begin_checkout, količinske razlike in dovoljen purchase. Seznami, izbira, dostava/plačilo zahtevajo adapterje; refund ni izveden."
+    },
+    {
+      "id": "requirements",
+      "title": "Zahteve",
+      "text": "Potrebni so skrbnik, delujoča trgovina, JavaScript in kljuke teme. Vsako trgovino nastavite posebej."
+    },
+    {
+      "id": "platforms",
+      "title": "Podprte različice",
+      "text": "Cilj: PrestaShop 8.x/9.x. Sintaksa združljiva s PHP 7.4; uporabite PHP, ki ga zahteva vaš PrestaShop, in preverite namestitev."
+    },
+    {
+      "id": "installation",
+      "title": "Namestitev",
+      "text": "Varnostno kopirajte in testirajte izven produkcije. Prenesite namestitveni ZIP in SHA256 iz prilog GitHub izdaje, preverite vsoto in naložite z upraviteljem modulov. Ne uporabljajte samodejnega Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Nastavitve",
+      "text": "Vnesite GA4 Measurement ID G-…, ustrezen vir in neobvezni Debug. Naročila: identiteta transakcije/najmanjši ID. Napredno: kategorije, neobvezni User-ID/izboljšani nakupi; Google/GTM nastavite posebej."
+    },
+    {
+      "id": "consent",
+      "title": "Integracija soglasja",
+      "text": "Samodejno: izvorni JOObox ali nedvoumen Cookiebot. Basic blokira neznano/zavrnjeno analitiko; izrecni Advanced je omejena Google izjema. Oglasna soglasja so neodvisna; umik blokira prihodnje nedovoljene dogodke."
+    },
+    {
+      "id": "usage",
+      "title": "Uporaba",
+      "text": "Uporabite GA4 DebugView in diagnostiko. Košarica1→2 pošlje quantity 1; dvojna obvestila brez dvojnikov. Vrednosti brez davka; purchase po popustih brez dostave/pakiranja. scroll/user_engagement zbira Google samodejno. Popravek čaka trgovčevo potrditev v DebugView."
+    },
+    {
+      "id": "verification",
+      "title": "Testiranje in preverjanje",
+      "text": "Preverite neznano, zavrnjeno, dano, obnovljeno in umaknjeno soglasje; omrežje, shrambo, zneske in ločevanje trgovin. Diagnostika ne dokazuje prejema pri ponudniku."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Odpravljanje težav",
+      "text": "Preverite trgovino, vir soglasja, nastavitve, kljuke, CSP, blokatorje in predpomnilnik. Ne vsiljujte soglasja ali delite ključev/podatkov strank."
+    },
+    {
+      "id": "limitations",
+      "title": "Združljivost in omejitve",
+      "text": "Brez splošnega pravnega ali platformnega certifikata. Preizkusite temo, blagajno, optimizacijo, brskalnike in več trgovin. Poslanih podatkov ni mogoče priklicati; čiščenje SDK je odvisno od ponudnika."
+    },
+    {
+      "id": "faq",
+      "title": "Pogosta vprašanja",
+      "text": "Ni meritev? Najprej preverite dejansko analitično soglasje. Modul ne nastavlja računov Google/Heureka in ne blokira tujih skript samodejno."
+    },
+    {
+      "id": "updates",
+      "title": "Posodobitve",
+      "text": "Varnostno kopirajte, testirajte odobren ZIP in ponovite prevzem. Preverjanje različic ne namešča posodobitev samodejno."
+    },
+    {
+      "id": "license",
+      "title": "Licenca",
+      "text": "Lastna licenca na osnovi MIT, ne standardni MIT. V nogi vsake trgovine ohranite vidno povezavo joobox.eu; moduli delijo eno povezavo."
+    },
+    {
+      "id": "support",
+      "title": "Avtor in podpora",
+      "text": "Brezplačni GitHub modul nima individualne tehnične podpore. Namestitev, nastavitve, produkcijski preizkusi, posodobitve in odpravljanje težav so plačljive storitve Joobox PrestaShop Cloud ali dogovorjene z JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Uppsetta útgáfan er sú nýjasta eða nýrri.",
   "Check GitHub": "Athuga GitHub",
   "Release assets": "Viðhengi útgáfu",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – rakning netverslunar"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – rakning netverslunar",
+  "Measurement": "Mæling",
+  "Orders": "Pantanir",
+  "Advanced": "Ítarlegt",
+  "Product categories": "Vöruflokkar",
+  "No categories": "Engir flokkar",
+  "Default category": "Sjálfgefinn flokkur",
+  "Category hierarchy": "Flokkastigveldi",
+  "Order identifier": "Pöntunarauðkenni",
+  "Order ID": "Pöntunarnúmer",
+  "Order reference": "Tilvísun pöntunar",
+  "Send orders from ID": "Senda pantanir frá auðkenni",
+  "Enable User-ID": "Virkja User-ID",
+  "Enhanced conversions for purchases": "Auknar viðskiptamælingar fyrir kaup",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Aðeins nýjar pantanir; núll merkir engin takmörk. Breytt auðkenni geta tvítalið kaup.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Virðið undanskilur skatt, sendingu og umbúðir og dregur frá afslætti. Skattur og sending eru send sérstaklega.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Valfrjáls auðkenni krefjast samþykkis fyrir greiningu og auglýsingagögn. Auknar mælingar krefjast einnig uppsetningar hjá Google.",
+  "Invalid settings.": "Ógildar stillingar."
 }

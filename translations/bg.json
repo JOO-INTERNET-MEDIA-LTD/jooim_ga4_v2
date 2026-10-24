@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Инсталираната версия е актуална или по-нова.",
   "Check GitHub": "Проверка на GitHub",
   "Release assets": "Файлове на изданието",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – проследяване на електронна търговия"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – проследяване на електронна търговия",
+  "Measurement": "Измерване",
+  "Orders": "Поръчки",
+  "Advanced": "Разширени",
+  "Product categories": "Категории продукти",
+  "No categories": "Без категории",
+  "Default category": "Категория по подразбиране",
+  "Category hierarchy": "Йерархия на категориите",
+  "Order identifier": "Идентификатор на поръчката",
+  "Order ID": "ID на поръчката",
+  "Order reference": "Референция на поръчката",
+  "Send orders from ID": "Изпращане на поръчки от ID",
+  "Enable User-ID": "Активиране на User-ID",
+  "Enhanced conversions for purchases": "Подобрени реализации за покупки",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Само нови поръчки; нула означава без ограничение. Промяната на идентификаторите може да дублира покупки.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Стойността изключва данъци, доставка и опаковане и приспада отстъпките. Данъците и доставката се изпращат отделно.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Незадължителните идентификатори изискват съгласие за анализи и рекламни данни. Подобрените реализации изискват и настройка в Google.",
+  "Invalid settings.": "Невалидни настройки."
 }

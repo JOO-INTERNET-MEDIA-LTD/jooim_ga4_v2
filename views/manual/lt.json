@@ -1,0 +1,84 @@
+{
+  "language": "lt",
+  "title": "Vadovas",
+  "settings": "Nustatymai",
+  "scope": "Regioniniams variantams bendras naudotojo vadovas; gimtakalbio patikra neatlikta. Papildoma kūrėjų informacija pateikta angliškoje techninėje nuorodoje.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Apžvalga",
+      "text": "GA4 apsilankymų ir el. prekybos matavimas pagal sutikimą."
+    },
+    {
+      "id": "features",
+      "title": "Pagrindinės funkcijos",
+      "text": "Automatiniai page_view, pradinis view_item, view_cart, begin_checkout, kiekio skirtumai ir leistinas purchase. Sąrašams, pasirinkimui, pristatymui/mokėjimui reikia adapterių; refund nėra."
+    },
+    {
+      "id": "requirements",
+      "title": "Reikalavimai",
+      "text": "Reikia administratoriaus, veikiančios parduotuvės, JavaScript ir temos kablių. Kiekvieną parduotuvę konfigūruokite atskirai."
+    },
+    {
+      "id": "platforms",
+      "title": "Palaikomos versijos",
+      "text": "Tikslas: PrestaShop 8.x/9.x. Su PHP 7.4 suderinama sintaksė; naudokite konkrečiam PrestaShop reikalingą PHP ir patikrinkite diegimą."
+    },
+    {
+      "id": "installation",
+      "title": "Diegimas",
+      "text": "Sukurkite kopiją ir testuokite bandomojoje aplinkoje. Atsisiųskite diegimo ZIP ir SHA256 iš GitHub laidos priedų, patikrinkite sumą ir įkelkite per modulių valdymą. Nenaudokite automatinio Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigūracija",
+      "text": "Įveskite GA4 Measurement ID G-…, tinkamą šaltinį ir neprivalomą Debug. Užsakymai: operacijos tapatybė/minimalus ID. Išplėstiniai: kategorijos, neprivalomi User-ID/patobulinti pirkimai; Google/GTM atskirai."
+    },
+    {
+      "id": "consent",
+      "title": "Sutikimo integracija",
+      "text": "Automatiškai: savasis JOObox arba aiškus Cookiebot. Basic blokuoja nežinomą/atmestą analitiką; aiškus Advanced yra ribota Google išimtis. Reklamos sutikimai nepriklausomi; atšaukimas blokuoja būsimus neleistinus įvykius."
+    },
+    {
+      "id": "usage",
+      "title": "Naudojimas",
+      "text": "Naudokite GA4 DebugView ir diagnostiką. Krepšelis1→2 siunčia quantity 1; dvigubi pranešimai be įvykių dubliavimo. Sumos be mokesčių; purchase po nuolaidų be pristatymo/pakavimo. scroll/user_engagement lieka automatiniai Google. Pataisa laukia pardavėjo DebugView priėmimo."
+    },
+    {
+      "id": "verification",
+      "title": "Testavimas ir patikra",
+      "text": "Tikrinkite nežinomą, atmestą, suteiktą, atkurtą ir atšauktą sutikimą; tinklą, saugyklą, sumas ir parduotuvių izoliavimą. Diagnostika neįrodo tiekėjo priėmimo."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Trikčių šalinimas",
+      "text": "Patikrinkite parduotuvę, sutikimo šaltinį, nustatymus, kablius, CSP, reklamų blokavimą ir podėlį. Neverskite sutikti ir neskelbkite raktų/klientų duomenų."
+    },
+    {
+      "id": "limitations",
+      "title": "Suderinamumas ir apribojimai",
+      "text": "Nėra visuotinio teisinio ar platformos sertifikavimo. Testuokite temą, atsiskaitymą, optimizavimą, naršykles ir kelias parduotuves. Išsiųstų duomenų neatsiimsite; SDK valymas priklauso nuo tiekėjo."
+    },
+    {
+      "id": "faq",
+      "title": "Dažni klausimai",
+      "text": "Nėra matavimų? Pirmiausia patikrinkite tikrąjį analitikos sutikimą. Modulis nekonfigūruoja Google/Heureka paskyrų ir automatiškai neblokuoja svetimų scenarijų."
+    },
+    {
+      "id": "updates",
+      "title": "Atnaujinimai",
+      "text": "Kopijuokite, testuokite patvirtintą ZIP ir pakartokite priėmimą. Versijų tikrinimas automatiškai nediegia atnaujinimų."
+    },
+    {
+      "id": "license",
+      "title": "Licencija",
+      "text": "Individuali MIT pagrindu sukurta licencija, ne standartinė MIT. Kiekvienos parduotuvės apačioje išlaikykite matomą paspaudžiamą joobox.eu nuorodą; moduliai dalijasi viena nuoroda."
+    },
+    {
+      "id": "support",
+      "title": "Autorius ir pagalba",
+      "text": "Nemokamas GitHub modulis neteikia individualios techninės pagalbos. Diegimas, konfigūracija, gamybiniai testai, atnaujinimai ir trikčių šalinimas yra mokamos Joobox PrestaShop Cloud paslaugos arba sutartos su JOO INTERNET MEDIA LTD."
+    }
+  ]
+}

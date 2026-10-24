@@ -82,5 +82,22 @@
   "The installed version is current or newer.": "Il-verżjoni installata hija attwali jew aktar ġdida.",
   "Check GitHub": "Iċċekkja GitHub",
   "Release assets": "Fajls tar-rilaxx",
-  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – traċċar tal-kummerċ elettroniku"
+  "Google Analytics 4 – Ecommerce Tracking": "Google Analytics 4 – traċċar tal-kummerċ elettroniku",
+  "Measurement": "Kejl",
+  "Orders": "Ordnijiet",
+  "Advanced": "Avvanzat",
+  "Product categories": "Kategoriji tal-prodotti",
+  "No categories": "Bla kategoriji",
+  "Default category": "Kategorija predefinita",
+  "Category hierarchy": "Ġerarkija tal-kategoriji",
+  "Order identifier": "Identifikatur tal-ordni",
+  "Order ID": "ID tal-ordni",
+  "Order reference": "Referenza tal-ordni",
+  "Send orders from ID": "Ibgħat ordnijiet minn ID",
+  "Enable User-ID": "Attiva User-ID",
+  "Enhanced conversions for purchases": "Konverżjonijiet imtejba għax-xiri",
+  "New orders only; zero means no limit. Changing identifiers can duplicate purchases.": "Ordnijiet ġodda biss; żero jfisser bla limitu. Bidla fl-identifikaturi tista’ tidduplika x-xiri.",
+  "Value excludes tax, shipping and wrapping and deducts discounts. Tax and shipping are sent separately.": "Il-valur jeskludi t-taxxa, it-tbaħħir u t-tgeżwir u jnaqqas l-iskontijiet. It-taxxa u t-tbaħħir jintbagħtu separatament.",
+  "Optional identifiers require analytics and ad user data consent. Enhanced conversions also require Google configuration.": "Identifikaturi fakultattivi jeħtieġu kunsens għall-analitika u d-dejta tar-reklamar. Konverżjonijiet imtejba jeħtieġu wkoll konfigurazzjoni ta’ Google.",
+  "Invalid settings.": "Settings mhux validi."
 }

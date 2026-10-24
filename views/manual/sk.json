@@ -1,0 +1,84 @@
+{
+  "language": "sk",
+  "title": "Manuál",
+  "settings": "Nastavenia",
+  "scope": "Používateľská príručka. Regionálne varianty používajú spoločný jazykový návod; kontrola rodeným hovoriacim nebola vykonaná. Anglická technická referencia obsahuje ďalšie vývojárske podrobnosti.",
+  "examples": "window.jooboxGa4.diagnostics();",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Prehľad",
+      "text": "Návštevy a elektronický obchod v GA4 podľa súhlasu."
+    },
+    {
+      "id": "features",
+      "title": "Hlavné funkcie",
+      "text": "Automatické page_view, úvodné view_item, view_cart, begin_checkout, rozdiely množstva a autorizovaný purchase. Zoznamy, výber produktov, doprava a platba vyžadujú adaptéry; refund nie je implementovaný."
+    },
+    {
+      "id": "requirements",
+      "title": "Požiadavky",
+      "text": "Vyžaduje sa administrátorský prístup, funkčný obchod, JavaScript a hooky témy. Každý obchod v multishop nastavte osobitne."
+    },
+    {
+      "id": "platforms",
+      "title": "Podporované verzie",
+      "text": "Cieľ: PrestaShop 8.x a9.x. Syntax modulu je kompatibilná s PHP 7.4; použite PHP podporované konkrétnou verziou PrestaShop. Otestujte reálnu inštaláciu."
+    },
+    {
+      "id": "installation",
+      "title": "Inštalácia",
+      "text": "Vytvorte zálohu a použite testovací obchod. Z príloh GitHub vydania stiahnite inštalačný ZIP a SHA256, overte kontrolný súčet a nahrajte cez správcu modulov. Nepoužívajte automatický Source code ZIP."
+    },
+    {
+      "id": "configuration",
+      "title": "Konfigurácia",
+      "text": "Zadajte GA4 Measurement ID G-…, zodpovedajúci zdroj súhlasu a voliteľný režim Debug. Objednávky: identifikátor transakcie a minimálne ID. Pokročilé: kategórie, voliteľné User-ID a rozšírené nákupy; Google/GTM nastavte samostatne."
+    },
+    {
+      "id": "consent",
+      "title": "Integrácia súhlasu",
+      "text": "Automatický výber používa natívny JOObox alebo jednoznačný Cookiebot. Basic blokuje neznámy/odmietnutý analytický súhlas; výslovný Advanced je obmedzená výnimka Google. Reklamné súhlasy sú nezávislé; odvolanie blokuje budúce nepovolené udalosti."
+    },
+    {
+      "id": "usage",
+      "title": "Používanie",
+      "text": "Použite GA4 DebugView a lokálnu diagnostiku. Košík1→2 odošle quantity 1; dvojité oznámenia nesmú duplikovať udalosti. Hodnoty sú bez DPH; purchase bez dopravy/balenia po zľavách. scroll a user_engagement zbiera Google automaticky. Oprava košíka ešte vyžaduje akceptáciu v DebugView."
+    },
+    {
+      "id": "verification",
+      "title": "Testovanie a overenie",
+      "text": "Otestujte neznámy, odmietnutý, udelený, obnovený a odvolaný súhlas; skontrolujte sieťové požiadavky a úložisko. Overte sumy produktov/objednávok a oddelenie dvoch obchodov. Diagnostika nepotvrdzuje prijatie poskytovateľom."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Riešenie problémov",
+      "text": "Skontrolujte obchod, zdroj súhlasu, uložené nastavenia, hooky, CSP, blokovanie reklám a cache. Nevynucujte súhlas a nezdieľajte kľúče ani zákaznícke údaje v diagnostike."
+    },
+    {
+      "id": "limitations",
+      "title": "Kompatibilita a obmedzenia",
+      "text": "Nejde o všeobecnú právnu ani platformovú certifikáciu. Otestujte tému, pokladňu, optimalizácie, prehliadače a multishop. Odoslané údaje nemožno vziať späť; čistenie SDK závisí od poskytovateľa."
+    },
+    {
+      "id": "faq",
+      "title": "Časté otázky",
+      "text": "Meranie nefunguje? Najprv overte skutočný analytický súhlas. Modul nenastavuje účty Google/Heureka ani automaticky neblokuje nesúvisiace skripty."
+    },
+    {
+      "id": "updates",
+      "title": "Aktualizácie",
+      "text": "Zálohujte, overený ZIP otestujte a zopakujte akceptačné skúšky. Panel aktualizácií kontroluje údaje o vydaní; aktualizácie neinštaluje automaticky."
+    },
+    {
+      "id": "license",
+      "title": "Licencia",
+      "text": "Vlastná licencia odvodená od MIT, nie štandardná MIT. V každom obchode ponechajte viditeľný klikateľný odkaz joobox.eu vo footeri; moduly Joobox zdieľajú jeden odkaz."
+    },
+    {
+      "id": "support",
+      "title": "Autor a podpora",
+      "text": "Bezplatný GitHub modul sa poskytuje bez individuálnej technickej podpory. Inštalácia, konfigurácia, produkčné testovanie, aktualizácie a riešenie problémov sú platené služby Joobox PrestaShop Cloud alebo služby výslovne dohodnuté s JOO INTERNET MEDIA LTD."
+    }
+  ]
+}
