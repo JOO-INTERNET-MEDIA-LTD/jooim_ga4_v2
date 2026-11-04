@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.01.02 — 2026-11-04 (local candidate)
+## 1.01.01 — 2026-11-04 (local candidate)
 
 Reset abandoned asynchronous consent epochs; re-arm existing Google destination without duplicate page views or purchase replay. Recognize core checkout overrides and provide an explicit consent-gated `beginCheckout()` adapter with current-cart financial validation. Add lifecycle/checkout regression tests.
 
