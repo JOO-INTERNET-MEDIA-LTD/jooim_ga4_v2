@@ -4,7 +4,7 @@
 
 `en-us` → [English](README.md) · `en-ca` → [English](README.md) · `en-ie` → [English](README.md) · `fr-fr` → [Français](README.fr.md) · `fr-be` → [Français](README.fr.md) · `fr-ca` → [Français](README.fr.md) · `fr-lu` → [Français](README.fr.md) · `de-de` → [Deutsch](README.de.md) · `de-be` → [Deutsch](README.de.md) · `de-lu` → [Deutsch](README.de.md) · `nl-nl` → [Nederlands](README.nl.md) · `nl-be` → [Nederlands](README.nl.md) · `lb-lu` → [Lëtzebuergesch](README.lb.md) · `nb-no` → [Norsk bokmål](README.nb.md) · `no` → [Norsk bokmål](README.nb.md) · `nn` → [Norsk bokmål](README.nb.md) · `nn-no` → [Norsk bokmål](README.nb.md) · `is-is` → [Íslenska](README.is.md)
 
-`jooim_ga4_v2` · `1.01.01`
+`jooim_ga4_v2` · `1.01.02`
 
 User guide. Regional variants share this language guide; no native-speaker review is claimed. The English technical reference below contains additional developer details.
 
@@ -90,7 +90,7 @@ This free GitHub module has no individual technical support. Installation, confi
 <!-- user-guide:example -->
 ```text
 PrestaShop 8.x / 9.x
-jooim_ga4_v2 1.01.01
+jooim_ga4_v2 1.01.02
 ```
 
 ```js
@@ -399,3 +399,23 @@ php tools/readme/test.php
 Edit `tools/readme/locales.json`, update every affected language, regenerate README/Manual files and update the internal project records with every functional change. Commit the public user guides, source messages, renderer and runtime Manual JSON together. `check.py` checks required sections/locales, navigation and local links, technical tokens, API spellings, versions, encoding and exact generated content. Identical untranslated English paragraphs are errors; this cannot certify semantic translation quality. Native-speaker review is not claimed. Internal reports remain in ignored `docs/`; they are not runtime documentation.
 
 Installation archives include localized user README files so their language links work after extraction, as well as the local Manual content. They exclude the documentation generator, tests, internal reports and AGENTS.md. Local candidates are not published releases.
+
+## Consent recovery and checkout patch — 1.01.02
+
+Unknown consent blocks Basic Google loading and optional requests. An explicit denial discards pending confirmation events. Withdrawal aborts optional identity/cart/checkout requests and invalidates their results. Regrant starts a new asynchronous chain even when an older transport ignores abort; it reuses the loaded Google tag and reconfigures its destination with `send_page_view:false`. Repeated notifications do not repeat the page view or a recorded purchase. Events attempted while denied are discarded. Already handed-off Google requests cannot be recalled.
+
+Native `order` checkout and `OrderControllerCore` overrides are recognized independently of a renamed `php_self`; a cart page alone produces only `view_cart`. Empty or foreign-shop carts do not produce checkout events. Standard AJAX checkout steps on the same page do not repeat `begin_checkout`. Themes must render `displayFooter` to load this module. No universal third-party checkout detection is claimed.
+
+An external/one-page checkout adapter must call the following **after its checkout application confirms entry**, not on a checkout-link click or cart view:
+
+```js
+window.jooboxGa4.beginCheckout();
+```
+
+The method reads the current same-origin, shop-scoped cart endpoint after analytics consent, uses tax-exclusive item prices, recomputes `value = sum(price * quantity)`, excludes shipping/tax and emits once per page. It returns whether a request was started, not Google acceptance. It retries only on a later explicit adapter call after failure; withdrawal cancels pending work. Customer fields are never accepted from the adapter. The existing `event()` interface remains available; its `begin_checkout` events share the same deduplication guard.
+
+The automated suites use synthetic provider/PrestaShop doubles; they do not demonstrate production `g/collect` delivery or DebugView acceptance. A read-only public request to the merchant site returned HTTP 401 Bot check on 2026-11-04. The actual checkout module and cause of the reported production symptoms remain unconfirmed without a sanitized HAR and staging validation.
+
+Upgrade without uninstalling: back up both module directories/configuration, test on staging, install the matching Cookie Banner 1.02.02 and GA4 1.01.02 installation ZIPs through Module Manager, clear PrestaShop/CCC/browser asset caches, then follow the consent/checkout test sequence. No settings or database migration is required. Roll back both directories to their saved versions and clear caches; do not remove consent records or change transaction IDs.
+
+In Basic mode, the module-owned `ga-disable-<Measurement ID>` flag also stops the already-loaded Google destination during withdrawal; actual regrant releases that flag. A pre-existing external opt-out stays respected (`externalOptOut` diagnostic), and cannot be bypassed by accepting this banner. Advanced preloading requires an enabled Google signal owner. See [Google privacy controls](https://developers.google.com/tag-platform/security/guides/privacy).

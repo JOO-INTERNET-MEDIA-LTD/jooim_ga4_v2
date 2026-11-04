@@ -6,19 +6,23 @@
   var cfg;
   try { cfg = JSON.parse(node.textContent); } catch (e) { return; }
   var consent = false, loaded = false, pageSent = false, sent = {}, queue = [], cart = cfg.cart;
-  var blocked = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  var externalOptOut = window['ga-disable-' + cfg.id] === true;
+  var blocked = externalOptOut || navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
   var allowed = ['view_item', 'view_cart', 'begin_checkout', 'add_to_cart', 'remove_from_cart', 'view_item_list', 'select_item', 'add_shipping_info', 'add_payment_info', 'add_to_wishlist', 'purchase'];
   var identityReady = false, identityPending = false, identityVersion = 0, identityUser = null, purchaseUserData = null, identityController = null;
   var cartRevision = 0, cartStats = {updateCart:0,updatedCart:0,transitions:0,duplicates:0,failed:0,unpriced:0,stale:0}, pendingCartEvents = [], cartDirtyWhileDenied = false, cartBaselineReady = true;
-  var serial = Promise.resolve(), epoch = 0, boundApi = null, nativeSeen = false, controller = null;
+  var serial = Promise.resolve(), epoch = 0, boundApi = null, unsubscribe = null, nativeSeen = false, controller = null;
+  var checkoutSent = false, checkoutPending = false, checkoutController = null;
+  // Block an already-loaded destination in Basic too; preserve pre-existing external opt-outs.
+  window['ga-disable-' + cfg.id] = true;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   function cleanUrl(raw) {
     try { var url = new URL(raw); return url.origin + url.pathname; } catch (e) { return ''; }
   }
-  function cmp() { var api=window.JooboxConsent;if(api)nativeSeen=true;return api&&api.version==='2.0'&&api.settings&&typeof api.googleState==='function'?api:null; }
+  function cmp() { var api=window.JooboxConsent;if(api)nativeSeen=true;return api&&api.version==='2.0'&&api.settings&&(!api.source||api.source.shop===undefined||String(api.source.shop)===String(cfg.shop))&&typeof api.googleState==='function'?api:null; }
   function ownSignals() { return !cmp() || cmp().settings.googleOwner === 'ga4'; }
-  function advanced() { return !!cmp() && cmp().settings.mode === 'advanced' && !(typeof cmp().diagnostics === 'function' && cmp().diagnostics().conflict) && !blocked; }
+  function advanced() { return !!cmp() && cmp().settings.mode === 'advanced' && cmp().settings.googleOwner !== 'disabled' && !(typeof cmp().diagnostics === 'function' && cmp().diagnostics().conflict) && !blocked; }
   function viaGtm() { return !!cmp() && !!cmp().settings.gtm; }
   function send(name, params) {
     if (viaGtm()) {
@@ -31,8 +35,8 @@
   function emit(name, params) {
     if ((cfg.cmpExpected || nativeSeen || window.JooboxConsent) && !cmp()) { clearIdentity(); return; }
     if (cmp() && cmp().googleState().analytics_storage !== 'granted' && !advanced()) { clearIdentity(); return; }
-    if ((!consent && !advanced()) || blocked || allowed.indexOf(name) < 0 || !params || !Array.isArray(params.items)) return;
-    if (needsIdentity() && !identityReady) { if(name==='add_to_cart'||name==='remove_from_cart')pendingCartEvents.push({name:name,params:params,epoch:epoch}); return; }
+    if (!loaded || (!consent && !advanced()) || blocked || allowed.indexOf(name) < 0 || !params || !Array.isArray(params.items)) return;
+    if (needsIdentity() && !identityReady) { if(name==='add_to_cart'||name==='remove_from_cart'||name==='begin_checkout')pendingCartEvents.push({name:name,params:params,epoch:epoch}); return; }
     // Whitelist ecommerce properties. Extensions cannot accidentally pass customer fields.
     var output = {currency: params.currency || cfg.cart.currency, items: params.items.slice(0, 200).map(function (item) {
       var result = {};
@@ -44,6 +48,7 @@
     ['value', 'tax', 'shipping', 'transaction_id', 'shipping_tier', 'payment_type', 'item_list_id', 'item_list_name'].forEach(function (key) {
       if (typeof params[key] === 'string' || (typeof params[key] === 'number' && isFinite(params[key]))) output[key] = params[key];
     });
+    if (name === 'begin_checkout' && checkoutSent) return;
     var storageKey;
     if (name === 'purchase') {
       if (!output.transaction_id) return;
@@ -57,6 +62,7 @@
     output.page_referrer = cleanUrl(document.referrer);
     output.page_title = 'PrestaShop';
     send(name, output);
+    if (name === 'begin_checkout') checkoutSent = true;
     if (storageKey) {
       sent[storageKey] = true;
       if (consent) { try { sessionStorage.setItem(storageKey, '1'); } catch (e) {} }
@@ -111,14 +117,34 @@
   function consentState(granted, ads) {
     return {analytics_storage: granted ? 'granted' : 'denied', ad_storage: ads ? 'granted' : 'denied', ad_user_data: ads ? 'granted' : 'denied', ad_personalization: ads ? 'granted' : 'denied'};
   }
+  function invalidatePending() {
+    epoch++;
+    pendingCartEvents=[];
+    // A fetch may ignore abort (or never settle). A new grant must not wait for its old chain.
+    serial=Promise.resolve();
+    if(controller){controller.abort();controller=null;}
+    if(checkoutController){checkoutController.abort();checkoutController=null;}
+    checkoutPending=false;
+    clearIdentity();
+  }
+  function configureTag() {
+    if (!viaGtm()) gtag('config', cfg.id, {user_id:identityUser, send_page_view:false, debug_mode:cfg.debug,
+      allow_google_signals:false, allow_ad_personalization_signals:false,
+      page_location:cleanUrl(window.location.href),page_referrer:cleanUrl(document.referrer),page_title:'PrestaShop'});
+  }
   function setConsent(state) {
-    if ((cfg.cmpExpected || nativeSeen || window.JooboxConsent) && !cmp()) { consent=false;epoch++;if(controller)controller.abort();clearIdentity();return; }
+    if ((cfg.cmpExpected || nativeSeen || window.JooboxConsent) && !cmp()) { consent=false;window['ga-disable-'+cfg.id]=true;queue=[];cartDirtyWhileDenied=true;invalidatePending();return; }
     state = cmp() ? cmp().googleState() : (state || {});
     if (!cmp()) window.jooboxGa4Consent = state;
     var previousConsent = consent;
     consent = state.analytics_storage === 'granted' && !blocked;
+    window['ga-disable-'+cfg.id] = blocked || (!consent && !advanced());
     if (previousConsent !== consent) epoch += 1;
-    if (!consent) { pendingCartEvents=[]; if(controller)controller.abort(); }
+    if (!consent) {
+      if (previousConsent || (!cmp() && state.analytics_storage==='denied') || (cmp() && typeof cmp().getState==='function' && cmp().getState('analytics')==='denied')) queue=[];
+      if (previousConsent) cartDirtyWhileDenied=true;
+      invalidatePending();
+    }
     if (!identifierConsent()) clearIdentity();
     var update = consentState(consent, false);
     ['ad_storage', 'ad_user_data', 'ad_personalization'].forEach(function (key) { update[key] = !blocked && state[key] === 'granted' ? 'granted' : 'denied'; });
@@ -130,7 +156,7 @@
       }
       if (!viaGtm()) {
         gtag('js', new Date());
-        gtag('config', cfg.id, {user_id:null, send_page_view: false, debug_mode: cfg.debug, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: cleanUrl(window.location.href), page_referrer: cleanUrl(document.referrer), page_title: 'PrestaShop'});
+        configureTag();
         var existing = Array.prototype.some.call(document.querySelectorAll('script[src]'),function(tag){return typeof tag.src==='string'&&tag.src.indexOf('https://www.googletagmanager.com/gtag/js')===0;});
         var script = document.createElement('script');
         script.async = true;
@@ -141,6 +167,8 @@
       gtag('consent', 'update', update);
     }
     if (consent && !previousConsent) {
+      // Re-arm the existing destination after cleanup, without another loader or page_view.
+      if (pageSent) configureTag();
       cartBaselineReady=!cartDirtyWhileDenied;
       var restored=window.prestashop ? responseCart({resp:{cart:window.prestashop.cart}}) : null;
       if(restored && restored.items.every(function(item){return typeof item.price==='number';})){cart=restored;cartBaselineReady=true;}
@@ -149,17 +177,19 @@
     prepareIdentity();
     flushPage();flushCartEvents();
   }
-  window.jooboxGa4 = {setConsent: setConsent, event: emit, refreshIdentity:function(){clearIdentity();prepareIdentity();}, diagnostics:function(){return {loaded:loaded,analyticsConsent:consent,source:cmp()&&cmp().source?cmp().source.id:'legacy-adapter',remoteAcceptance:'not-verified',cart:Object.assign({},cartStats),cartSourceBound:!!(window.prestashop&&typeof window.prestashop.on==='function')};}};
+  window.jooboxGa4 = {setConsent: setConsent, event: emit, beginCheckout: beginCheckout, refreshIdentity:function(){clearIdentity();prepareIdentity();}, diagnostics:function(){return {loaded:loaded,analyticsConsent:consent,source:cmp()&&cmp().source?cmp().source.id:'legacy-adapter',remoteAcceptance:'not-verified',externalOptOut:externalOptOut,collectionDisabled:window['ga-disable-'+cfg.id]===true,consentEpoch:epoch,checkoutSent:checkoutSent,checkoutPending:checkoutPending,googleOwner:cmp()?cmp().settings.googleOwner:'ga4',cart:Object.assign({},cartStats),cartSourceBound:!!(window.prestashop&&typeof window.prestashop.on==='function')};}};
   queue = (cfg.events || []).slice();
   document.querySelectorAll('.joobox-ga4-event').forEach(function (element) {
     try { queue.push(JSON.parse(element.textContent)); } catch (e) {}
   });
   function bindConsent() {
     var api=cmp();
-    if(api&&api!==boundApi&&typeof api.subscribe==='function'){boundApi=api;api.subscribe(function(){setConsent();},{id:'jooim_ga4_v2'});}
+    if(api&&api!==boundApi&&typeof api.subscribe==='function'){if(unsubscribe)unsubscribe();boundApi=api;unsubscribe=api.subscribe(function(){setConsent();},{id:'jooim_ga4_v2'});}
     else setConsent();
   }
-  window.addEventListener('joobox:consent', function (event) { if(!boundApi)setConsent(event.detail); });
+  // Native decisions precede Google's consent commands; stop automatic collection first.
+  window.addEventListener('joobox:decision', function () { if(cmp())window['ga-disable-'+cfg.id]=blocked || (cmp().googleState().analytics_storage!=='granted'&&!advanced()); });
+  window.addEventListener('joobox:consent', function (event) { setConsent(event.detail); });
   window.addEventListener('joobox:consent-ready', bindConsent);
   function itemKey(item) { return item.item_id + ':' + (item.item_variant || '0') + ':' + (item.id_customization || '0'); }
   // Only raw tax-exclusive prices are accepted. Formatted theme prices may include VAT.
@@ -228,6 +258,24 @@
         applyCart(next,baseline===true);
       }).catch(function(){cartStats.failed++;/* Never interfere with checkout. */});
     });
+  }
+  function beginCheckout() {
+    if (!consent || blocked || checkoutSent || checkoutPending) return false;
+    var startEpoch=epoch;
+    checkoutPending=true;
+    var request=typeof window.AbortController==='function'?new window.AbortController():null;
+    checkoutController=request;
+    var timeout=request&&typeof window.setTimeout==='function'?window.setTimeout(function(){request.abort();},8000):null;
+    fetch(cfg.endpoint,{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'},signal:request?request.signal:undefined})
+      .then(function(response){if(!response.ok)throw Error('checkout');return response.json();})
+      .then(function(next){
+        if(!consent || epoch!==startEpoch || !next || !Array.isArray(next.items) || !next.items.length)return;
+        var value=0,valid=typeof next.currency==='string'&&/^[A-Z]{3}$/.test(next.currency);
+        next.items.forEach(function(item){if(typeof item.price!=='number'||!isFinite(item.price)||item.price<0||typeof item.quantity!=='number'||!isFinite(item.quantity)||item.quantity<=0){valid=false;return;}value+=item.price*item.quantity;});
+        if(valid&&isFinite(value))emit('begin_checkout',{currency:next.currency,value:Math.round(value*1000000)/1000000,items:next.items});
+      }).catch(function(){/* An optional adapter never changes checkout behavior. */})
+      .then(function(){if(timeout!==null)window.clearTimeout(timeout);if(epoch===startEpoch){checkoutPending=false;checkoutController=null;}});
+    return true;
   }
   function bindTheme() {
     if(!window.prestashop || typeof window.prestashop.on!=='function')return;

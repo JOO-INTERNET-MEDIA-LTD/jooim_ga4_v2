@@ -20,7 +20,7 @@ class Jooim_ga4_v2 extends Module
     {
         $this->name = 'jooim_ga4_v2';
         $this->tab = 'analytics_stats';
-        $this->version = '1.01.01';
+        $this->version = '1.01.02';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->need_instance = 0;
@@ -226,8 +226,11 @@ class Jooim_ga4_v2 extends Module
         if ($this->enabled()) {
             $page = isset($this->context->controller->php_self) ? $this->context->controller->php_self : '';
             $cart = $this->cartPayload();
-            if ($page === 'cart' || $page === 'order') {
-                $events[] = array('name' => $page === 'order' ? 'begin_checkout' : 'view_cart', 'params' => $cart);
+            // Core controller identity covers supported overrides that change php_self.
+            $checkout = $page === 'order'
+                || (class_exists('OrderControllerCore', false) && $this->context->controller instanceof OrderControllerCore);
+            if ($page === 'cart' || ($checkout && !empty($cart['items']))) {
+                $events[] = array('name' => $checkout ? 'begin_checkout' : 'view_cart', 'params' => $cart);
             }
             if ($page === 'product' && empty($this->context->controller->errors)) {
                 $product = $this->context->controller->getProduct();

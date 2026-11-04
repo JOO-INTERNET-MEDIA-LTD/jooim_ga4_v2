@@ -140,6 +140,22 @@ check($module->hookDisplayOrderConfirmation(array('order'=>$sameShopOrder))==='v
 Module::$cmpEnabled=true;
 $module->hookDisplayFooter(array());
 check(json_decode($smarty->values['joobox_ga4_config'],true)['cmpExpected']===true, 'Frontend knows active Joobox CMP is required');
+// Native standard checkout, core overrides and empty/foreign-shop carts.
+class OrderControllerCore { public $php_self='custom-order'; }
+$GLOBALS['context']->cart=new class { public $id=1; public $id_shop=1; public function getProducts(){return [['id_product'=>7,'id_product_attribute'=>12,'name'=>'Synthetic','cart_quantity'=>2,'price_with_reduction_without_tax'=>10.25]];} };
+foreach (['cart'=>'view_cart','order'=>'begin_checkout','unknown'=>''] as $page=>$expected) {
+ $GLOBALS['context']->controller=$controller;$controller->php_self=$page;$module->hookDisplayFooter([]);
+ $events=json_decode($smarty->values['joobox_ga4_config'],true)['events'];
+ check(($events[0]['name']??'')===$expected,'Correct checkout/cart detection: '.$page);
+ if($expected)check($events[0]['params']['value']===20.5&&$events[0]['params']['currency']==='EUR','Checkout item sum/currency');
+}
+$GLOBALS['context']->controller=new OrderControllerCore();$module->hookDisplayFooter([]);
+check(json_decode($smarty->values['joobox_ga4_config'],true)['events'][0]['name']==='begin_checkout','Core checkout override with renamed php_self');
+$GLOBALS['context']->cart->id_shop=2;$module->hookDisplayFooter([]);
+check(json_decode($smarty->values['joobox_ga4_config'],true)['events']===[],'Foreign shop cart cannot create checkout');
+$GLOBALS['context']->cart=null;$module->hookDisplayFooter([]);
+check(json_decode($smarty->values['joobox_ga4_config'],true)['events']===[],'Empty checkout cannot create begin_checkout');
+$GLOBALS['context']->controller=$controller;
 Module::$cmpEnabled=false;
 Configuration::$values[1]['JOOIM_GA4_ENABLED']=0;
 check(strpos($module->hookDisplayFooter(array()), 'views/templates/hook/footer.tpl')!==false && $smarty->values['joobox_ga4_config']==='', 'Attribution survives disabled analytics');

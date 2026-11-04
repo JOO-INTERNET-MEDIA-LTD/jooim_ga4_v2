@@ -34,7 +34,9 @@ function run(argv) {
   var commands=env.window.dataLayer;
   check(commands[0][0]==='consent'&&commands[0][1]==='default'&&commands[0][2].analytics_storage==='denied','Default consent before config');
   function events(name) { return commands.filter(function(x){return x[0]==='event'&&x[1]===name;}); }
-  check(events('page_view').length===1&&events('purchase').length===1,'Page view and queued purchase');
+  check(events('page_view').length===1&&events('purchase').length===0,'Explicit legacy denial discards preloaded purchase');
+  env.window.jooboxGa4.event('purchase',{transaction_id:'1-5',items:[]});
+  check(events('purchase').length===1,'Newly authorized purchase can be sent');
   check(events('page_view')[0][2].page_location==='https://shop.test/confirmation','Remove query and fragment');
   check(events('page_view')[0][2].page_referrer==='https://example.org/path','Remove referrer query');
   env.window.jooboxGa4.event('purchase',{transaction_id:'1-5',items:[]});
@@ -79,6 +81,8 @@ function run(argv) {
   check(malformed.window.dataLayer.length===size,'Malformed authority blocks previously granted legacy integration immediately');
   var custom=environment({cmp:{version:'2.0',settings:{mode:'basic',gtm:'',googleOwner:'ga4'},googleState:function(){return {analytics_storage:'granted'};}}});
   check(custom.window.dataLayer.some(function(c){return c[0]==='consent'&&c[1]==='default';}),'Custom provider assigns Google defaults to GA4');
+  var noOwner=environment({cmp:{version:'2.0',settings:{mode:'advanced',gtm:'',googleOwner:'disabled'},googleState:function(){return {analytics_storage:'denied'};}}});
+  check(noOwner.appended.length===0,'Advanced cannot preload without its native Google signal owner');
   var conflict=environment({cmp:{version:'2.0',settings:{mode:'advanced',gtm:'',googleOwner:'joobox'},googleState:function(){return {analytics_storage:'denied'};},diagnostics:function(){return {conflict:true};}}});
   check(conflict.appended.length===0,'Conflicting source cannot use Advanced exception');
   env.window.jooboxGa4.event('view_item',{items:[{item_id:'8',item_category:'Tools',item_category2:'Hand tools',item_category3:'Sets',item_category4:'Home',item_category5:'Small'}]});
