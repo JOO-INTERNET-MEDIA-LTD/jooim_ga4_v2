@@ -80,5 +80,235 @@
       "title": "Author and support",
       "text": "This free GitHub module has no individual technical support. Installation, configuration, production testing, updates and troubleshooting are paid Joobox PrestaShop Cloud services or services expressly agreed with JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Measurement",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Enable tracking",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "On: the module may measure the supported visits and orders, but only after the required consent. Off: the module stops creating its tracking events. Enable after entering the correct account/key and testing consent; switching on does not itself grant consent.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Debug / Test mode",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "On: mark GA4 events for DebugView so you can check event names, items and values during testing. Off: normal measurement without the module debug flag. Turn it off after testing; Debug mode is not a separate GA4 account and does not bypass consent.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "Measurement ID",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Enter the Measurement ID of the GA4 web data stream that belongs to this shop, beginning G-. It determines which GA4 property receives events. This is not a GTM container ID, Google Ads ID or API secret. Copy it from your GA4 stream settings; a valid format alone does not prove the account is correct.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Consent source",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatic (native Joobox or verified Cookiebot)",
+                "meaning": "auto",
+                "text": "Use the existing native JOObox API first, otherwise an unambiguously detected Cookiebot. Choose this for the standard integrated setup; it does not install either consent manager.",
+                "text_language": "en"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR Cookie Consent & Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Require the JOObox cookie banner and its actual consent decision. Choose when that banner manages consent; if its API is unavailable, optional tracking remains blocked.",
+                "text_language": "en"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Use the separately installed Cookiebot and its explicit category decisions. JOObox does not display a second native banner or take over Cookiebot’s Google consent commands. Configure and test Cookiebot separately.",
+                "text_language": "en"
+              },
+              {
+                "value": "custom",
+                "label": "Custom CMP adapter",
+                "meaning": "custom",
+                "text": "Use another CMP only through a deliberately implemented adapter that publishes its verified decisions. This is for an integrator, not automatic detection of any cookie plugin. Without an adapter publishing decisions, tracking stays blocked.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Select the consent manager actually used by this shop and select the same source in cooperating modules. A missing or conflicting source keeps optional tracking blocked; do not choose another source just to force measurement.",
+            "text_language": "en"
+          },
+          {
+            "name": "category_mode",
+            "label": "Product categories",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "No categories",
+                "meaning": "none",
+                "text": "Send no category fields. Product and purchase tracking still work.",
+                "text_language": "en"
+              },
+              {
+                "value": "default",
+                "label": "Default category",
+                "meaning": "default_category",
+                "text": "Send the product’s main/default category in the shop language. Use for a simple category report.",
+                "text_language": "en"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Category hierarchy",
+                "meaning": "hierarchy",
+                "text": "Send the category path in up to five levels, excluding root/home. Use when your category tree is meaningful for reporting.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose how much category information GA4 receives with product items. This changes reporting detail, not shop categories, product placement or prices. Leave the default if category reports are not needed.",
+            "text_language": "en"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Orders",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Order identifier",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Order ID",
+                "meaning": "order_id",
+                "text": "Use the internal numeric order ID with the shop identity. Recommended for keeping the existing transaction convention.",
+                "text_language": "en"
+              },
+              {
+                "value": "reference",
+                "label": "Order reference",
+                "meaning": "reference",
+                "text": "Include the readable order reference together with internal order identity. Useful for matching reports to the Back Office; it does not identify or send the customer’s name.",
+                "text_language": "en"
+              }
+            ],
+            "text": "Choose the transaction identifier used by GA4 to distinguish purchases. Shop and internal order identity remain included to avoid collisions. Keep the choice stable: changing it can make the same order look like a new purchase; it does not rename orders in PrestaShop.",
+            "text_language": "en"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Send orders from ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Enter 0 for no lower limit, or a non-negative internal order ID. Only newly rendered purchase confirmations with an ID at least this value are eligible. Example: 5000 excludes 4999 but permits 5000. It does not send old orders, schedule a backfill or enable refunds.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Advanced",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Enable User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "On: eligible signed-in customers can receive a shop-specific pseudonymous User-ID, so GA4 can associate their visits. Guests have no User-ID. Off: no module User-ID. Requires analytics and ad_user_data consent and Google/GTM configuration; enable only when you intentionally need this feature. No raw email or customer name is sent as User-ID.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Enhanced conversions for purchases",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "On: an authorized purchase may include a normalized, SHA-256-hashed email for Google’s enhanced measurement, only with analytics and ad_user_data consent. Off: no enhanced purchase identifier. Hashing is not anonymity. Google/GTM must also be configured; this switch alone does not activate the feature in the Google account.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operations",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Save",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Save applies the current form to the selected shop; changing a switch/select alone does not save. In GA4 the save covers Measurement, Orders and Advanced together; the banner’s separate forms are saved independently.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostics",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostics describe saved configuration and recognized duplicate-module names, not a live visitor’s consent or proof of delivery. Verify the real storefront/network and the vendor account. A missing recognized duplicate is not proof that no theme/GTM/third-party duplicate exists.",
+            "text_language": "en",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Update check",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Check the latest stable GitHub release metadata. It does not download or install code. The installed version, latest version and UTC check time are different values; unavailable is not the same as up to date. Install only the release installation ZIP with its SHA256.",
+            "text_language": "en",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Find the same tab and setting name as in the configuration form. Each entry explains its effect, what to enter and the available choices. Change settings for one shop, then use the Save button of that section.",
+      "default": "Default",
+      "expected": "What to enter / choose",
+      "choices": "Available choices",
+      "on": "On",
+      "off": "Off",
+      "empty": "Empty",
+      "action": "Action; no saved value",
+      "dynamic": "Depends on the shop / selected language"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

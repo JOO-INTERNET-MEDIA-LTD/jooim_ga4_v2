@@ -80,5 +80,235 @@
       "title": "Autor und Support",
       "text": "Dieses kostenlose GitHub-Modul bietet keinen individuellen technischen Support. Installation, Konfiguration, Produktionstests, Updates und Fehlerbehebung sind kostenpflichtige Joobox-PrestaShop-Cloud-Leistungen oder ausdrücklich mit JOO INTERNET MEDIA LTD vereinbarte Dienste."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Messung",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Tracking aktivieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Ein: Das Modul darf unterstützte Besuche und Bestellungen messen, jedoch erst nach erforderlicher Einwilligung. Aus: Das Modul erstellt keine Trackingereignisse mehr. Nach Eingabe des richtigen Kontos/Schlüssels und Testen der Einwilligung aktivieren; Einschalten erteilt selbst keine Einwilligung.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Debug- / Testmodus",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Ein: Kennzeichnen Sie GA4-Ereignisse für DebugView, um bei Tests Ereignisnamen, Artikel und Werte zu prüfen. Aus: Normale Messung ohne Debug-Flag des Moduls. Nach Tests ausschalten; der Debugmodus ist kein separates GA4-Konto und umgeht keine Einwilligung.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4-Mess-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Geben Sie die Mess-ID des zu diesem Shop gehörenden GA4-Webdatenstreams mit dem Anfang G- ein. Sie bestimmt die GA4-Property, die Ereignisse empfängt. Dies ist keine GTM-Container-ID, Google-Ads-ID und kein API-Geheimnis. Kopieren Sie sie aus Ihren GA4-Streameinstellungen; ein gültiges Format allein beweist nicht das richtige Konto.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Einwilligungsquelle",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatisch (nativer Joobox oder geprüftes Cookiebot)",
+                "meaning": "auto",
+                "text": "Verwenden Sie zuerst die vorhandene native JOObox-API, andernfalls einen eindeutig erkannten Cookiebot. Wählen Sie dies für die standardmäßige integrierte Einrichtung; keiner der beiden Einwilligungsmanager wird dadurch installiert.",
+                "text_language": "de"
+              },
+              {
+                "value": "joobox",
+                "label": "DSGVO-Cookie-Einwilligung und Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Verlangen Sie das JOObox-Cookie-Banner und dessen tatsächliche Einwilligungsentscheidung. Wählen Sie dies, wenn dieses Banner die Einwilligung verwaltet; ist seine API nicht verfügbar, bleibt optionales Tracking gesperrt.",
+                "text_language": "de"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Verwenden Sie den separat installierten Cookiebot und dessen ausdrückliche Kategorieentscheidungen. JOObox zeigt kein zweites natives Banner an und übernimmt nicht die Google-Einwilligungsbefehle von Cookiebot. Konfigurieren und testen Sie Cookiebot separat.",
+                "text_language": "de"
+              },
+              {
+                "value": "custom",
+                "label": "Eigener CMP-Adapter",
+                "meaning": "custom",
+                "text": "Verwenden Sie eine andere CMP ausschließlich über einen gezielt implementierten Adapter, der ihre verifizierten Entscheidungen veröffentlicht. Dies richtet sich an Integratoren und ist keine automatische Erkennung beliebiger Cookie-Plugins. Ohne Adapter, der Entscheidungen veröffentlicht, bleibt Tracking gesperrt.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie den tatsächlich vom Shop verwendeten Einwilligungsmanager und dieselbe Quelle in zusammenarbeitenden Modulen. Eine fehlende oder widersprüchliche Quelle hält optionales Tracking gesperrt; wählen Sie keine andere Quelle, nur um Messungen zu erzwingen.",
+            "text_language": "de"
+          },
+          {
+            "name": "category_mode",
+            "label": "Produktkategorien",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Keine Kategorien",
+                "meaning": "none",
+                "text": "Keine Kategoriefelder senden. Produkt- und Kauftracking funktionieren weiterhin.",
+                "text_language": "de"
+              },
+              {
+                "value": "default",
+                "label": "Standardkategorie",
+                "meaning": "default_category",
+                "text": "Senden Sie die Haupt-/Standardkategorie des Produkts in der Shopsprache. Für einen einfachen Kategoriebericht verwenden.",
+                "text_language": "de"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Kategoriehierarchie",
+                "meaning": "hierarchy",
+                "text": "Senden Sie den Kategoriepfad mit bis zu fünf Ebenen, ohne Wurzel-/Startkategorie. Verwenden Sie dies, wenn Ihr Kategoriebaum für Berichte aussagekräftig ist.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie, wie viele Kategorieinformationen GA4 mit Produktartikeln erhält. Dies ändert Berichtsdetails, nicht Shopkategorien, Produktplatzierung oder Preise. Behalten Sie die Vorgabe bei, wenn keine Kategorieberichte benötigt werden.",
+            "text_language": "de"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Bestellungen",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Bestellkennung",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Bestell-ID",
+                "meaning": "order_id",
+                "text": "Verwenden Sie die interne numerische Bestell-ID mit der Shopidentität. Empfohlen zum Beibehalten der bestehenden Transaktionskonvention.",
+                "text_language": "de"
+              },
+              {
+                "value": "reference",
+                "label": "Bestellreferenz",
+                "meaning": "reference",
+                "text": "Nehmen Sie die lesbare Bestellreferenz zusammen mit der internen Bestellidentität auf. Nützlich zum Abgleichen von Berichten mit dem Back Office; der Kundenname wird weder ermittelt noch gesendet.",
+                "text_language": "de"
+              }
+            ],
+            "text": "Wählen Sie die Transaktionskennung, mit der GA4 Käufe unterscheidet. Shop und interne Bestellidentität bleiben zur Kollisionsvermeidung enthalten. Behalten Sie die Auswahl bei: Änderungen können dieselbe Bestellung wie einen neuen Kauf erscheinen lassen; Bestellungen in PrestaShop werden nicht umbenannt.",
+            "text_language": "de"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Bestellungen ab dieser ID senden",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Geben Sie 0 für keine Untergrenze oder eine nicht negative interne Bestell-ID ein. Nur neu angezeigte Kaufbestätigungen mit mindestens dieser ID sind zulässig. Beispiel: 5000 schließt 4999 aus, erlaubt aber 5000. Dies sendet keine alten Bestellungen, plant keine Nachlieferung historischer Daten und aktiviert keine Erstattungen.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Erweitert",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "User-ID aktivieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Ein: Berechtigte angemeldete Kunden können eine shopspezifische pseudonyme User-ID erhalten, damit GA4 ihre Besuche zuordnen kann. Gäste haben keine User-ID. Aus: Keine Modul-User-ID. Erfordert Einwilligung für analytics und ad_user_data sowie Google-/GTM-Konfiguration; nur bei bewusstem Bedarf aktivieren. Keine unverschlüsselte E-Mail-Adresse und kein Kundenname werden als User-ID gesendet.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Erweiterte Conversions für Käufe",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Ein: Ein autorisierter Kauf darf eine normalisierte, SHA-256-gehashte E-Mail-Adresse für Googles erweiterte Messung enthalten, nur mit Einwilligung für analytics und ad_user_data. Aus: Keine erweiterte Kaufkennung. Hashing bedeutet keine Anonymität. Google/GTM muss ebenfalls konfiguriert werden; dieser Schalter allein aktiviert die Funktion nicht im Google-Konto.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operationen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Speichern",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Speichern übernimmt das aktuelle Formular für den ausgewählten Shop; allein das Ändern eines Schalters oder einer Auswahl speichert nichts. In GA4 werden Messung, Bestellungen und Erweitert gemeinsam gespeichert; die getrennten Bannerformulare werden unabhängig gespeichert.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnose",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnosen beschreiben gespeicherte Konfiguration und erkannte Namen doppelter Module, nicht die Einwilligung eines aktuellen Besuchers oder einen Zustellnachweis. Prüfen Sie den tatsächlichen Shop, Netzwerkverkehr und das Anbieterkonto. Das Fehlen eines erkannten Duplikats beweist nicht, dass keine Duplikate in Theme, GTM oder Drittanbieterintegrationen existieren.",
+            "text_language": "de",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Update-Prüfung",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Prüfen Sie die Metadaten der neuesten stabilen GitHub-Veröffentlichung. Dabei wird kein Code heruntergeladen oder installiert. Installierte Version, neueste Version und UTC-Prüfzeit sind unterschiedliche Werte; nicht verfügbar bedeutet nicht aktuell. Installieren Sie nur das Installations-ZIP der Veröffentlichung mit seiner SHA256-Prüfsumme.",
+            "text_language": "de",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Suchen Sie dieselbe Registerkarte und denselben Einstellungsnamen wie im Konfigurationsformular. Jeder Eintrag erklärt die Wirkung, die Eingabe und die verfügbaren Optionen. Ändern Sie die Einstellungen für einen Shop und verwenden Sie anschließend die Schaltfläche Speichern des jeweiligen Abschnitts.",
+      "default": "Standardwert",
+      "expected": "Was eingeben / auswählen",
+      "choices": "Verfügbare Optionen",
+      "on": "Ein",
+      "off": "Aus",
+      "empty": "Leer",
+      "action": "Aktion; kein gespeicherter Wert",
+      "dynamic": "Abhängig vom Shop / der gewählten Sprache"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

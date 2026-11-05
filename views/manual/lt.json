@@ -80,5 +80,235 @@
       "title": "Autorius ir pagalba",
       "text": "Nemokamas GitHub modulis neteikia individualios techninės pagalbos. Diegimas, konfigūracija, gamybiniai testai, atnaujinimai ir trikčių šalinimas yra mokamos Joobox PrestaShop Cloud paslaugos arba sutartos su JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Matavimas",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Įjungti stebėjimą",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Įjungta: modulis gali matuoti palaikomus apsilankymus ir užsakymus, bet tik po reikalingo sutikimo. Išjungta: modulis nustoja kurti savo sekimo įvykius. Įjunkite įvedę teisingą paskyrą ar raktą ir išbandę sutikimą; pats įjungimas sutikimo nesuteikia.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Derinimo / bandymo režimas",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Įjungta: pažymėkite GA4 įvykius DebugView, kad bandymuose tikrintumėte jų pavadinimus, prekes ir vertes. Išjungta: įprastas matavimas be modulio derinimo žymos. Po bandymo išjunkite; Debug režimas nėra atskira GA4 paskyra ir neapeina sutikimo.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4 matavimo ID",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Įveskite šiai parduotuvei priklausančio GA4 žiniatinklio duomenų srauto matavimo ID, prasidedantį G-. Jis nustato, kuri GA4 nuosavybė gauna įvykius. Tai ne GTM sudėtinio rodinio ID, Google Ads ID ar API paslaptis. Kopijuokite iš GA4 srauto nustatymų; vien galiojantis formatas neįrodo teisingos paskyros.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Sutikimo šaltinis",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatiškai (vietinis Joobox arba patikrintas Cookiebot)",
+                "meaning": "auto",
+                "text": "Pirmiausia naudokite esamą savąją JOObox API, kitaip vienareikšmiškai aptiktą Cookiebot. Rinkitės standartinei integruotai sąrankai; ji neįdiegia nė vienos sutikimų tvarkytuvės.",
+                "text_language": "lt"
+              },
+              {
+                "value": "joobox",
+                "label": "BDAR slapukų sutikimas ir Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Reikalaukite JOObox slapukų juostos ir tikro jos sprendimo dėl sutikimo. Rinkitės, kai sutikimus tvarko ši juosta; jei API nepasiekiama, neprivalomas sekimas lieka užblokuotas.",
+                "text_language": "lt"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Naudokite atskirai įdiegtą Cookiebot ir aiškius jo sprendimus pagal kategorijas. JOObox nerodo antros savosios juostos ir neperima Cookiebot Google sutikimo komandų. Cookiebot konfigūruokite ir tikrinkite atskirai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "custom",
+                "label": "Pasirinktinis CMP adapteris",
+                "meaning": "custom",
+                "text": "Kitą CMP naudokite tik per sąmoningai įgyvendintą adapterį, skelbiantį jos patikrintus sprendimus. Tai skirta integruotojui, ne bet kurio slapukų įskiepio automatiniam aptikimui. Be sprendimus skelbiančio adapterio sekimas lieka užblokuotas.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite parduotuvėje iš tikrųjų naudojamą sutikimų tvarkytuvę ir tą patį šaltinį bendradarbiaujančiuose moduliuose. Trūkstamas ar prieštaringas šaltinis palieka neprivalomą sekimą užblokuotą; nesirinkite kito šaltinio vien matavimui priverstinai įjungti.",
+            "text_language": "lt"
+          },
+          {
+            "name": "category_mode",
+            "label": "Produktų kategorijos",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Be kategorijų",
+                "meaning": "none",
+                "text": "Nesiųskite kategorijos laukų. Produktų ir pirkimų sekimas vis tiek veikia.",
+                "text_language": "lt"
+              },
+              {
+                "value": "default",
+                "label": "Numatytoji kategorija",
+                "meaning": "default_category",
+                "text": "Siųskite pagrindinę ar numatytąją produkto kategoriją parduotuvės kalba. Naudokite paprastai kategorijų ataskaitai.",
+                "text_language": "lt"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Kategorijų hierarchija",
+                "meaning": "hierarchy",
+                "text": "Siųskite kategorijos kelią iki penkių lygių, be šaknies ir pradžios. Naudokite, kai kategorijų medis prasmingas ataskaitoms.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite, kiek kategorijos informacijos GA4 gauna su produktų prekėmis. Keičia ataskaitų detalumą, ne parduotuvės kategorijas, produktų vietą ar kainas. Palikite numatytą reikšmę, jei kategorijų ataskaitų nereikia.",
+            "text_language": "lt"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Užsakymai",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Užsakymo identifikatorius",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Užsakymo ID",
+                "meaning": "order_id",
+                "text": "Naudokite vidinį skaitinį užsakymo ID su parduotuvės tapatybe. Rekomenduojama esamai operacijų konvencijai išlaikyti.",
+                "text_language": "lt"
+              },
+              {
+                "value": "reference",
+                "label": "Užsakymo nuoroda",
+                "meaning": "reference",
+                "text": "Įtraukite skaitomą užsakymo nuorodos kodą su vidine tapatybe. Naudinga ataskaitoms susieti su administravimu; kliento vardo nenustato ir nesiunčia.",
+                "text_language": "lt"
+              }
+            ],
+            "text": "Pasirinkite operacijos identifikatorių, kuriuo GA4 atskiria pirkimus. Parduotuvės ir vidinė užsakymo tapatybė lieka įtrauktos kolizijoms išvengti. Išlaikykite pastovų pasirinkimą: pakeitimas gali tą patį užsakymą parodyti kaip naują pirkimą; užsakymų PrestaShop nepervadina.",
+            "text_language": "lt"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Siųsti užsakymus nuo ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Įveskite 0 be apatinės ribos arba neneigiamą vidinį užsakymo ID. Tinkami tik naujai parodyti pirkimo patvirtinimai, kurių ID bent šios reikšmės. Pavyzdys: 5000 neįtraukia 4999, bet leidžia 5000. Nesiunčia senų užsakymų, neplanuoja istorijos papildymo ir neįjungia grąžinimų.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Išplėstinės",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Įjungti User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Įjungta: tinkami prisijungę klientai gali gauti parduotuvei būdingą pseudoniminį User-ID, kad GA4 susietų apsilankymus. Svečiai neturi User-ID. Išjungta: nėra modulio User-ID. Reikia analytics ir ad_user_data sutikimo bei Google/GTM nustatymo; įjunkite tik sąmoningai reikalingai funkcijai. Kaip User-ID nesiunčiamas neapdorotas el. paštas ar kliento vardas.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Patobulintos pirkimų konversijos",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Įjungta: leistinas pirkimas gali turėti normalizuotą, SHA-256 maiša apdorotą el. paštą Google patobulintam matavimui, tik su analytics ir ad_user_data sutikimu. Išjungta: be patobulinto pirkimo identifikatoriaus. Maiša nėra anonimiškumas. Google/GTM taip pat turi būti sukonfigūruotas; vien jungiklis funkcijos Google paskyroje neįjungia.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacijos",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Išsaugoti",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Išsaugoti pritaiko dabartinę formą pasirinktai parduotuvei; vien jungiklio ar pasirinkimo pakeitimas neišsaugo. GA4 išsaugojimas kartu apima Matavimą, Užsakymus ir Išplėstinius nustatymus; atskiros juostos formos išsaugomos nepriklausomai.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika aprašo išsaugotą konfigūraciją ir atpažintus besidubliuojančių modulių pavadinimus, ne dabartinio lankytojo sutikimą ar pristatymo įrodymą. Patikrinkite tikrą parduotuvę, tinklą ir tiekėjo paskyrą. Atpažinto dublikato nebuvimas neįrodo, kad nėra temos, GTM ar trečiosios šalies dublikatų.",
+            "text_language": "lt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Atnaujinimų tikrinimas",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Patikrinkite naujausios stabilios GitHub laidos metaduomenis. Kodas neatsisiunčiamas ir neįdiegiamas. Įdiegta versija, naujausia versija ir tikrinimo laikas UTC yra skirtingos reikšmės; nepasiekiama nereiškia atnaujinta. Diekite tik laidos diegimo ZIP su jo SHA256.",
+            "text_language": "lt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Raskite tą patį skirtuką ir nustatymo pavadinimą kaip konfigūracijos formoje. Kiekvienas įrašas paaiškina poveikį, ką įvesti ir galimus pasirinkimus. Pakeiskite vienos parduotuvės nustatymus, tada naudokite tos skilties mygtuką Išsaugoti.",
+      "default": "Numatytoji reikšmė",
+      "expected": "Ką įvesti / pasirinkti",
+      "choices": "Galimos parinktys",
+      "on": "Įjungta",
+      "off": "Išjungta",
+      "empty": "Tuščia",
+      "action": "Veiksmas; reikšmė neišsaugoma",
+      "dynamic": "Priklauso nuo parduotuvės / pasirinktos kalbos"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

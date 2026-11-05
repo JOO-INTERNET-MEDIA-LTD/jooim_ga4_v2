@@ -80,5 +80,235 @@
       "title": "Forfatter og support",
       "text": "Dette gratis GitHub-modul har ingen individuel teknisk support. Installation, konfiguration, produktionstest, opdateringer og fejlfinding er betalte Joobox PrestaShop Cloud-tjenester eller aftalt med JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Måling",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Aktivér sporing",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Til: modulet må måle understøttede besøg og ordrer, men kun efter nødvendigt samtykke. Fra: modulet stopper oprettelse af sporingshændelser. Aktivér efter indtastning af korrekt konto/nøgle og test af samtykke; aktivering giver ikke i sig selv samtykke.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Fejlfindings- / testtilstand",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Til: markér GA4-hændelser til DebugView, så hændelsesnavne, varer og værdier kan kontrolleres under test. Fra: normal måling uden modulets debugflag. Slå fra efter test; debugtilstand er ikke en separat GA4-konto og omgår ikke samtykke.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4-målings-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Angiv målings-ID for butikkens GA4-webdatastrøm, begyndende med G-. Det bestemmer, hvilken GA4-ejendom der modtager hændelser. Det er ikke et GTM-container-ID, Google Ads-ID eller API-hemmelighed. Kopiér fra indstillingerne for GA4-strømmen; gyldigt format alene beviser ikke korrekt konto.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Samtykkekilde",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatisk (indbygget Joobox eller verificeret Cookiebot)",
+                "meaning": "auto",
+                "text": "Brug først det eksisterende indbyggede JOObox-API, ellers en entydigt registreret Cookiebot. Vælg dette til den normale integrerede opsætning; ingen af samtykkeadministratorerne installeres.",
+                "text_language": "da"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-cookiesamtykke og Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Kræv JOObox-cookiebanneret og dets faktiske samtykkebeslutning. Vælg dette, når banneret administrerer samtykke; hvis API'et ikke er tilgængeligt, forbliver valgfri sporing blokeret.",
+                "text_language": "da"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Brug den separat installerede Cookiebot og dens udtrykkelige kategoribeslutninger. JOObox viser ikke endnu et indbygget banner og overtager ikke Cookiebots Google-samtykkekommandoer. Konfigurér og test Cookiebot separat.",
+                "text_language": "da"
+              },
+              {
+                "value": "custom",
+                "label": "Tilpasset CMP-adapter",
+                "meaning": "custom",
+                "text": "Brug kun en anden CMP gennem en bevidst implementeret adapter, der offentliggør dens verificerede beslutninger. Dette er til en integrator, ikke automatisk registrering af vilkårlige cookieplugins. Uden en adapter, der offentliggør beslutninger, forbliver sporing blokeret.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg den samtykkeadministrator, butikken faktisk bruger, og samme kilde i samarbejdende moduler. En manglende eller modstridende kilde holder valgfri sporing blokeret; vælg ikke en anden kilde alene for at tvinge måling frem.",
+            "text_language": "da"
+          },
+          {
+            "name": "category_mode",
+            "label": "Produktkategorier",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Ingen kategorier",
+                "meaning": "none",
+                "text": "Send ingen kategorifelter. Produkt- og købssporing virker stadig.",
+                "text_language": "da"
+              },
+              {
+                "value": "default",
+                "label": "Standardkategori",
+                "meaning": "default_category",
+                "text": "Send produktets hoved-/standardkategori på butikkens sprog. Brug til en enkel kategorirapport.",
+                "text_language": "da"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Kategorihierarki",
+                "meaning": "hierarchy",
+                "text": "Send kategoristien i op til fem niveauer uden rod/hjem. Brug, når kategoritræet giver mening i rapportering.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg, hvor mange kategorioplysninger GA4 modtager med produktvarer. Det ændrer rapportdetaljer, ikke butikskategorier, produktplacering eller priser. Behold standarden, hvis kategorirapporter ikke behøves.",
+            "text_language": "da"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Ordrer",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Ordreidentifikator",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Ordre-ID",
+                "meaning": "order_id",
+                "text": "Brug det interne numeriske ordre-ID med butiksidentiteten. Anbefalet for at bevare den eksisterende transaktionskonvention.",
+                "text_language": "da"
+              },
+              {
+                "value": "reference",
+                "label": "Ordrereference",
+                "meaning": "reference",
+                "text": "Medtag den læsbare ordrereference sammen med intern ordreidentitet. Nyttigt til sammenligning med Back Office; kundens navn identificeres eller sendes ikke.",
+                "text_language": "da"
+              }
+            ],
+            "text": "Vælg transaktionsidentifikatoren, som GA4 bruger til at skelne køb. Butiksidentitet og intern ordreidentitet forbliver inkluderet for at undgå sammenfald. Hold valget stabilt: en ændring kan få samme ordre til at ligne et nyt køb; ordrer omdøbes ikke i PrestaShop.",
+            "text_language": "da"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Send ordrer fra ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Angiv 0 for ingen nedre grænse eller et ikke-negativt internt ordre-ID. Kun nyligt viste købsbekræftelser med mindst denne ID-værdi er kvalificerede. Eksempel: 5000 udelader 4999, men tillader 5000. Det sender ikke gamle ordrer, planlægger ikke historisk opfyldning og aktiverer ikke tilbagebetalinger.",
+            "text_language": "da",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Avanceret",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Aktivér User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Til: kvalificerede indloggede kunder kan få et butiksspecifikt pseudonymt User-ID, så GA4 kan forbinde deres besøg. Gæster har intet User-ID. Fra: intet modul-User-ID. Kræver samtykke til analytics og ad_user_data samt Google-/GTM-konfiguration; aktivér kun ved bevidst behov. Ingen rå email eller kundenavn sendes som User-ID.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Udvidede konverteringer for køb",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Til: et autoriseret køb må indeholde en normaliseret SHA-256-hashet email til Googles forbedrede måling, kun med samtykke til analytics og ad_user_data. Fra: ingen forbedret købsidentifikator. Hashing er ikke anonymitet. Google/GTM skal også konfigureres; kontakten alene aktiverer ikke funktionen på Google-kontoen.",
+            "text_language": "da",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Handlinger",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Gem",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Gem anvender den aktuelle formular på den valgte butik; alene at ændre en kontakt eller et valg gemmer ikke. I GA4 gemmes Måling, Ordrer og Avanceret samlet; bannerets separate formularer gemmes uafhængigt.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostik",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostik beskriver gemt konfiguration og genkendte navne på dubletmoduler, ikke en aktuel besøgendes samtykke eller leveringsbevis. Kontrollér den rigtige butik, netværket og leverandørkontoen. Manglende genkendt dublet beviser ikke, at ingen dublet findes i tema, GTM eller tredjepartsintegration.",
+            "text_language": "da",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Søg efter opdateringer",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollér metadata for den seneste stabile GitHub-udgivelse. Der hentes eller installeres ingen kode. Installeret version, seneste version og UTC-kontroltid er forskellige værdier; utilgængelig betyder ikke opdateret. Installér kun udgivelsens installations-ZIP med dens SHA256.",
+            "text_language": "da",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Find samme fane og indstillingsnavn som i konfigurationsformularen. Hver post forklarer virkningen, hvad der skal indtastes, og de tilgængelige valg. Ret indstillinger for én butik, og brug derefter afsnittets Gem-knap.",
+      "default": "Standardværdi",
+      "expected": "Hvad du skal indtaste / vælge",
+      "choices": "Tilgængelige valg",
+      "on": "Til",
+      "off": "Fra",
+      "empty": "Tom",
+      "action": "Handling; ingen gemt værdi",
+      "dynamic": "Afhænger af butikken / det valgte sprog"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

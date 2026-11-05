@@ -80,5 +80,235 @@
       "title": "Tekijä ja tuki",
       "text": "Ilmainen GitHub-moduuli ei sisällä henkilökohtaista teknistä tukea. Asennus, asetukset, tuotantotestaus, päivitykset ja vianmääritys ovat maksullisia Joobox PrestaShop Cloud-palveluja tai sovitaan JOO INTERNET MEDIA LTD:n kanssa."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Mittaus",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Ota seuranta käyttöön",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Päällä: moduuli voi mitata tuetut käynnit ja tilaukset mutta vain vaaditun suostumuksen jälkeen. Pois: moduuli lakkaa luomasta seurantatapahtumiaan. Ota käyttöön oikean tilin/avaimen syöttämisen ja suostumustestin jälkeen; päällekytkentä ei itsessään anna suostumusta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Virheenkorjaus- / testitila",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Päällä: merkitse GA4-tapahtumat DebugView-näkymään, jotta voit tarkistaa nimet, kohteet ja arvot testeissä. Pois: normaali mittaus ilman moduulin virheenjäljityslippua. Poista käytöstä testien jälkeen; virheenjäljitys ei ole erillinen GA4-tili eikä ohita suostumusta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4-mittaustunnus",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Syötä kaupan GA4-verkkodatavirran G-alkuinen mittaustunnus. Se määrää tapahtumat vastaanottavan GA4-omaisuuden. Tämä ei ole GTM-säilötunnus, Google Ads -tunnus tai API-salaisuus. Kopioi GA4-virran asetuksista; kelvollinen muoto ei yksin todista tilin oikeellisuutta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Suostumuksen lähde",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automaattinen (natiivi Joobox tai tarkistettu Cookiebot)",
+                "meaning": "auto",
+                "text": "Käytä ensin olemassa olevaa natiivia JOObox-rajapintaa, muuten yksiselitteisesti tunnistettua Cookiebotia. Valitse tavalliseen integroituun kokoonpanoon; kumpaakaan suostumustenhallintaa ei asenneta.",
+                "text_language": "fi"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-evästesuostumus ja Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Edellytä JOOboxin evästebanneria ja sen todellista suostumuspäätöstä. Valitse, kun tämä banneri hallitsee suostumusta; jos rajapinta ei ole käytettävissä, valinnainen seuranta pysyy estettynä.",
+                "text_language": "fi"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Käytä erikseen asennettua Cookiebotia ja sen nimenomaisia luokkapäätöksiä. JOObox ei näytä toista natiivia banneria eikä ota haltuun Cookiebotin Google-suostumuskomentoja. Määritä ja testaa Cookiebot erikseen.",
+                "text_language": "fi"
+              },
+              {
+                "value": "custom",
+                "label": "Mukautettu CMP-sovitin",
+                "meaning": "custom",
+                "text": "Käytä muuta CMP:tä vain tarkoituksella toteutetun sovittimen kautta, joka julkaisee varmennetut päätökset. Tämä on integraattorin tehtävä, ei minkä tahansa evästelaajennuksen automaattinen tunnistus. Ilman päätöksiä julkaisevaa sovitinta seuranta pysyy estettynä.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse kaupan oikeasti käyttämä suostumustenhallinta ja sama lähde yhteistyömoduuleissa. Puuttuva tai ristiriitainen lähde pitää valinnaisen seurannan estettynä; älä valitse toista lähdettä vain pakottaaksesi mittauksen.",
+            "text_language": "fi"
+          },
+          {
+            "name": "category_mode",
+            "label": "Tuoteluokat",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Ei luokkia",
+                "meaning": "none",
+                "text": "Älä lähetä luokkakenttiä. Tuote- ja ostoseuranta toimii silti.",
+                "text_language": "fi"
+              },
+              {
+                "value": "default",
+                "label": "Oletusluokka",
+                "meaning": "default_category",
+                "text": "Lähetä tuotteen pää-/oletusluokka kaupan kielellä. Käytä yksinkertaiseen luokkaraporttiin.",
+                "text_language": "fi"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Luokkahierarkia",
+                "meaning": "hierarchy",
+                "text": "Lähetä luokkapolku enintään viidellä tasolla ilman juuri-/kotiluokkaa. Käytä, kun luokkapuu on raportoinnille merkityksellinen.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse, kuinka paljon luokkatietoa GA4 saa tuotekohteiden mukana. Tämä muuttaa raportoinnin tarkkuutta, ei kaupan luokkia, tuotteiden sijoittelua tai hintoja. Säilytä oletus, jos luokkaraportteja ei tarvita.",
+            "text_language": "fi"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Tilaukset",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Tilauksen tunniste",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Tilaustunnus",
+                "meaning": "order_id",
+                "text": "Käytä tilauksen sisäistä numerotunnusta kaupan identiteetin kanssa. Suositeltu nykyisen tapahtumakäytännön säilyttämiseksi.",
+                "text_language": "fi"
+              },
+              {
+                "value": "reference",
+                "label": "Tilausviite",
+                "meaning": "reference",
+                "text": "Sisällytä luettava tilausviite yhdessä tilauksen sisäisen identiteetin kanssa. Hyödyllinen raporttien täsmäyttämiseen hallintapaneeliin; asiakkaan nimeä ei tunnisteta eikä lähetetä.",
+                "text_language": "fi"
+              }
+            ],
+            "text": "Valitse tapahtumatunniste, jolla GA4 erottaa ostokset. Kaupan ja tilauksen sisäinen identiteetti sisältyvät edelleen törmäysten välttämiseksi. Pidä valinta samana: muutos voi saada saman tilauksen näyttämään uudelta ostokselta; PrestaShopin tilauksia ei nimetä uudelleen.",
+            "text_language": "fi"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Lähetä tilaukset tunnuksesta alkaen",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Syötä 0 ilman alarajaa tai ei-negatiivinen sisäinen tilaustunnus. Vain juuri näytetyt ostovahvistukset, joiden tunnus on vähintään tämä arvo, kelpaavat. Esimerkki: 5000 sulkee pois 4999:n mutta sallii 5000:n. Vanhoja tilauksia ei lähetetä, historian täydennystä ei ajasteta eikä hyvityksiä oteta käyttöön.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Lisäasetukset",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Ota User-ID käyttöön",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Päällä: soveltuvat kirjautuneet asiakkaat voivat saada kauppakohtaisen pseudonyymin User-ID:n, jotta GA4 yhdistää käynnit. Vierailla ei ole User-ID:tä. Pois: ei moduulin User-ID:tä. Vaatii analytiikka- ja ad_user_data-suostumuksen sekä Google/GTM-määritykset; ota käyttöön vain tarkoitukselliseen tarpeeseen. Raakaa sähköpostia tai asiakkaan nimeä ei lähetetä User-ID:nä.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Ostojen tehostetut konversiot",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Päällä: sallittu ostos voi sisältää normalisoidun, SHA-256-hajautetun sähköpostin Googlen tehostettuun mittaukseen vain analytiikka- ja ad_user_data-suostumuksella. Pois: ei tehostettua ostotunnistetta. Hajautus ei ole anonymiteettiä. Myös Google/GTM on määritettävä; pelkkä kytkin ei aktivoi toimintoa Google-tilillä.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toiminnot",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Tallenna",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Tallenna ottaa nykyisen lomakkeen käyttöön valitussa kaupassa; pelkkä kytkimen tai valinnan muuttaminen ei tallenna. GA4:ssä tallennus kattaa Mittauksen, Tilaukset ja Lisäasetukset yhdessä; bannerin erilliset lomakkeet tallennetaan erikseen.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostiikka",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostiikka kuvaa tallennettuja määrityksiä ja tunnistettujen kaksoismoduulien nimiä, ei nykyisen kävijän suostumusta tai toimitusnäyttöä. Tarkista todellinen kauppa/verkko ja toimittajan tili. Tunnistetun kaksoiskappaleen puuttuminen ei todista, ettei teemassa/GTM:ssä/kolmannen osapuolen ratkaisussa ole kaksoiskappaletta.",
+            "text_language": "fi",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Tarkista päivitykset",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Tarkista uusimman vakaan GitHub-julkaisun metatiedot. Tämä ei lataa eikä asenna koodia. Asennettu versio, uusin versio ja UTC-tarkistusaika ovat eri arvoja; tietojen puuttuminen ei tarkoita ajantasaisuutta. Asenna vain julkaisun asennus-ZIP ja sen SHA256.",
+            "text_language": "fi",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Etsi sama välilehti ja asetuksen nimi kuin määrityslomakkeessa. Kukin kohta selittää vaikutuksen, syötettävän arvon ja vaihtoehdot. Muuta yhden kaupan asetuksia ja paina sitten kyseisen osion Tallenna-painiketta.",
+      "default": "Oletusarvo",
+      "expected": "Mitä syöttää / valita",
+      "choices": "Käytettävissä olevat vaihtoehdot",
+      "on": "Käytössä",
+      "off": "Pois käytöstä",
+      "empty": "Tyhjä",
+      "action": "Toiminto; arvoa ei tallenneta",
+      "dynamic": "Riippuu kaupasta / valitusta kielestä"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

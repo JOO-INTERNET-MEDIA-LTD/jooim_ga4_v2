@@ -80,5 +80,235 @@
       "title": "Auteur an Ënnerstëtzung",
       "text": "Dëse gratis GitHub-Modul huet keng individuell technesch Ënnerstëtzung. Installatioun, Astellungen, Produktiounstester, Aktualiséierungen a Problemléisung si bezuelte Joobox PrestaShop Cloud-Servicer oder mat JOO INTERNET MEDIA LTD ofgemaach."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Miessung",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Miessung aktivéieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Un: de Modul däerf ënnerstëtzt Visiten a Bestellunge moossen, awer nëmmen no der néideger Zoustëmmung. Aus: de Modul erstellt keng Tracking-Evenementer méi. Aktivéiert no der Agab vum richtege Konto/Schlëssel an dem Teste vun Zoustëmmung; Aschalten gëtt net selwer Zoustëmmung.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Debug- / Testmodus",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Un: markéiert GA4-Evenementer fir DebugView, fir beim Testen Nimm, Artikelen a Wäerter ze kontrolléieren. Aus: normal Miessung ouni Modul-Debug-Fändel. Nom Test ausschalten; Debug-Modus ass kee separate GA4-Konto an ëmgeet keng Zoustëmmung.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4-Miess-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Gitt d'Miessungs-ID vum GA4-Webdatestream vun dësem Buttek an, mat Ufank G-. Si bestëmmt, wéi eng GA4-Property Evenementer kritt. Dat ass keng GTM-Container-ID, Google Ads-ID oder API-Geheimnis. Kopéiert aus de GA4-Streamastellungen; e gëltegt Format beweist net eleng de richtege Konto.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Quell vun der Zoustëmmung",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatesch (nativen Joobox oder iwwerpréifte Cookiebot)",
+                "meaning": "auto",
+                "text": "Benotzt als éischt déi bestoend nativ JOObox-API, soss en eendeiteg erkannte Cookiebot. Wielt dëst fir de standardméisseg integréierten Opbau; et installéiert kee vun deenen zwee Consent-Manageren.",
+                "text_language": "lb"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-Cookie-Zoustëmmung a Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Verlaangt de JOObox-Cookiebanner a seng tatsächlech Zoustëmmungsdecisioun. Wielt dëst, wann dee Banner d'Zoustëmmung geréiert; ass seng API net verfügbar, bleift optional Tracking blockéiert.",
+                "text_language": "lb"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Benotzt de separat installéierte Cookiebot a seng ausdrécklech Kategoriedecisiounen. JOObox weist keen zweeten nativen Banner an iwwerhëlt net dem Cookiebot seng Google-Consent-Kommandoen. Konfiguréiert an test Cookiebot separat.",
+                "text_language": "lb"
+              },
+              {
+                "value": "custom",
+                "label": "Eegene CMP-Adapter",
+                "meaning": "custom",
+                "text": "Benotzt eng aner CMP nëmmen iwwer e bewosst implementéierten Adapter, dee seng iwwerpréiften Decisioune publizéiert. Dat ass fir en Integrateur, keng automatesch Erkennung vun all Cookie-Plugin. Ouni Adapter, deen Decisioune publizéiert, bleift Tracking blockéiert.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt de Consent-Manager, deen dëse Buttek wierklech benotzt, an déi selwecht Quell an zesummeschaffende Moduler. Eng feelend oder konfliktuell Quell hält optional Tracking blockéiert; wielt keng aner Quell nëmme fir Miessung ze forcéieren.",
+            "text_language": "lb"
+          },
+          {
+            "name": "category_mode",
+            "label": "Produktkategorien",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Keng Kategorien",
+                "meaning": "none",
+                "text": "Schéckt keng Kategoriefelder. Produkt- a Kaftracking funktionéiere weider.",
+                "text_language": "lb"
+              },
+              {
+                "value": "default",
+                "label": "Standardkategorie",
+                "meaning": "default_category",
+                "text": "Schéckt dem Produkt seng Haapt-/Standardkategorie an der Butteksprooch. Fir en einfache Kategorierapport.",
+                "text_language": "lb"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Kategoriehierarchie",
+                "meaning": "hierarchy",
+                "text": "Schéckt de Kategoriepad a bis zu fënnef Niveauen, ouni Root/Home. Benotzt, wann Äre Kategoriebaam fir Rapporten sënnvoll ass.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt, wéi vill Kategorieinformatioun GA4 mat Produktartikele kritt. Dat ännert Rapportdetailer, net Buttekskategorien, Produktplacéierung oder Präisser. Loosst de Standard, wann Dir keng Kategorierapporte braucht.",
+            "text_language": "lb"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Bestellungen",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Bestellidentifikatioun",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Bestell-ID",
+                "meaning": "order_id",
+                "text": "Benotzt déi intern numeresch Bestell-ID mat der Butteksidentitéit. Recommandéiert fir déi bestoend Transaktiounskonventioun ze behalen.",
+                "text_language": "lb"
+              },
+              {
+                "value": "reference",
+                "label": "Bestellreferenz",
+                "meaning": "reference",
+                "text": "Bezitt déi liesbar Bestellreferenz mat der interner Bestellidentitéit an. Nëtzlech fir Rapporten un d'Administratioun unzepassen; et identifizéiert oder schéckt kee Clientsnumm.",
+                "text_language": "lb"
+              }
+            ],
+            "text": "Wielt den Transaktiounsidentifikator, mat deem GA4 Kafënnerscheeder mécht. Butteksidentitéit an intern Bestellidentitéit bleiwen enthalen, fir Kollisiounen ze vermeiden. Haalt d'Wiel stabil: Ännerung kann déiselwecht Bestellung wéi en neie Kaf weisen; et nennt keng Bestellungen am PrestaShop ëm.",
+            "text_language": "lb"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Bestellunge vun dëser ID u schécken",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Gitt 0 fir keng ënnescht Grenz oder eng net-negativ intern Bestell-ID an. Nëmmen nei gewise Kafbestätegunge mat enger ID mindestens dëse Wäert si berechtegt. Beispill: 5000 schléisst 4999 aus, erlaabt awer 5000. Et schéckt keng al Bestellungen, plangt keng Geschichtsopfëllung an aktivéiert keng Remboursementer.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Erweidert",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "User-ID aktivéieren",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Un: berechtegt ageloggt Clientë kënnen eng buttekspezifesch pseudonym User-ID kréien, fir datt GA4 hir Visite verknëppe kann. Gäscht hu keng User-ID. Aus: keng Modul-User-ID. Verlaangt Analys- an ad_user_data-Zoustëmmung plus Google/GTM-Konfiguratioun; aktivéiert nëmme bei bewosstem Besoin. Keng réi E-Mail oder Clientsnumm gëtt als User-ID geschéckt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Erweidert Konversioune fir Akeef",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Un: en autoriséierte Kaf kann eng normaliséiert, SHA-256-gehashte E-Mail fir Google seng erweidert Miessung enthalen, nëmme mat Analys- an ad_user_data-Zoustëmmung. Aus: keen erweiderte Kafidentifikator. Hashing ass keng Anonymitéit. Google/GTM muss och konfiguréiert sinn; dëse Schalter eleng aktivéiert d'Funktioun net am Google-Konto.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operatiounen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Späicheren",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Späicheren applizéiert den aktuelle Formular op de gewielte Buttek; nëmmen e Schalter oder eng Lëscht z'änneren späichert net. Am GA4 ginn Miessung, Bestellungen an Erweidert zesumme gespäichert; déi separat Formulare vum Banner ginn onofhängeg gespäichert.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnos",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostik beschreift gespäichert Konfiguratioun an erkannt Nimm vun duebele Moduler, net d'Zoustëmmung vun engem aktuelle Visiteur oder e Liwwerbeweis. Kontrolléiert de richtege Buttek/Netzwierk an de Fournisseurskonto. Keng erkannt Dublett beweist net, datt et keng am Thema/GTM/bei Drëttpersoune gëtt.",
+            "text_language": "lb",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Aktualiséierunge kontrolléieren",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrolléiert d'Metadate vun der neister stabiler GitHub-Verëffentlechung. Et gëtt kee Code erofgelueden oder installéiert. Installéiert Versioun, neist Versioun an UTC-Kontrollzäit si verschidde Wäerter; net verfügbar heescht net aktuell. Installéiert nëmmen den Installatiouns-ZIP vun der Verëffentlechung mat sengem SHA256.",
+            "text_language": "lb",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Sicht déi selwecht Tab an Astellungsbezeechnung wéi am Konfiguratiounsformular. All Entrée erkläert d'Wierkung, wat anzeginn ass an déi verfügbar Optiounen. Ännert d'Astellunge fir ee Buttek a benotzt duerno de Späicheren-Knäppche vun där Sektioun.",
+      "default": "Standardwäert",
+      "expected": "Wat aginn / auswielen",
+      "choices": "Disponibel Optiounen",
+      "on": "Ugeschalt",
+      "off": "Ausgeschalt",
+      "empty": "Eidel",
+      "action": "Aktioun; kee gespäicherte Wäert",
+      "dynamic": "Ofhängeg vum Buttek / vun der gewielter Sprooch"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

@@ -80,5 +80,235 @@
       "title": "Höfundur og aðstoð",
       "text": "Þessi ókeypis GitHub-eining býður ekki einstaklingsbundna tækniaðstoð. Uppsetning, stillingar, framleiðsluprófanir, uppfærslur og úrræðaleit eru gjaldskyld Joobox PrestaShop Cloud-þjónusta eða sérstaklega samið við JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Mæling",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Virkja rakningu",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Kveikt: einingin má mæla studdar heimsóknir og pantanir, en aðeins eftir nauðsynlegt samþykki. Slökkt: einingin hættir að búa til eigin rakningarviðburði. Virkjaðu eftir að réttur reikningur eða lykill er sleginn inn og samþykki prófað; kveiking ein veitir ekki samþykki.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Debug mode",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Kveikt: merktu GA4-viðburði fyrir DebugView til að athuga heiti viðburða, hluti og gildi í prófunum. Slökkt: venjuleg mæling án aflúsunarflags einingarinnar. Slökktu eftir prófanir; Debug er ekki sérstakur GA4-reikningur og sniðgengur ekki samþykki.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4 Measurement ID",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Sláðu inn mælingaauðkenni GA4-vefgagnastraums verslunarinnar sem byrjar á G-. Það ákvarðar hvaða GA4-eign fær viðburði. Þetta er ekki GTM-gámaauðkenni, Google Ads-auðkenni eða API-leyndarmál. Afritaðu úr GA4-straumstillingum; gilt snið eitt og sér sannar ekki réttan reikning.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Uppruni samþykkis",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Sjálfvirkt (innbyggt Joobox eða staðfest Cookiebot)",
+                "meaning": "auto",
+                "text": "Notaðu fyrst fyrirliggjandi innbyggt JOObox API, annars ótvírætt greindan Cookiebot. Veldu þetta fyrir hefðbundna samþætta uppsetningu; þetta setur ekki upp neinn samþykkisstjóra.",
+                "text_language": "is"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-samþykki vafrakaka og Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Krefstu JOObox-vafrakökuborðans og raunverulegrar samþykkisákvörðunar hans. Veldu þegar sá borði stjórnar samþykki; ef API hans er ótiltækt helst valfrjáls rakning lokuð.",
+                "text_language": "is"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Notaðu Cookiebot sem er settur upp sérstaklega og skýrar flokkaákvarðanir hans. JOObox birtir ekki annan innbyggðan borða eða tekur yfir Google-samþykkisskipanir Cookiebot. Stilltu og prófaðu Cookiebot sérstaklega.",
+                "text_language": "is"
+              },
+              {
+                "value": "custom",
+                "label": "Sérsniðin CMP tenging",
+                "meaning": "custom",
+                "text": "Notaðu annað CMP aðeins með vísvitandi útfærðum millilið sem birtir staðfestar ákvarðanir þess. Þetta er fyrir samþættingaraðila, ekki sjálfvirk greining hvaða vafrakökuviðbótar sem er. Án milliliðar sem birtir ákvarðanir helst rakning lokuð.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu samþykkisstjórann sem verslunin notar í raun og sama uppruna í samstarfseiningum. Vanti uppruna eða sé hann ósamræmdur helst valfrjáls rakning lokuð; ekki velja annan uppruna eingöngu til að þvinga mælingu.",
+            "text_language": "is"
+          },
+          {
+            "name": "category_mode",
+            "label": "Vöruflokkar",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Engir flokkar",
+                "meaning": "none",
+                "text": "Sendu enga flokkareiti. Vöru- og kauprakning virkar áfram.",
+                "text_language": "is"
+              },
+              {
+                "value": "default",
+                "label": "Sjálfgefinn flokkur",
+                "meaning": "default_category",
+                "text": "Sendu aðalflokk eða sjálfgefinn flokk vörunnar á tungumáli verslunarinnar. Fyrir einfalda flokkaskýrslu.",
+                "text_language": "is"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Flokkastigveldi",
+                "meaning": "hierarchy",
+                "text": "Sendu flokkaslóð í allt að fimm stigum án rótar og heimaflokks. Notaðu þegar flokkatréð er gagnlegt fyrir skýrslur.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu hversu miklar flokkaupplýsingar GA4 fær með vöruhlutum. Þetta breytir sundurliðun skýrslna, ekki verslunarflokkum, vörustaðsetningu eða verði. Haltu sjálfgefnu ef flokkaskýrslur eru óþarfar.",
+            "text_language": "is"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Pantanir",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Pöntunarauðkenni",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Pöntunarnúmer",
+                "meaning": "order_id",
+                "text": "Notaðu innra tölulegt pöntunarauðkenni með auðkenni verslunar. Ráðlagt til að viðhalda núverandi færsluvenju.",
+                "text_language": "is"
+              },
+              {
+                "value": "reference",
+                "label": "Tilvísun pöntunar",
+                "meaning": "reference",
+                "text": "Taktu læsilega pöntunartilvísun með ásamt innra auðkenni. Gagnlegt til að tengja skýrslur við bakvinnslu; það auðkennir ekki eða sendir nafn viðskiptavinar.",
+                "text_language": "is"
+              }
+            ],
+            "text": "Veldu færsluauðkennið sem GA4 notar til að aðgreina kaup. Auðkenni verslunar og innra pöntunarauðkenni eru áfram innifalin til að forðast árekstra. Haltu valinu stöðugu: breyting getur látið sömu pöntun líta út sem ný kaup; hún endurnefnir ekki pantanir í PrestaShop.",
+            "text_language": "is"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Senda pantanir frá auðkenni",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Sláðu inn 0 fyrir engin neðri mörk eða innra pöntunarauðkenni sem er ekki neikvætt. Aðeins nýbirtar kaupstaðfestingar með ID að minnsta kosti þetta gildi eru gjaldgengar. Dæmi: 5000 útilokar 4999 en leyfir 5000. Þetta sendir ekki eldri pantanir, tímasetur ekki sögufyllingu eða virkjar endurgreiðslur.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Ítarlegt",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Virkja User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Kveikt: gjaldgengir innskráðir viðskiptavinir geta fengið verslunarsértækt User-ID með dulnefni svo GA4 tengi heimsóknir þeirra. Gestir hafa ekki User-ID. Slökkt: ekkert User-ID einingar. Krefst analytics- og ad_user_data-samþykkis og Google/GTM-stillinga; virkjaðu aðeins þegar þú þarft eiginleikann vísvitandi. Óunnið netfang eða viðskiptavinaheiti er ekki sent sem User-ID.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Auknar viðskiptamælingar fyrir kaup",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Kveikt: heimiluð kaup geta innihaldið staðlað netfang með SHA-256-hakki fyrir bættar Google-mælingar, aðeins með analytics- og ad_user_data-samþykki. Slökkt: ekkert bætt kaupauðkenni. Hökkun er ekki nafnleynd. Google/GTM verður líka að stilla; rofinn einn virkjar ekki eiginleikann í Google-reikningi.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Aðgerðir",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Vista",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Vista beitir núverandi eyðublaði á valda verslun; breyting á rofa eða vali ein og sér vistar ekki. Í GA4 nær vistun saman yfir Mælingar, Pantanir og Ítarlegt; aðskilin eyðublöð borðans eru vistuð sjálfstætt.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Greiningar",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Greining lýsir vistaðri uppsetningu og þekktum heitum tvítekinna eininga, ekki samþykki núverandi gests eða sönnun um afhendingu. Athugaðu raunverulega verslun, netumferð og reikning þjónustuaðila. Engin greind tvítekning sannar ekki að engin sé í þema, GTM eða hjá þriðja aðila.",
+            "text_language": "is",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Athuga uppfærslur",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Athugaðu lýsigögn nýjustu stöðugu GitHub-útgáfunnar. Þetta sækir ekki eða setur upp kóða. Uppsett útgáfa, nýjasta útgáfa og UTC-tími athugunar eru ólík gildi; ótiltækt merkir ekki uppfært. Settu aðeins upp uppsetningar-ZIP útgáfunnar með tilheyrandi SHA256.",
+            "text_language": "is",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Finndu sama flipa og heiti stillingar og í uppsetningareyðublaðinu. Hver færsla útskýrir áhrif, hvað skal slá inn og tiltæka valkosti. Breyttu stillingum einnar verslunar og notaðu síðan Vista-hnapp þess hluta.",
+      "default": "Sjálfgefið",
+      "expected": "Hvað á að slá inn / velja",
+      "choices": "Valkostir",
+      "on": "Kveikt",
+      "off": "Slökkt",
+      "empty": "Tómt",
+      "action": "Aðgerð; ekkert vistað gildi",
+      "dynamic": "Fer eftir verslun / völdu tungumáli"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

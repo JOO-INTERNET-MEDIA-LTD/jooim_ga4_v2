@@ -80,5 +80,235 @@
       "title": "Awtur u appoġġ",
       "text": "Dan il-modulu GitHub b’xejn ma jinkludix appoġġ tekniku individwali. Installazzjoni, konfigurazzjoni, testijiet fil-produzzjoni, aġġornamenti u soluzzjoni tal-problemi huma servizzi mħallsa Joobox PrestaShop Cloud jew miftiehma ma’ JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Kejl",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Attiva t-traċċar",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Mixgħul: il-modulu jista’ jkejjel żjarat u ordnijiet appoġġjati, iżda biss wara l-kunsens meħtieġ. Mitfi: jieqaf joħloq avvenimenti ta’ traċċar. Attiva wara li ddaħħal il-kont/ċavetta korretta u tittestja l-kunsens; it-tixgħil ma jagħtix kunsens waħdu.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Modalità debug / test",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Mixgħul: immarka avvenimenti GA4 għal DebugView biex tivverifika ismijiet, oġġetti u valuri waqt it-testijiet. Mitfi: kejl normali mingħajr il-marka debug tal-modulu. Itfih wara t-testijiet; il-mod debug mhuwiex kont GA4 separat u ma jevitax il-kunsens.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "ID tal-kejl GA4",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Daħħal l-ID tal-Kejl tal-fluss tad-data web GA4 tal-ħanut, li jibda b’G-. Jiddetermina liema proprjetà GA4 tirċievi l-avvenimenti. Mhuwiex ID ta’ container GTM, ID Google Ads jew sigriet API. Ikkopjah mis-settings tal-fluss GA4; format validu waħdu ma jipprovax li l-kont huwa korrett.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Sors tal-kunsens",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Awtomatiku (Joobox nattiv jew Cookiebot ivverifikat)",
+                "meaning": "auto",
+                "text": "Uża l-API nattiva eżistenti ta’ JOObox l-ewwel, inkella Cookiebot identifikat mingħajr ambigwità. Agħżel għall-konfigurazzjoni integrata standard; ma jinstalla ebda maniġer tal-kunsens.",
+                "text_language": "mt"
+              },
+              {
+                "value": "joobox",
+                "label": "Kunsens tal-cookies GDPR u Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Irrekjedi l-banner tal-cookies ta’ JOObox u d-deċiżjoni reali tiegħu dwar il-kunsens. Agħżel meta dan il-banner jimmaniġġja l-kunsens; jekk l-API ma tkunx disponibbli, it-traċċar fakultattiv jibqa’ mblukkat.",
+                "text_language": "mt"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Uża Cookiebot installat separatament u d-deċiżjonijiet espliċiti tiegħu skont il-kategorija. JOObox ma jurix it-tieni banner nattiv u ma jiħux il-kmandi tal-kunsens Google ta’ Cookiebot f’idejh. Ikkonfigura u ttestja Cookiebot separatament.",
+                "text_language": "mt"
+              },
+              {
+                "value": "custom",
+                "label": "Adapter CMP personalizzat",
+                "meaning": "custom",
+                "text": "Uża CMP oħra biss permezz ta’ adapter implimentat intenzjonalment li jippubblika d-deċiżjonijiet verifikati tagħha. Dan huwa għal integratur, mhux skoperta awtomatika ta’ kwalunkwe plugin tal-cookies. Mingħajr adapter li jippubblika deċiżjonijiet, it-traċċar jibqa’ mblukkat.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel il-maniġer tal-kunsens li l-ħanut juża tassew u l-istess sors fil-moduli li jikkooperaw. Sors nieqes jew konfliġġenti jżomm it-traċċar fakultattiv imblukkat; tagħżilx ieħor biss biex tisforza l-kejl.",
+            "text_language": "mt"
+          },
+          {
+            "name": "category_mode",
+            "label": "Kategoriji tal-prodotti",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Bla kategoriji",
+                "meaning": "none",
+                "text": "Tibgħat ebda qasam tal-kategoriji. It-traċċar tal-prodotti u x-xiri xorta jaħdem.",
+                "text_language": "mt"
+              },
+              {
+                "value": "default",
+                "label": "Kategorija predefinita",
+                "meaning": "default_category",
+                "text": "Ibgħat il-kategorija prinċipali/predefinita tal-prodott bil-lingwa tal-ħanut. Uża għal rapport sempliċi tal-kategoriji.",
+                "text_language": "mt"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Ġerarkija tal-kategoriji",
+                "meaning": "hierarchy",
+                "text": "Ibgħat il-passaġġ tal-kategorija sa ħames livelli, esklużi root/home. Uża meta s-siġra tal-kategoriji hija sinifikanti għar-rapportar.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel kemm informazzjoni dwar kategoriji jirċievi GA4 mal-oġġetti tal-prodotti. Dan ibiddel id-dettall tar-rapporti, mhux kategoriji tal-ħanut, tqegħid ta’ prodotti jew prezzijiet. Żomm il-valur predefinit jekk rapporti tal-kategoriji mhumiex meħtieġa.",
+            "text_language": "mt"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Ordnijiet",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Identifikatur tal-ordni",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "ID tal-ordni",
+                "meaning": "order_id",
+                "text": "Uża l-ID numeriku intern tal-ordni mal-identità tal-ħanut. Rakkomandat biex tinżamm il-konvenzjoni eżistenti tat-tranżazzjonijiet.",
+                "text_language": "mt"
+              },
+              {
+                "value": "reference",
+                "label": "Referenza tal-ordni",
+                "meaning": "reference",
+                "text": "Inkludi r-referenza leġibbli tal-ordni mal-identità interna tagħha. Utli għat-tqabbil tar-rapporti mal-Back Office; ma jidentifikax jew jibgħat isem il-klijent.",
+                "text_language": "mt"
+              }
+            ],
+            "text": "Agħżel l-identifikatur tat-tranżazzjoni li juża GA4 biex jiddistingwi x-xiri. L-identità tal-ħanut u l-identità interna tal-ordni jibqgħu inklużi biex jiġu evitati kolliżjonijiet. Żomm l-għażla stabbli: bidla tista’ turi l-istess ordni bħala xiri ġdid; ma tbiddilx ismijiet tal-ordnijiet fi PrestaShop.",
+            "text_language": "mt"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Ibgħat ordnijiet minn ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Daħħal 0 għal ebda limitu minimu jew ID intern mhux negattiv tal-ordni. Konfermi tax-xiri murija ġodda b’ID tal-inqas dan il-valur biss huma eliġibbli. Eżempju: 5000 jeskludi 4999 iżda jippermetti 5000. Ma jibgħatx ordnijiet qodma, ma jiskedax mili tal-istorja u ma jattivax rifużjonijiet.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Avvanzat",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Attiva User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Mixgħul: klijenti eliġibbli li daħlu fil-kont jistgħu jirċievu User-ID psewdonimu speċifiku għall-ħanut sabiex GA4 jgħaqqad iż-żjarat tagħhom. Mistednin m’għandhomx User-ID. Mitfi: ebda User-ID tal-modulu. Jeħtieġ kunsens għall-analitika u ad_user_data u konfigurazzjoni Google/GTM; attiva biss meta jkollok bżonnu intenzjonalment. Ebda email mhux ipproċessat jew isem tal-klijent ma jintbagħat bħala User-ID.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Konverżjonijiet imtejba għax-xiri",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Mixgħul: xiri awtorizzat jista’ jinkludi email normalizzat u hashed b’SHA-256 għall-kejl imtejjeb ta’ Google, biss b’kunsens għall-analitika u ad_user_data. Mitfi: ebda identifikatur imtejjeb tax-xiri. Hashing mhuwiex anonimità. Google/GTM irid jiġi kkonfigurat ukoll; dan is-swiċċ waħdu ma jattivax il-funzjoni fil-kont Google.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operazzjonijiet",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Issejvja",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Issejvja tapplika l-formola attwali għall-ħanut magħżul; bidla fi swiċċ jew lista waħedha ma tissejvjax. Fil-GA4 l-issejvjar ikopri l-Kejl, l-Ordnijiet u l-Avvanzat flimkien; il-formoli separati tal-banner jiġu ssejvjati indipendentement.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Dijanjostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Id-dijanjostika tiddeskrivi konfigurazzjoni ssejvjata u ismijiet magħrufa ta’ moduli duplikati, mhux kunsens ta’ viżitatur attwali jew prova ta’ kunsinna. Iċċekkja l-vetrina/netwerk reali u l-kont tal-fornitur. Nuqqas ta’ duplikat magħruf ma jipprovax li ma hemmx duplikat fit-tema/GTM/parti terza.",
+            "text_language": "mt",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Iċċekkja l-aġġornamenti",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Iċċekkja l-metadata tal-aħħar rilaxx stabbli ta’ GitHub. Ma jniżżilx jew jinstalla kodiċi. Il-verżjoni installata, l-aħħar verżjoni u l-ħin tal-kontroll UTC huma valuri differenti; mhux disponibbli ma jfissirx aġġornat. Installa biss iż-ZIP tal-installazzjoni tar-rilaxx bis-SHA256 tiegħu.",
+            "text_language": "mt",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Sib l-istess tab u isem tas-setting bħal fil-formola tal-konfigurazzjoni. Kull entrata tispjega l-effett, x’għandek iddaħħal u l-għażliet disponibbli. Ibdel is-settings għal ħanut wieħed, imbagħad uża l-buttuna Issejvja ta’ dik it-taqsima.",
+      "default": "Valur predefinit",
+      "expected": "X'għandek iddaħħal / tagħżel",
+      "choices": "Għażliet disponibbli",
+      "on": "Mixgħul",
+      "off": "Mitfi",
+      "empty": "Vojt",
+      "action": "Azzjoni; ebda valur maħżun",
+      "dynamic": "Skont il-ħanut / il-lingwa magħżula"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }
