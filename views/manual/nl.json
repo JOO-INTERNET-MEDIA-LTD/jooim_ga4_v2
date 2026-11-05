@@ -80,5 +80,235 @@
       "title": "Auteur en ondersteuning",
       "text": "Deze gratis GitHub-module bevat geen individuele technische ondersteuning. Installatie, configuratie, productietests, updates en probleemoplossing zijn betaalde Joobox PrestaShop Cloud-diensten of overeengekomen met JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Meting",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Meting inschakelen",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Aan: de module mag ondersteunde bezoeken en bestellingen meten, maar uitsluitend na de vereiste toestemming. Uit: de module stopt met het aanmaken van trackinggebeurtenissen. Schakel in na invoer van het juiste account/de juiste sleutel en testen van toestemming; inschakelen verleent zelf geen toestemming.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Debug- / testmodus",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Aan: markeer GA4-gebeurtenissen voor DebugView zodat u tijdens testen gebeurtenisnamen, artikelen en waarden kunt controleren. Uit: normale meting zonder de moduledebugvlag. Schakel dit na testen uit; debugmodus is geen afzonderlijk GA4-account en omzeilt toestemming niet.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4-meet-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Voer de meet-ID in van de GA4-webgegevensstream van deze winkel, beginnend met G-. Deze bepaalt welke GA4-property gebeurtenissen ontvangt. Dit is geen GTM-container-ID, Google Ads-ID of API-geheim. Kopieer deze uit uw GA4-streaminstellingen; alleen een geldig formaat bewijst niet dat het account correct is.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Toestemmingsbron",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatisch (native Joobox of gecontroleerde Cookiebot)",
+                "meaning": "auto",
+                "text": "Gebruik eerst de bestaande native JOObox-API, anders een ondubbelzinnig gedetecteerde Cookiebot. Kies dit voor de standaard geïntegreerde opzet; geen van beide toestemmingsbeheerders wordt hierdoor geïnstalleerd.",
+                "text_language": "nl"
+              },
+              {
+                "value": "joobox",
+                "label": "AVG-cookietoestemming en Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Vereis de JOObox-cookiebanner en diens daadwerkelijke toestemmingsbeslissing. Kies dit wanneer die banner toestemming beheert; als de API niet beschikbaar is, blijft optionele tracking geblokkeerd.",
+                "text_language": "nl"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Gebruik de afzonderlijk geïnstalleerde Cookiebot en diens uitdrukkelijke categoriebeslissingen. JOObox toont geen tweede native banner en neemt de Google-toestemmingsopdrachten van Cookiebot niet over. Configureer en test Cookiebot afzonderlijk.",
+                "text_language": "nl"
+              },
+              {
+                "value": "custom",
+                "label": "Eigen CMP-adapter",
+                "meaning": "custom",
+                "text": "Gebruik een andere CMP uitsluitend via een bewust geïmplementeerde adapter die diens geverifieerde beslissingen publiceert. Dit is bedoeld voor een integrator, niet als automatische detectie van willekeurige cookieplugins. Zonder adapter die beslissingen publiceert, blijft tracking geblokkeerd.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Selecteer de toestemmingsbeheerder die deze winkel daadwerkelijk gebruikt en kies dezelfde bron in samenwerkende modules. Een ontbrekende of tegenstrijdige bron houdt optionele tracking geblokkeerd; kies geen andere bron alleen om meting af te dwingen.",
+            "text_language": "nl"
+          },
+          {
+            "name": "category_mode",
+            "label": "Productcategorieën",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Geen categorieën",
+                "meaning": "none",
+                "text": "Verzend geen categorievelden. Product- en aankooptracking blijven werken.",
+                "text_language": "nl"
+              },
+              {
+                "value": "default",
+                "label": "Standaardcategorie",
+                "meaning": "default_category",
+                "text": "Verzend de hoofd-/standaardcategorie van het product in de winkeltaal. Gebruik dit voor een eenvoudig categorierapport.",
+                "text_language": "nl"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Categoriehiërarchie",
+                "meaning": "hierarchy",
+                "text": "Verzend het categoriepad met maximaal vijf niveaus, zonder root/home. Gebruik dit wanneer uw categorieboom betekenisvol is voor rapportage.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies hoeveel categoriegegevens GA4 bij productartikelen ontvangt. Dit verandert rapportagedetails, niet winkelcategorieën, productplaatsing of prijzen. Behoud de standaard als categorierapporten niet nodig zijn.",
+            "text_language": "nl"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Bestellingen",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Bestellingsidentificatie",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Bestellings-ID",
+                "meaning": "order_id",
+                "text": "Gebruik de interne numerieke bestel-ID met de winkelidentiteit. Aanbevolen om de bestaande transactieconventie te behouden.",
+                "text_language": "nl"
+              },
+              {
+                "value": "reference",
+                "label": "Bestellingsreferentie",
+                "meaning": "reference",
+                "text": "Neem de leesbare bestelreferentie samen met de interne bestelidentiteit op. Nuttig voor het vergelijken van rapporten met de Back Office; dit identificeert of verzendt de klantnaam niet.",
+                "text_language": "nl"
+              }
+            ],
+            "text": "Kies de transactie-identificatie waarmee GA4 aankopen onderscheidt. Winkel- en interne bestelidentiteit blijven opgenomen om botsingen te voorkomen. Houd de keuze stabiel: wijzigen kan dezelfde bestelling als nieuwe aankoop laten lijken; bestellingen in PrestaShop worden niet hernoemd.",
+            "text_language": "nl"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Bestellingen versturen vanaf ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Voer 0 in voor geen ondergrens of een niet-negatieve interne bestel-ID. Alleen nieuw getoonde aankoopbevestigingen met een ID van minstens deze waarde komen in aanmerking. Voorbeeld: 5000 sluit 4999 uit maar staat 5000 toe. Dit verzendt geen oude bestellingen, plant geen historische aanvulling en schakelt geen terugbetalingen in.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Geavanceerd",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "User-ID inschakelen",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Aan: in aanmerking komende aangemelde klanten kunnen een winkelspecifieke pseudonieme User-ID krijgen zodat GA4 hun bezoeken kan koppelen. Gasten hebben geen User-ID. Uit: geen module-User-ID. Vereist toestemming voor analytics en ad_user_data en Google-/GTM-configuratie; schakel alleen in als u deze functie bewust nodig hebt. Geen onbewerkte e-mail of klantnaam wordt als User-ID verzonden.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Verbeterde conversies voor aankopen",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Aan: een geautoriseerde aankoop mag een genormaliseerd, SHA-256-gehasht e-mailadres bevatten voor Googles uitgebreide meting, uitsluitend met toestemming voor analytics en ad_user_data. Uit: geen uitgebreide aankoopidentificatie. Hashen is geen anonimiteit. Google/GTM moet ook geconfigureerd zijn; deze schakelaar alleen activeert de functie niet in het Google-account.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Bewerkingen",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Opslaan",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Opslaan past het huidige formulier toe op de geselecteerde winkel; alleen een schakelaar of selectie wijzigen slaat niets op. In GA4 omvat opslaan Meting, Bestellingen en Geavanceerd samen; de afzonderlijke bannerformulieren worden onafhankelijk opgeslagen.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostiek",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostiek beschrijft opgeslagen configuratie en herkende namen van dubbele modules, niet toestemming van een actuele bezoeker of bewijs van aflevering. Controleer de echte winkel, het netwerk en het leveranciersaccount. Het ontbreken van een herkend duplicaat bewijst niet dat er geen duplicaat in thema, GTM of een derde partij bestaat.",
+            "text_language": "nl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Controleren op updates",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Controleer de metadata van de nieuwste stabiele GitHub-release. Er wordt geen code gedownload of geïnstalleerd. De geïnstalleerde versie, nieuwste versie en UTC-controleertijd zijn verschillende waarden; niet beschikbaar betekent niet hetzelfde als actueel. Installeer uitsluitend het installatie-ZIP van de release met zijn SHA256.",
+            "text_language": "nl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Zoek hetzelfde tabblad en dezelfde instellingsnaam als in het configuratieformulier. Elke vermelding beschrijft het effect, wat u moet invoeren en de beschikbare keuzes. Wijzig instellingen voor één winkel en gebruik vervolgens de knop Opslaan van dat onderdeel.",
+      "default": "Standaardwaarde",
+      "expected": "Wat invoeren / kiezen",
+      "choices": "Beschikbare opties",
+      "on": "Aan",
+      "off": "Uit",
+      "empty": "Leeg",
+      "action": "Actie; geen opgeslagen waarde",
+      "dynamic": "Afhankelijk van de winkel / de gekozen taal"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

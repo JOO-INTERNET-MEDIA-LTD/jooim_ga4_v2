@@ -80,5 +80,235 @@
       "title": "Autor și asistență",
       "text": "Modulul GitHub gratuit nu include suport tehnic individual. Instalarea, configurarea, testele productive, actualizările și depanarea sunt servicii plătite Joobox PrestaShop Cloud sau convenite cu JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Măsurare",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Activați urmărirea",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Activat: modulul poate măsura vizitele și comenzile compatibile, dar numai după consimțământul necesar. Dezactivat: modulul nu mai creează evenimentele sale de urmărire. Activați după introducerea contului sau cheii corecte și testarea consimțământului; activarea însăși nu acordă consimțământ.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Mod depanare / testare",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Activat: marcați evenimentele GA4 pentru DebugView, pentru a verifica nume, articole și valori în timpul testării. Dezactivat: măsurare normală fără indicatorul de depanare al modulului. Dezactivați după teste; modul Debug nu este un cont GA4 separat și nu ocolește consimțământul.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "ID de măsurare GA4",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Introduceți ID-ul de măsurare al fluxului de date web GA4 al magazinului, care începe cu G-. Determină ce proprietate GA4 primește evenimentele. Nu este ID de container GTM, ID Google Ads sau secret API. Copiați-l din setările fluxului GA4; un format valid nu dovedește singur contul corect.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Sursa consimțământului",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automat (Joobox nativ sau Cookiebot verificat)",
+                "meaning": "auto",
+                "text": "Folosiți mai întâi API-ul nativ JOObox existent, altfel un Cookiebot detectat fără ambiguitate. Alegeți pentru configurația integrată standard; nu instalează niciun administrator de consimțământ.",
+                "text_language": "ro"
+              },
+              {
+                "value": "joobox",
+                "label": "Consimțământ cookie GDPR și Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Solicitați bannerul de cookie-uri JOObox și decizia lui efectivă de consimțământ. Alegeți când acel banner gestionează consimțământul; dacă API-ul său este indisponibil, urmărirea opțională rămâne blocată.",
+                "text_language": "ro"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Folosiți Cookiebot instalat separat și deciziile sale explicite pe categorii. JOObox nu afișează un al doilea banner nativ și nu preia comenzile de consimțământ Google ale Cookiebot. Configurați și testați Cookiebot separat.",
+                "text_language": "ro"
+              },
+              {
+                "value": "custom",
+                "label": "Adaptor CMP personalizat",
+                "meaning": "custom",
+                "text": "Folosiți alt CMP numai printr-un adaptor implementat deliberat care publică deciziile sale verificate. Este destinat unui integrator, nu detectării automate a oricărui modul de cookie-uri. Fără un adaptor care publică decizii, urmărirea rămâne blocată.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Selectați administratorul de consimțământ folosit efectiv de magazin și aceeași sursă în modulele asociate. O sursă lipsă sau contradictorie menține urmărirea opțională blocată; nu alegeți altă sursă doar pentru a forța măsurarea.",
+            "text_language": "ro"
+          },
+          {
+            "name": "category_mode",
+            "label": "Categorii de produse",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Fără categorii",
+                "meaning": "none",
+                "text": "Nu trimiteți câmpuri de categorie. Urmărirea produselor și cumpărăturilor funcționează în continuare.",
+                "text_language": "ro"
+              },
+              {
+                "value": "default",
+                "label": "Categoria implicită",
+                "meaning": "default_category",
+                "text": "Trimiteți categoria principală sau implicită a produsului în limba magazinului. Pentru un raport simplu pe categorii.",
+                "text_language": "ro"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Ierarhia categoriilor",
+                "meaning": "hierarchy",
+                "text": "Trimiteți calea categoriei pe până la cinci niveluri, excluzând rădăcina și pagina principală. Folosiți când arborele de categorii este util raportării.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți câte informații despre categorii primește GA4 cu articolele de produs. Schimbă detalierea rapoartelor, nu categoriile magazinului, amplasarea produselor sau prețurile. Păstrați valoarea implicită dacă rapoartele pe categorii nu sunt necesare.",
+            "text_language": "ro"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Comenzi",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Identificatorul comenzii",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "ID comandă",
+                "meaning": "order_id",
+                "text": "Folosiți ID-ul numeric intern al comenzii cu identitatea magazinului. Recomandat pentru păstrarea convenției de tranzacții existente.",
+                "text_language": "ro"
+              },
+              {
+                "value": "reference",
+                "label": "Referința comenzii",
+                "meaning": "reference",
+                "text": "Includeți referința lizibilă a comenzii împreună cu identitatea internă. Util pentru corelarea rapoartelor cu Back Office; nu identifică și nu trimite numele clientului.",
+                "text_language": "ro"
+              }
+            ],
+            "text": "Alegeți identificatorul tranzacției folosit de GA4 pentru a distinge cumpărăturile. Identitatea magazinului și cea internă a comenzii rămân incluse pentru evitarea coliziunilor. Mențineți alegerea stabilă: schimbarea poate face aceeași comandă să pară o cumpărătură nouă; nu redenumește comenzi în PrestaShop.",
+            "text_language": "ro"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Trimite comenzi începând cu ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Introduceți 0 pentru lipsa limitei inferioare sau un ID intern de comandă nenegativ. Sunt eligibile doar confirmările de cumpărare nou afișate cu ID cel puțin această valoare. Exemplu: 5000 exclude 4999, dar permite 5000. Nu trimite comenzi vechi, nu programează completarea istoricului și nu activează rambursări.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Avansat",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Activează User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Activat: clienții autentificați eligibili pot primi un User-ID pseudonim specific magazinului, pentru ca GA4 să le asocieze vizitele. Oaspeții nu au User-ID. Dezactivat: fără User-ID al modulului. Necesită consimțământ pentru analytics și ad_user_data și configurare Google/GTM; activați numai când aveți intenționat nevoie de funcție. Nu se trimite e-mail brut sau numele clientului ca User-ID.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Conversii îmbunătățite pentru achiziții",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Activat: o cumpărătură autorizată poate include un e-mail normalizat, cu hash SHA-256, pentru măsurarea îmbunătățită Google, numai cu consimțământ pentru analytics și ad_user_data. Dezactivat: fără identificator îmbunătățit al cumpărăturii. Hash-ul nu înseamnă anonimat. Google/GTM trebuie configurat de asemenea; singur, comutatorul nu activează funcția în contul Google.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operații",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salvează",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salvare aplică formularul curent magazinului selectat; simpla schimbare a unui comutator sau selector nu salvează. În GA4, salvarea acoperă împreună Măsurare, Comenzi și Avansat; formularele separate ale bannerului se salvează independent.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnosticare",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnosticele descriu configurația salvată și numele recunoscute de module duplicate, nu consimțământul unui vizitator actual sau dovada livrării. Verificați magazinul real, rețeaua și contul furnizorului. Absența unui duplicat recunoscut nu dovedește lipsa duplicatelor din temă, GTM sau terți.",
+            "text_language": "ro",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Verificare actualizări",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Verificați metadatele ultimei versiuni stabile de pe GitHub. Nu descarcă și nu instalează cod. Versiunea instalată, ultima versiune și ora verificării UTC sunt valori diferite; indisponibil nu înseamnă actualizat. Instalați numai arhiva ZIP de instalare a versiunii, cu SHA256 aferent.",
+            "text_language": "ro",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Găsiți aceeași filă și denumire a setării ca în formularul de configurare. Fiecare intrare explică efectul, ce trebuie introdus și opțiunile disponibile. Modificați setările unui magazin, apoi folosiți butonul Salvare din secțiunea respectivă.",
+      "default": "Valoare implicită",
+      "expected": "Ce să introduceți / alegeți",
+      "choices": "Opțiuni disponibile",
+      "on": "Activat",
+      "off": "Dezactivat",
+      "empty": "Gol",
+      "action": "Acțiune; fără valoare salvată",
+      "dynamic": "Depinde de magazin / limba selectată"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

@@ -80,5 +80,235 @@
       "title": "Autor y asistencia",
       "text": "Este módulo GitHub gratuito no incluye asistencia técnica individual. Instalación, configuración, pruebas productivas, actualizaciones y resolución de problemas son servicios de pago Joobox PrestaShop Cloud o acordados con JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Medición",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Activar seguimiento",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Activado: el módulo puede medir las visitas y pedidos compatibles, pero solo tras el consentimiento requerido. Desactivado: el módulo deja de crear sus eventos de seguimiento. Active después de introducir la cuenta o clave correcta y probar el consentimiento; la activación no concede consentimiento por sí misma.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Modo de depuración / prueba",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Activado: marque los eventos GA4 para DebugView y compruebe nombres de eventos, artículos y valores durante las pruebas. Desactivado: medición normal sin el indicador de depuración del módulo. Desactívelo tras las pruebas; el modo Debug no es una cuenta GA4 separada ni elude el consentimiento.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "ID de medición GA4",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Introduzca el ID de medición del flujo de datos web GA4 de esta tienda, que comienza por G-. Determina qué propiedad GA4 recibe los eventos. No es un ID de contenedor GTM, un ID de Google Ads ni un secreto API. Cópielo de los ajustes del flujo GA4; un formato válido por sí solo no demuestra que la cuenta sea correcta.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Fuente del consentimiento",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automático (Joobox nativo o Cookiebot verificado)",
+                "meaning": "auto",
+                "text": "Use primero la API nativa de JOObox existente y, en su defecto, un Cookiebot detectado sin ambigüedad. Elija esta opción para la configuración integrada estándar; no instala ninguno de los gestores de consentimiento.",
+                "text_language": "es"
+              },
+              {
+                "value": "joobox",
+                "label": "Consentimiento de cookies RGPD y Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Exija el banner de cookies de JOObox y su decisión real de consentimiento. Elija esta opción cuando ese banner gestione el consentimiento; si su API no está disponible, el seguimiento opcional permanece bloqueado.",
+                "text_language": "es"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Use Cookiebot instalado por separado y sus decisiones explícitas por categoría. JOObox no muestra un segundo banner nativo ni asume los comandos de consentimiento de Google de Cookiebot. Configure y pruebe Cookiebot por separado.",
+                "text_language": "es"
+              },
+              {
+                "value": "custom",
+                "label": "Adaptador CMP personalizado",
+                "meaning": "custom",
+                "text": "Use otra CMP solo mediante un adaptador implementado deliberadamente que publique sus decisiones verificadas. Esta opción es para un integrador, no para detectar automáticamente cualquier complemento de cookies. Sin un adaptador que publique decisiones, el seguimiento permanece bloqueado.",
+                "text_language": "es"
+              }
+            ],
+            "text": "Seleccione el gestor de consentimiento que realmente utiliza esta tienda y la misma fuente en los módulos asociados. Una fuente ausente o contradictoria mantiene bloqueado el seguimiento opcional; no elija otra fuente solo para forzar la medición.",
+            "text_language": "es"
+          },
+          {
+            "name": "category_mode",
+            "label": "Categorías de productos",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Sin categorías",
+                "meaning": "none",
+                "text": "No envíe campos de categoría. El seguimiento de productos y compras sigue funcionando.",
+                "text_language": "es"
+              },
+              {
+                "value": "default",
+                "label": "Categoría predeterminada",
+                "meaning": "default_category",
+                "text": "Envíe la categoría principal o predeterminada del producto en el idioma de la tienda. Úselo para un informe de categoría sencillo.",
+                "text_language": "es"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Jerarquía de categorías",
+                "meaning": "hierarchy",
+                "text": "Envíe la ruta de categoría en hasta cinco niveles, excluyendo raíz e inicio. Úselo si su árbol de categorías es relevante para los informes.",
+                "text_language": "es"
+              }
+            ],
+            "text": "Elija cuánta información de categorías recibe GA4 con los artículos de producto. Cambia el detalle de los informes, no las categorías, la ubicación de productos ni los precios de la tienda. Mantenga el valor predeterminado si no necesita informes por categoría.",
+            "text_language": "es"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Pedidos",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Identificador del pedido",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "ID del pedido",
+                "meaning": "order_id",
+                "text": "Use el ID numérico interno del pedido con la identidad de la tienda. Recomendado para mantener la convención de transacciones existente.",
+                "text_language": "es"
+              },
+              {
+                "value": "reference",
+                "label": "Referencia del pedido",
+                "meaning": "reference",
+                "text": "Incluya la referencia legible del pedido junto con su identidad interna. Útil para conciliar informes con el Back Office; no identifica ni envía el nombre del cliente.",
+                "text_language": "es"
+              }
+            ],
+            "text": "Elija el identificador de transacción que GA4 utiliza para distinguir compras. La identidad de la tienda y del pedido interno se siguen incluyendo para evitar colisiones. Mantenga la elección estable: cambiarla puede hacer que el mismo pedido parezca una compra nueva; no renombra pedidos en PrestaShop.",
+            "text_language": "es"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Enviar pedidos desde el ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Introduzca 0 para no tener límite inferior, o un ID de pedido interno no negativo. Solo son admisibles las confirmaciones de compra recién mostradas con un ID igual o superior a este valor. Ejemplo: 5000 excluye 4999 pero permite 5000. No envía pedidos antiguos, no programa recuperaciones históricas ni habilita reembolsos.",
+            "text_language": "es",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Avanzado",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Activar User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Activado: los clientes con sesión iniciada admisibles pueden recibir un User-ID seudónimo específico de la tienda para que GA4 asocie sus visitas. Los invitados no tienen User-ID. Desactivado: sin User-ID del módulo. Requiere consentimiento de analytics y ad_user_data y configuración de Google/GTM; active solo cuando necesite deliberadamente esta función. No se envía correo electrónico sin procesar ni nombre de cliente como User-ID.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Conversiones mejoradas de compras",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Activado: una compra autorizada puede incluir un correo normalizado y con hash SHA-256 para la medición mejorada de Google, solo con consentimiento de analytics y ad_user_data. Desactivado: sin identificador mejorado de compra. El hash no supone anonimato. Google/GTM también debe estar configurado; este interruptor por sí solo no activa la función en la cuenta de Google.",
+            "text_language": "es",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operaciones",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Guardar",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Guardar aplica el formulario actual a la tienda seleccionada; cambiar solamente un interruptor o selector no guarda los cambios. En GA4, el guardado abarca Medición, Pedidos y Avanzado conjuntamente; los formularios separados del banner se guardan de forma independiente.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnóstico",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Los diagnósticos describen la configuración guardada y los nombres reconocidos de módulos duplicados, no el consentimiento de un visitante actual ni una prueba de entrega. Verifique la tienda y red reales y la cuenta del proveedor. La ausencia de duplicados reconocidos no demuestra que no existan duplicados en el tema, GTM o terceros.",
+            "text_language": "es",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Comprobar actualizaciones",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Compruebe los metadatos de la última versión estable de GitHub. No descarga ni instala código. La versión instalada, la última versión y la hora de comprobación UTC son valores diferentes; no disponible no significa actualizado. Instale únicamente el ZIP de instalación de la versión con su SHA256.",
+            "text_language": "es",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Busque la misma pestaña y el mismo nombre de ajuste que en el formulario de configuración. Cada entrada explica su efecto, qué introducir y las opciones disponibles. Cambie los ajustes de una tienda y después use el botón Guardar de esa sección.",
+      "default": "Valor predeterminado",
+      "expected": "Qué introducir / elegir",
+      "choices": "Opciones disponibles",
+      "on": "Activado",
+      "off": "Desactivado",
+      "empty": "Vacío",
+      "action": "Acción; sin valor guardado",
+      "dynamic": "Depende de la tienda / del idioma seleccionado"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

@@ -80,5 +80,235 @@
       "title": "Szerző és támogatás",
       "text": "Az ingyenes GitHub-modulhoz nincs egyéni műszaki támogatás. Telepítés, beállítás, éles tesztelés, frissítés és hibaelhárítás fizetős Joobox PrestaShop Cloud-szolgáltatás vagy a JOO INTERNET MEDIA LTD-vel egyeztetett szolgáltatás."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Mérés",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Követés engedélyezése",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Be: a modul mérheti a támogatott látogatásokat és rendeléseket, de csak a szükséges hozzájárulás után. Ki: a modul nem hoz létre követőeseményeket. A megfelelő fiók/kulcs megadása és a hozzájárulás tesztelése után engedélyezze; a bekapcsolás nem ad hozzájárulást.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Hibakeresési / teszt mód",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Be: jelölje meg a GA4-eseményeket a DebugView számára, hogy teszteléskor ellenőrizhesse neveiket, tételeiket és értékeiket. Ki: normál mérés a modul hibakeresési jelzője nélkül. Tesztelés után kapcsolja ki; a hibakeresési mód nem külön GA4-fiók és nem kerüli meg a hozzájárulást.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4 mérési azonosító",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Adja meg az üzlet GA4 webes adatfolyamának G- kezdetű mérési azonosítóját. Ez dönti el, melyik GA4-tulajdon fogadja az eseményeket. Nem GTM-tárolóazonosító, Google Ads-azonosító vagy API-titok. Másolja a GA4-adatfolyam beállításaiból; a helyes formátum önmagában nem igazolja a megfelelő fiókot.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Hozzájárulás forrása",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatikus (natív Joobox vagy ellenőrzött Cookiebot)",
+                "meaning": "auto",
+                "text": "Először a meglévő natív JOObox API-t használja, egyébként az egyértelműen észlelt Cookiebotot. A szokásos integrált beállításhoz válassza; egyik hozzájárulás-kezelőt sem telepíti.",
+                "text_language": "hu"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-sütihozzájárulás és Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Követelje meg a JOObox sütiszalagot és annak tényleges hozzájárulási döntését. Akkor válassza, ha ez a szalag kezeli a hozzájárulást; elérhetetlen API esetén az opcionális követés blokkolva marad.",
+                "text_language": "hu"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Használja a külön telepített Cookiebotot és annak kifejezett kategóriadöntéseit. A JOObox nem jelenít meg második natív szalagot és nem veszi át a Cookiebot Google-hozzájárulási parancsait. A Cookiebotot külön konfigurálja és tesztelje.",
+                "text_language": "hu"
+              },
+              {
+                "value": "custom",
+                "label": "Egyéni CMP-adapter",
+                "meaning": "custom",
+                "text": "Más CMP-t csak szándékosan megvalósított, ellenőrzött döntéseket közzétevő adapteren keresztül használjon. Ez integrátori feladat, nem bármely sütibővítmény automatikus észlelése. Döntéseket közzétevő adapter nélkül a követés blokkolva marad.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válassza ki az üzletben ténylegesen használt hozzájárulás-kezelőt, és az együttműködő modulokban is ugyanezt a forrást. A hiányzó vagy ütköző forrás blokkolja az opcionális követést; ne válasszon más forrást pusztán a mérés kikényszerítéséhez.",
+            "text_language": "hu"
+          },
+          {
+            "name": "category_mode",
+            "label": "Termékkategóriák",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Kategóriák nélkül",
+                "meaning": "none",
+                "text": "Ne küldjön kategóriamezőket. A termék- és vásárláskövetés továbbra is működik.",
+                "text_language": "hu"
+              },
+              {
+                "value": "default",
+                "label": "Alapértelmezett kategória",
+                "meaning": "default_category",
+                "text": "Küldje el a termék fő/alapértelmezett kategóriáját az üzlet nyelvén. Egyszerű kategóriajelentéshez használja.",
+                "text_language": "hu"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Kategóriahierarchia",
+                "meaning": "hierarchy",
+                "text": "Küldje el a kategóriaútvonalat legfeljebb öt szinten, gyökér/kezdőlap nélkül. Akkor használja, ha a kategóriafa értelmes a jelentésekhez.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válassza ki, mennyi kategóriaadatot kapjon a GA4 a terméktételekkel. Ez a jelentés részletességét változtatja, nem a kategóriákat, termékelhelyezést vagy árakat. Ha nem kell kategóriajelentés, tartsa meg az alapértéket.",
+            "text_language": "hu"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Rendelések",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Rendelésazonosító",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Rendelés ID",
+                "meaning": "order_id",
+                "text": "Használja a belső numerikus rendelésazonosítót az üzletazonosítással együtt. A meglévő tranzakciós gyakorlat megőrzéséhez ajánlott.",
+                "text_language": "hu"
+              },
+              {
+                "value": "reference",
+                "label": "Rendelési hivatkozás",
+                "meaning": "reference",
+                "text": "Tartalmazza az olvasható rendelési hivatkozást a belső rendelésazonosítással együtt. Segít az adminisztráció és a jelentések egyeztetésében; nem azonosítja és nem küldi az ügyfél nevét.",
+                "text_language": "hu"
+              }
+            ],
+            "text": "Válassza ki a tranzakcióazonosítót, amellyel a GA4 megkülönbözteti a vásárlásokat. Az üzlet és a rendelés belső azonosítása továbbra is bekerül az ütközések elkerülésére. Tartsa állandóan: a módosítás ugyanazt a rendelést új vásárlásnak mutathatja; nem nevezi át a PrestaShop-rendeléseket.",
+            "text_language": "hu"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Rendelések küldése ettől az ID-től",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Adjon meg 0-t az alsó korlát hiányához vagy nem negatív belső rendelésazonosítót. Csak az újonnan megjelenített, legalább ekkora azonosítójú vásárlásmegerősítések jogosultak. Példa: 5000 kizárja a 4999-et, de engedi az 5000-et. Nem küld régi rendeléseket, nem ütemez történeti pótlást és nem engedélyez visszatérítéseket.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Speciális",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "User-ID engedélyezése",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Be: a jogosult bejelentkezett ügyfelek üzletspecifikus álneves User-ID-t kaphatnak, hogy a GA4 összekapcsolja látogatásaikat. A vendégeknek nincs User-ID-jük. Ki: nincs modul-User-ID. Analitikai és ad_user_data-hozzájárulás, valamint Google/GTM-konfiguráció szükséges; csak tudatos igény esetén engedélyezze. Nem küld nyers e-mail-címet vagy ügyfélnevet User-ID-ként.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Vásárlások speciális konverziói",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Be: egy engedélyezett vásárlás normalizált, SHA-256-tal hash-elt e-mail-címet tartalmazhat a Google bővített méréséhez, csak analitikai és ad_user_data-hozzájárulással. Ki: nincs bővített vásárlásazonosító. A hash-elés nem anonimitás. A Google/GTM-et is konfigurálni kell; önmagában a kapcsoló nem aktiválja a funkciót a Google-fiókban.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Műveletek",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Mentés",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "A Mentés az aktuális űrlapot alkalmazza a kiválasztott üzletre; egy kapcsoló vagy lista módosítása önmagában nem ment. A GA4-ben a Mérés, Rendelések és Speciális együtt mentődik; a szalag külön űrlapjai egymástól függetlenül mentődnek.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnosztika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "A diagnosztika mentett konfigurációt és felismert ismétlődő modulneveket ír le, nem egy aktuális látogató hozzájárulását vagy kézbesítési bizonyítékot. Ellenőrizze a tényleges kirakatot/hálózatot és a szolgáltató fiókját. A felismert ismétlődés hiánya nem bizonyítja, hogy a témában/GTM-ben/külső integrációban nincs ismétlődés.",
+            "text_language": "hu",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Frissítések ellenőrzése",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Ellenőrizze a legújabb stabil GitHub-kiadás metaadatait. Nem tölt le és nem telepít kódot. A telepített verzió, a legújabb verzió és az ellenőrzés UTC-időpontja külön értékek; az elérhetetlenség nem jelent naprakészséget. Csak a kiadás telepítési ZIP-jét telepítse a hozzá tartozó SHA256-tal.",
+            "text_language": "hu",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Keresse meg a konfigurációs űrlappal azonos lapot és beállításnevet. Minden bejegyzés ismerteti a hatást, a megadandó értéket és a lehetőségeket. Egy üzlet beállításait módosítsa, majd használja az adott rész Mentés gombját.",
+      "default": "Alapértelmezett érték",
+      "expected": "Mit kell megadni / kiválasztani",
+      "choices": "Elérhető lehetőségek",
+      "on": "Bekapcsolva",
+      "off": "Kikapcsolva",
+      "empty": "Üres",
+      "action": "Művelet; nincs mentett érték",
+      "dynamic": "Az áruháztól / a kiválasztott nyelvtől függ"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

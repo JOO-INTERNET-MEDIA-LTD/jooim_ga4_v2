@@ -80,5 +80,235 @@
       "title": "Autor ja tugi",
       "text": "Tasuta GitHubi moodul ei sisalda individuaalset tehnilist tuge. Paigaldus, seadistus, tootmistestid, uuendused ja tõrkeotsing on tasulised Joobox PrestaShop Cloudi teenused või kokku lepitud JOO INTERNET MEDIA LTD-ga."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Mõõtmine",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Luba jälgimine",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Sees: moodul võib mõõta toetatud külastusi ja tellimusi, kuid ainult pärast vajalikku nõusolekut. Väljas: moodul lõpetab jälgimissündmuste loomise. Lubage pärast õige konto/võtme sisestamist ja nõusoleku katsetamist; sisselülitamine ei anna iseenesest nõusolekut.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Silumis- / testrežiim",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Sees: märgistage GA4 sündmused DebugView jaoks, et katsetamisel kontrollida sündmusnimesid, kaupu ja väärtusi. Väljas: tavaline mõõtmine mooduli silumisliputa. Lülitage pärast katsetamist välja; silumisrežiim pole eraldi GA4 konto ega möödu nõusolekust.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4 mõõtmise ID",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Sisestage poe GA4 veebiandmevoo mõõtmis-ID algusega G-. See määrab sündmusi vastuvõtva GA4 atribuudi. See pole GTM-i konteineri ID, Google Adsi ID ega API saladus. Kopeerige GA4 voo seadetest; kehtiv vorming üksi ei tõesta õiget kontot.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Nõusoleku allikas",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automaatne (Joobox või kontrollitud Cookiebot)",
+                "meaning": "auto",
+                "text": "Kasutage esmalt olemasolevat JOOboxi natiivset API-t, muul juhul üheselt tuvastatud Cookiebotit. Valige see tavapärase integreeritud seadistuse jaoks; kumbagi nõusolekuhaldurit ei paigaldata.",
+                "text_language": "et"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-i küpsisenõusolek ja Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Nõudke JOOboxi küpsisebännerit ja selle tegelikku nõusolekuotsust. Valige, kui nõusolekut haldab see bänner; kui API pole saadaval, jääb valikuline jälgimine blokeerituks.",
+                "text_language": "et"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Kasutage eraldi paigaldatud Cookiebotit ja selle selgesõnalisi kategooriaotsuseid. JOObox ei kuva teist natiivset bännerit ega võta üle Cookieboti Google'i nõusolekukäske. Seadistage ja katsetage Cookiebotit eraldi.",
+                "text_language": "et"
+              },
+              {
+                "value": "custom",
+                "label": "Kohandatud CMP-adapter",
+                "meaning": "custom",
+                "text": "Kasutage muud CMP-d ainult teadlikult rakendatud adapteri kaudu, mis avaldab selle kontrollitud otsused. See on mõeldud integraatorile, mitte suvalise küpsiseplugina automaattuvastuseks. Ilma otsuseid avaldava adapterita jääb jälgimine blokeerituks.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige poe tegelikult kasutatav nõusolekuhaldur ja sama allikas koostööd tegevates moodulites. Puuduv või vastuoluline allikas hoiab valikulise jälgimise blokeerituna; ärge valige teist allikat ainult mõõtmise sundimiseks.",
+            "text_language": "et"
+          },
+          {
+            "name": "category_mode",
+            "label": "Tootekategooriad",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Kategooriateta",
+                "meaning": "none",
+                "text": "Ärge saatke kategooriavälju. Toote- ja ostujälgimine toimib endiselt.",
+                "text_language": "et"
+              },
+              {
+                "value": "default",
+                "label": "Vaikekategooria",
+                "meaning": "default_category",
+                "text": "Saatke toote põhi-/vaikekategooria poe keeles. Kasutage lihtsa kategooriaaruande jaoks.",
+                "text_language": "et"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Kategooriate hierarhia",
+                "meaning": "hierarchy",
+                "text": "Saatke kategooriatee kuni viiel tasemel, ilma juur-/avaleheta. Kasutage, kui kategooriapuu on aruandluse jaoks tähenduslik.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige, kui palju kategooriainfot GA4 saab koos tootekaubaga. See muudab aruannete detailsust, mitte poekategooriaid, tootepaigutust või hindu. Jätke vaikeväärtus, kui kategooriaaruandeid pole vaja.",
+            "text_language": "et"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Tellimused",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Tellimuse identifikaator",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Tellimuse ID",
+                "meaning": "order_id",
+                "text": "Kasutage sisemist numbrilist tellimuse ID-d koos poe identiteediga. Soovitatav olemasoleva tehingutava säilitamiseks.",
+                "text_language": "et"
+              },
+              {
+                "value": "reference",
+                "label": "Tellimuse viide",
+                "meaning": "reference",
+                "text": "Kaasake loetav tellimuse viide koos sisemise tellimuse identiteediga. Kasulik aruannete võrdlemiseks Back Office'iga; kliendi nime ei tuvastata ega saadeta.",
+                "text_language": "et"
+              }
+            ],
+            "text": "Valige tehingutunnus, millega GA4 oste eristab. Poe ja sisemise tellimuse identiteet jäävad kokkupõrgete vältimiseks kaasatuks. Hoidke valik stabiilsena: muutmine võib näidata sama tellimust uue ostuna; PrestaShopi tellimusi ei nimetata ümber.",
+            "text_language": "et"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Saada tellimused alates ID-st",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Sisestage 0 alampiiri puudumiseks või mittenegatiivne sisemine tellimuse ID. Sobivad ainult uudselt kuvatud ostukinnitused vähemalt selle ID-ga. Näide: 5000 välistab 4999, kuid lubab 5000. See ei saada vanu tellimusi, ei ajasta ajaloolist täitmist ega luba tagasimakseid.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Täpsemad",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Luba User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Sees: sobivad sisselogitud kliendid võivad saada poepõhise pseudonüümse User-ID, et GA4 saaks nende külastusi seostada. Külalistel pole User-ID-d. Väljas: mooduli User-ID puudub. Nõuab analytics- ja ad_user_data-nõusolekut ning Google'i/GTM-i seadistust; lubage ainult teadliku vajaduse korral. User-ID-na ei saadeta tooremaili ega kliendi nime.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Ostude täiustatud konversioonid",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Sees: volitatud ost võib sisaldada normaliseeritud SHA-256-räsitud e-posti Google'i täiustatud mõõtmiseks, ainult analytics- ja ad_user_data-nõusolekuga. Väljas: täiustatud ostutunnust pole. Räsimine pole anonüümsus. Google/GTM peab samuti seadistatud olema; lüliti üksi ei aktiveeri funktsiooni Google'i kontol.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Toimingud",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Salvesta",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Salvesta rakendab praeguse vormi valitud poele; pelgalt lüliti või valiku muutmine ei salvesta. GA4 puhul salvestatakse Mõõtmine, Tellimused ja Täpsemalt koos; bänneri eraldi vormid salvestatakse sõltumatult.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika kirjeldab salvestatud seadistust ja tuvastatud duplikaatmoodulite nimesid, mitte jooksva külastaja nõusolekut ega kohaletoimetamise tõendit. Kontrollige tegelikku poodi, võrku ja pakkuja kontot. Tuvastatud duplikaadi puudumine ei tõesta, et teemas, GTM-is või kolmanda osapoole integratsioonis pole duplikaati.",
+            "text_language": "et",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Uuenduste kontroll",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollige uusima stabiilse GitHubi väljalaske metaandmeid. Koodi ei laadita alla ega paigaldata. Paigaldatud versioon, uusim versioon ja UTC kontrolliaeg on erinevad väärtused; pole saadaval ei tähenda ajakohast. Paigaldage ainult väljalaske paigaldus-ZIP koos selle SHA256-ga.",
+            "text_language": "et",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Leidke sama vahekaart ja seadistuse nimi nagu seadistusvormil. Iga kirje selgitab mõju, sisestatavat väärtust ja valikuid. Muutke ühe poe seadistusi ning kasutage seejärel vastava jaotise nuppu Salvesta.",
+      "default": "Vaikeväärtus",
+      "expected": "Mida sisestada / valida",
+      "choices": "Saadaolevad valikud",
+      "on": "Sees",
+      "off": "Väljas",
+      "empty": "Tühi",
+      "action": "Toiming; väärtust ei salvestata",
+      "dynamic": "Sõltub poest / valitud keelest"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

@@ -80,5 +80,235 @@
       "title": "Autor i podrška",
       "text": "Besplatni GitHub modul nema pojedinačnu tehničku podršku. Instalacija, postavke, produkcijski testovi, ažuriranja i rješavanje problema plaćene su usluge Joobox PrestaShop Cloud ili dogovorene s JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Mjerenje",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Omogući praćenje",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Uključeno: modul može mjeriti podržane posjete i narudžbe, ali tek nakon potrebne privole. Isključeno: modul prestaje stvarati svoje događaje praćenja. Uključite nakon unosa ispravnog računa ili ključa i testiranja privole; samo uključivanje ne daje privolu.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Način otklanjanja pogrešaka / testiranja",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Uključeno: označite GA4 događaje za DebugView radi provjere naziva događaja, artikala i vrijednosti tijekom testiranja. Isključeno: normalno mjerenje bez zastavice otklanjanja pogrešaka modula. Isključite nakon testiranja; Debug način nije zaseban GA4 račun niti zaobilazi privolu.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4 ID mjerenja",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Unesite ID mjerenja web-toka podataka GA4 koji pripada trgovini, s početkom G-. Određuje koje GA4 vlasništvo prima događaje. Nije ID GTM spremnika, Google Ads ID ni API tajna. Kopirajte ga iz postavki GA4 toka; valjani format sam ne dokazuje ispravnost računa.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Izvor privole",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatski (izvorni Joobox ili provjereni Cookiebot)",
+                "meaning": "auto",
+                "text": "Prvo upotrijebite postojeći izvorni API JOOboxa, inače nedvojbeno otkriven Cookiebot. Odaberite za standardnu integriranu postavu; ne instalira nijednog upravitelja privole.",
+                "text_language": "hr"
+              },
+              {
+                "value": "joobox",
+                "label": "Privola za kolačiće prema GDPR-u i Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Zahtijevajte JOOboxov natpis za kolačiće i njegovu stvarnu odluku o privoli. Odaberite kad taj natpis upravlja privolom; ako mu API nije dostupan, neobavezno praćenje ostaje blokirano.",
+                "text_language": "hr"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Upotrebljavajte zasebno instaliran Cookiebot i njegove izričite odluke po kategorijama. JOObox ne prikazuje drugi izvorni natpis niti preuzima Cookiebotove Googleove naredbe za privolu. Cookiebot zasebno konfigurirajte i testirajte.",
+                "text_language": "hr"
+              },
+              {
+                "value": "custom",
+                "label": "Prilagođeni CMP adapter",
+                "meaning": "custom",
+                "text": "Drugi CMP upotrebljavajte samo putem namjerno implementiranog adaptera koji objavljuje njegove provjerene odluke. Ovo je za integratora, a ne automatsko otkrivanje bilo kojeg dodatka za kolačiće. Bez adaptera koji objavljuje odluke praćenje ostaje blokirano.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite upravitelja privole koji trgovina stvarno upotrebljava i isti izvor u suradnim modulima. Nedostajući ili proturječan izvor zadržava neobavezno praćenje blokiranim; ne birajte drugi izvor samo radi prisiljavanja mjerenja.",
+            "text_language": "hr"
+          },
+          {
+            "name": "category_mode",
+            "label": "Kategorije proizvoda",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Bez kategorija",
+                "meaning": "none",
+                "text": "Ne šaljite polja kategorija. Praćenje proizvoda i kupnji i dalje radi.",
+                "text_language": "hr"
+              },
+              {
+                "value": "default",
+                "label": "Zadana kategorija",
+                "meaning": "default_category",
+                "text": "Šaljite glavnu ili zadanu kategoriju proizvoda na jeziku trgovine. Za jednostavno izvješće po kategorijama.",
+                "text_language": "hr"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Hijerarhija kategorija",
+                "meaning": "hierarchy",
+                "text": "Šaljite putanju kategorije u do pet razina, bez korijena i početne kategorije. Koristite kad je stablo kategorija smisleno za izvještavanje.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite koliko informacija o kategorijama GA4 prima uz artikle proizvoda. Mijenja detaljnost izvješća, ne kategorije trgovine, položaj proizvoda ni cijene. Ostavite zadano ako izvješća po kategorijama nisu potrebna.",
+            "text_language": "hr"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Narudžbe",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Identifikator narudžbe",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "ID narudžbe",
+                "meaning": "order_id",
+                "text": "Upotrebljavajte unutarnji brojčani ID narudžbe s identitetom trgovine. Preporučeno za očuvanje postojeće konvencije transakcija.",
+                "text_language": "hr"
+              },
+              {
+                "value": "reference",
+                "label": "Referenca narudžbe",
+                "meaning": "reference",
+                "text": "Uključite čitljivu referencu narudžbe zajedno s unutarnjim identitetom. Korisno za povezivanje izvješća s administracijom; ne identificira niti šalje ime kupca.",
+                "text_language": "hr"
+              }
+            ],
+            "text": "Odaberite identifikator transakcije kojim GA4 razlikuje kupnje. Identitet trgovine i unutarnji identitet narudžbe i dalje su uključeni radi izbjegavanja kolizija. Zadržite stabilan izbor: promjena može istu narudžbu prikazati kao novu kupnju; ne preimenuje narudžbe u PrestaShopu.",
+            "text_language": "hr"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Šalji narudžbe od ID-a",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Unesite 0 za odsutnost donje granice ili nenegativan unutarnji ID narudžbe. Prihvatljive su samo novoprikazane potvrde kupnje s ID-jem barem ove vrijednosti. Primjer: 5000 isključuje 4999, ali dopušta 5000. Ne šalje stare narudžbe, ne zakazuje dopunu povijesti niti omogućuje povrate.",
+            "text_language": "hr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Napredno",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Omogući User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Uključeno: prihvatljivi prijavljeni kupci mogu dobiti pseudonimni User-ID specifičan za trgovinu kako bi GA4 povezao njihove posjete. Gosti nemaju User-ID. Isključeno: bez User-ID-ja modula. Zahtijeva privolu za analytics i ad_user_data te konfiguraciju Googlea/GTM-a; uključite samo ako namjerno trebate ovu značajku. Kao User-ID ne šalje se sirova adresa e-pošte ni ime kupca.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Poboljšane konverzije kupnji",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Uključeno: odobrena kupnja može sadržavati normaliziranu adresu e-pošte sa SHA-256 sažetkom za Googleovo poboljšano mjerenje, samo uz privolu za analytics i ad_user_data. Isključeno: bez poboljšanog identifikatora kupnje. Izrada sažetka nije anonimnost. Google/GTM također treba konfigurirati; sam prekidač ne aktivira značajku na Googleovu računu.",
+            "text_language": "hr",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacije",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Spremi",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Spremi primjenjuje trenutačni obrazac na odabranu trgovinu; sama promjena prekidača ili odabira ne sprema. U GA4 spremanje zajedno obuhvaća Mjerenje, Narudžbe i Napredno; zasebni obrasci natpisa spremaju se neovisno.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Dijagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Dijagnostika opisuje spremljenu konfiguraciju i prepoznate nazive dupliciranih modula, ne privolu trenutačnog posjetitelja ni dokaz isporuke. Provjerite stvarnu trgovinu, mrežu i račun dobavljača. Izostanak prepoznatog duplikata ne dokazuje da nema duplikata u temi, GTM-u ili trećoj strani.",
+            "text_language": "hr",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Provjera ažuriranja",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Provjerite metapodatke najnovijeg stabilnog izdanja na GitHubu. Ne preuzima niti instalira kod. Instalirana verzija, najnovija verzija i vrijeme provjere u UTC-u različite su vrijednosti; nedostupno nije isto što i ažurno. Instalirajte samo instalacijski ZIP izdanja s njegovim SHA256.",
+            "text_language": "hr",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Pronađite istu karticu i naziv postavke kao u konfiguracijskom obrascu. Svaka stavka objašnjava učinak, što unijeti i dostupne mogućnosti. Promijenite postavke za jednu trgovinu pa upotrijebite gumb Spremi u tom odjeljku.",
+      "default": "Zadana vrijednost",
+      "expected": "Što unijeti / odabrati",
+      "choices": "Dostupne mogućnosti",
+      "on": "Uključeno",
+      "off": "Isključeno",
+      "empty": "Prazno",
+      "action": "Radnja; bez spremljene vrijednosti",
+      "dynamic": "Ovisi o trgovini / odabranom jeziku"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

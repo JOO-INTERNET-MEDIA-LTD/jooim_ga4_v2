@@ -80,5 +80,235 @@
       "title": "Údar agus tacaíocht",
       "text": "Níl tacaíocht theicniúil aonair sa mhodúl GitHub saor in aisce seo. Is seirbhísí íoctha Joobox PrestaShop Cloud iad suiteáil, cumraíocht, tástáil táirgthe, nuashonruithe agus fabhtcheartú, nó aontaítear iad le JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Tomhas",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Cumasaigh rianú",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Ar siúl: féadfaidh an modúl cuairteanna agus orduithe tacaithe a thomhas, ach tar éis an toilithe riachtanaigh amháin. As: stopann an modúl ag cruthú a imeachtaí rianaithe. Cumasaigh tar éis an cuntas/eochair cheart a iontráil agus toiliú a thástáil; ní thugann cumasú féin toiliú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Mód dífhabhtaithe / tástála",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Ar siúl: marcáil imeachtaí GA4 do DebugView chun ainmneacha imeachtaí, míreanna agus luachanna a sheiceáil le linn tástála. As: gnáth-thomhas gan bhratach dífhabhtaithe an mhodúil. Múch tar éis tástála; ní cuntas GA4 ar leith é modh dífhabhtaithe agus ní sheachnaíonn sé toiliú.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "Aitheantas tomhais GA4",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Iontráil ID Tomhais shruth sonraí gréasáin GA4 an tsiopa seo, ag tosú le G-. Cinneann sé cén airí GA4 a fhaigheann imeachtaí. Ní ID coimeádáin GTM, ID Google Ads ná rún API é. Cóipeáil ó shocruithe do shrutha GA4 é; ní chruthaíonn formáid bhailí amháin go bhfuil an cuntas ceart.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Foinse toilithe",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Uathoibríoch (Joobox dúchasach nó Cookiebot fíoraithe)",
+                "meaning": "auto",
+                "text": "Úsáid API dúchasach JOObox atá ann ar dtús, nó Cookiebot a braitheadh go soiléir mura bhfuil sé ann. Roghnaigh é seo don ghnáthchumraíocht chomhtháite; ní shuiteálann sé ceachtar bainisteoir toilithe.",
+                "text_language": "ga"
+              },
+              {
+                "value": "joobox",
+                "label": "Toiliú fianán GDPR agus Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Éiligh meirge fianán JOObox agus a cinneadh toilithe iarbhír. Roghnaigh é seo nuair a bhainistíonn an mheirge sin toiliú; mura bhfuil a API ar fáil, fanann rianú roghnach blocáilte.",
+                "text_language": "ga"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Úsáid Cookiebot atá suiteáilte ar leithligh agus a chinntí sainráite catagóire. Ní thaispeánann JOObox an dara meirge dhúchasach ná ní ghlacann sé ceannas ar orduithe toilithe Google de chuid Cookiebot. Cumraigh agus tástáil Cookiebot ar leithligh.",
+                "text_language": "ga"
+              },
+              {
+                "value": "custom",
+                "label": "Cuibheoir CMP saincheaptha",
+                "meaning": "custom",
+                "text": "Úsáid CMP eile trí oiriúnóir a cuireadh i bhfeidhm d'aon ghnó agus a fhoilsíonn a chinntí fíoraithe amháin. Rogha do chomhtháthaitheoir í seo, ní braite uathoibríoch ar aon bhreiseán fianán. Gan oiriúnóir a fhoilsíonn cinntí, fanann rianú blocáilte.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh an bainisteoir toilithe a úsáideann an siopa i ndáiríre agus roghnaigh an fhoinse chéanna sna modúil chomhoibritheacha. Coinníonn foinse atá ar iarraidh nó ag teacht salach ar fhoinse eile rianú roghnach blocáilte; ná roghnaigh foinse eile chun tomhas a bhrú ar aghaidh.",
+            "text_language": "ga"
+          },
+          {
+            "name": "category_mode",
+            "label": "Catagóirí táirgí",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Gan chatagóirí",
+                "meaning": "none",
+                "text": "Ná seol aon réimse catagóire. Oibríonn rianú táirgí agus ceannachán fós.",
+                "text_language": "ga"
+              },
+              {
+                "value": "default",
+                "label": "Catagóir réamhshocraithe",
+                "meaning": "default_category",
+                "text": "Seol príomhchatagóir/réamhchatagóir an táirge i dteanga an tsiopa. Úsáid do thuairisc chatagóire shimplí.",
+                "text_language": "ga"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Ordlathas catagóirí",
+                "meaning": "hierarchy",
+                "text": "Seol conair na catagóire i suas le cúig leibhéal, gan fréamh/baile san áireamh. Úsáid nuair a bhíonn do chrann catagóire úsáideach don tuairisciú.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh cé mhéad faisnéise catagóire a fhaigheann GA4 le míreanna táirgí. Athraíonn sé seo mionsonraí tuairiscithe, ní catagóirí siopa, suíomh táirgí ná praghsanna. Fág an réamhshocrú mura dteastaíonn tuairiscí catagóire.",
+            "text_language": "ga"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Orduithe",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Aitheantóir ordaithe",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "ID ordaithe",
+                "meaning": "order_id",
+                "text": "Úsáid ID uimhriúil inmheánach an ordaithe le haitheantas an tsiopa. Molta chun an gnás idirbhirt atá ann a choinneáil.",
+                "text_language": "ga"
+              },
+              {
+                "value": "reference",
+                "label": "Tagairt ordaithe",
+                "meaning": "reference",
+                "text": "Cuir tagairt inléite an ordaithe san áireamh in éineacht le haitheantas inmheánach an ordaithe. Úsáideach chun tuairiscí a mheaitseáil leis an gcúloifig; ní aithníonn ná ní sheolann sé ainm an chustaiméara.",
+                "text_language": "ga"
+              }
+            ],
+            "text": "Roghnaigh an t-aitheantóir idirbhirt a úsáideann GA4 chun ceannacháin a idirdhealú. Fanann aitheantas an tsiopa agus aitheantas inmheánach an ordaithe san áireamh chun imbhuailtí a sheachaint. Coinnigh an rogha seasmhach: d'fhéadfadh athrú an t-ordú céanna a léiriú mar cheannach nua; ní athainmníonn sé orduithe in PrestaShop.",
+            "text_language": "ga"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Seol orduithe ón ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Iontráil 0 le haghaidh gan íosteorainn, nó ID inmheánach ordaithe nach bhfuil diúltach. Ní bhíonn incháilithe ach deimhnithe ceannacháin nua-thaispeánta a bhfuil ID acu ar a laghad chomh hard leis an luach seo. Sampla: eisiann 5000 4999 ach ceadaíonn sé 5000. Ní sheolann sé seanorduithe, ní sceidealaíonn sé aislíonadh ná ní chumasaíonn sé aisíocaíochtaí.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Ardroghanna",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Cumasaigh User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Ar siúl: féadfaidh custaiméirí incháilithe sínithe isteach User-ID bréagainmneach a bhaineann leis an siopa a fháil, ionas gur féidir le GA4 a gcuairteanna a nascadh. Níl User-ID ag aíonna. As: gan User-ID ón modúl. Teastaíonn toiliú anailísíochta agus ad_user_data agus cumraíocht Google/GTM; cumasaigh é ach amháin nuair atá gá beartaithe agat leis. Ní sheoltar ríomhphost amh ná ainm custaiméara mar User-ID.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Tiontuithe feabhsaithe do cheannacháin",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Ar siúl: féadfaidh ceannach údaraithe ríomhphost normalaithe haisithe le SHA-256 a áireamh do thomhas feabhsaithe Google, le toiliú anailísíochta agus ad_user_data amháin. As: gan aitheantóir ceannacháin feabhsaithe. Ní anaithnideacht é haisiú. Caithfear Google/GTM a chumrú freisin; ní ghníomhaíonn an lasc seo amháin an ghné sa chuntas Google.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Oibríochtaí",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Sábháil",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Cuireann Sábháil an fhoirm reatha i bhfeidhm ar an siopa roghnaithe; ní shábhálann athrú lasca nó roghnóra amháin aon rud. In GA4 sábháiltear Tomhas, Orduithe agus Ardroghanna le chéile; sábháiltear foirmeacha ar leith na meirge go neamhspleách.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnóisic",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Déanann diagnóisic cur síos ar chumraíocht shábháilte agus ar ainmneacha modúl dúblach aitheanta, ní ar thoiliú cuairteora bheo ná ar chruthúnas seachadta. Fíoraigh éadan/líonra iarbhír an tsiopa agus cuntas an tsoláthraí. Ní chruthúnas é easpa dúblaigh aitheanta nach bhfuil dúblach sa téama, in GTM ná ó thríú páirtí.",
+            "text_language": "ga",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Seiceáil nuashonruithe",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Seiceáil meiteashonraí an eisiúna chobhsaí is déanaí ar GitHub. Ní íoslódálann ná ní shuiteálann sé cód. Is luachanna éagsúla iad an leagan suiteáilte, an leagan is déanaí agus am seiceála UTC; ní chiallaíonn faisnéis nach bhfuil ar fáil go bhfuil tú cothrom le dáta. Suiteáil ZIP suiteála an eisiúna lena SHA256 amháin.",
+            "text_language": "ga",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Aimsigh an cluaisín agus ainm an tsocraithe céanna atá san fhoirm chumraíochta. Míníonn gach iontráil a héifeacht, cad atá le hiontráil agus na roghanna atá ar fáil. Athraigh socruithe do shiopa amháin agus ansin úsáid cnaipe Sábháil na rannóige sin.",
+      "default": "Réamhshocrú",
+      "expected": "Cad ba cheart a iontráil / a roghnú",
+      "choices": "Roghanna atá ar fáil",
+      "on": "Ar siúl",
+      "off": "Múchta",
+      "empty": "Folamh",
+      "action": "Gníomh; ní stóráiltear luach",
+      "dynamic": "Ag brath ar an siopa / ar an teanga roghnaithe"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

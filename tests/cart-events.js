@@ -7,9 +7,11 @@ function notification(items,extra){return Object.assign({reason:{linkAction:'add
 function env(initial,options){
  options=options||{};var handlers={},requests=[],next=snapshot(initial||[]),state={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
  var cfg={id:'G-TEST1234',shop:2,cart:next,events:[{name:'view_item',params:snapshot([item(1)])},{name:'view_cart',params:next},{name:'begin_checkout',params:next}],endpoint:'/cart'};
+ if(options.noCheckout)cfg.events=cfg.events.filter(function(e){return e.name!=='begin_checkout';});
  if(options.identity){cfg.identity={userId:true,endpoint:'/identity'};state.ad_user_data='granted';}
  var window={location:{href:'https://synthetic.invalid/product'},addEventListener:function(){},prestashop:{on:function(n,f){handlers[n]=f;}},AbortController:function(){this.signal={};this.abort=function(){this.signal.aborted=true;};}};
  if(options.native){cfg.cmpExpected=true;window.JooboxConsent={version:'2.0',settings:{mode:'basic',googleOwner:'banner'},source:{id:'joobox'},googleState:function(){return state;}};}
+ if(options.externalOptOut)window['ga-disable-G-TEST1234']=true;
  var document={readyState:'complete',referrer:'',getElementById:function(){return {textContent:JSON.stringify(cfg)};},querySelectorAll:function(){return [];},createElement:function(){return {};},head:{appendChild:function(){}},addEventListener:function(){}};
  function fetch(url,opts){requests.push(opts);if(options.defer || (options.identity&&url==='/identity'))return new Promise(function(resolve){requests[requests.length-1].resolve=resolve;});return Promise.resolve({ok:true,json:function(){return Promise.resolve(next);}});}
  new Function('window','document','navigator','sessionStorage','URL','fetch',source)(window,document,{}, {getItem:function(){return null;},setItem:function(){}},function(v){this.origin='https://synthetic.invalid';this.pathname='/product';},fetch);
@@ -41,7 +43,30 @@ async function settle(){for(var i=0;i<30;i++)await Promise.resolve();}
  var dirty=env();dirty.handlers.updateCart(notification([item(4)]));dirty.grant();await settle();check(dirty.events('add_to_cart').length===0,'Consent initialization never replays denied mutations');
  var identity=env([],{identity:true});identity.grant();await settle();identity.handlers.updateCart(notification([item(1)]));await settle();check(identity.events('add_to_cart').length===0,'Cart waits for optional identity readiness');identity.resolve(0,{user_id:'a'.repeat(64)});await settle();check(identity.events('add_to_cart').length===1,'Cart event retained while identity fetch pending');
  var interleaved=env();interleaved.grant();await settle();interleaved.handlers.updateCart(notification([item(1)]));interleaved.handlers.updatedCart();interleaved.handlers.updateCart(notification([item(2)]));await settle();check(interleaved.events('add_to_cart').map(function(c){return c.items[0].quantity;}).join(',')==='1,1'&&interleaved.events('remove_from_cart').length===0,'Interleaved dual notifications preserve rapid additions');
+ var resume=env([],{defer:true});resume.grant();await settle();
+ resume.deny();resume.grant();await settle();
+ check(resume.requests.length===2,'Regrant starts a new request even if aborted old transport never settles');
+ resume.resolve(1,snapshot([]));await settle();
+ resume.handlers.updateCart(notification([item(1)]));await settle();
+ check(resume.events('add_to_cart').length===1,'New cart events resume without resolving denied request');
+ resume.resolve(0,snapshot([item(99)]));await settle();
+ check(resume.events('add_to_cart').length===1,'Abandoned epoch cannot replay old data');
+ var checkout=env([item(2)]);checkout.grant();await settle();
+ var beforeCheckout=checkout.events('begin_checkout').length;
+ checkout.api.beginCheckout();checkout.api.beginCheckout();await settle();
+ check(checkout.events('begin_checkout').length===beforeCheckout,'Already-rendered checkout deduplicates adapter calls');
+ var adapter=env([item(2)],{noCheckout:true});
+ check(adapter.api.beginCheckout()===false&&adapter.requests.length===0,'Checkout adapter cannot request without consent');
+ adapter.grant();await settle();check(adapter.events('begin_checkout').length===0,'Cart view alone is not checkout');
+ check(adapter.api.beginCheckout()===true,'Explicit adapter confirms actual checkout entry');adapter.api.beginCheckout();await settle();
+ check(adapter.events('begin_checkout').length===1&&adapter.events('begin_checkout')[0].value===0.2&&adapter.events('begin_checkout')[0].currency==='EUR','Adapter sends current tax-exclusive item sum once');
+ adapter.deny();adapter.grant();await settle();adapter.api.beginCheckout();await settle();
+ check(adapter.events('begin_checkout').length===1,'Regrant cannot duplicate completed checkout signal');
+ var checkoutRace=env([item(1)],{noCheckout:true,defer:true});checkoutRace.grant();await settle();checkoutRace.api.beginCheckout();checkoutRace.deny();checkoutRace.resolve(1,snapshot([item(1)]));await settle();
+ check(checkoutRace.events('begin_checkout').length===0,'Withdrawal invalidates in-flight checkout response');
+ var switcher=env();check(switcher.api.diagnostics().collectionDisabled===true,'Unknown Basic disables existing Google automatic collection');switcher.grant();await settle();check(!switcher.api.diagnostics().collectionDisabled,'Explicit grant re-enables module-owned Google flag');switcher.deny();check(switcher.api.diagnostics().collectionDisabled,'Withdrawal disables Google automatic events');switcher.grant();await settle();check(!switcher.api.diagnostics().collectionDisabled,'Regrant clears module-owned disable flag');
+ var optedOut=env([],{externalOptOut:true});optedOut.grant();await settle();check(optedOut.api.diagnostics().collectionDisabled&&optedOut.events('page_view').length===0,'External opt-out is never overridden by module regrant');
  check(e.events('scroll').length===0&&e.events('user_engagement').length===0,'No duplicate manual automatic events');
  check(e.api.diagnostics().remoteAcceptance==='not-verified'&&e.api.diagnostics().cart.duplicates>=2,'Safe counters without provider acceptance claims');
  print('PASS '+checks+' asynchronous cart assertions');
-})().catch(function(error){print('FAIL '+error.stack);throw error;});
+})().catch(function(error){print('FAIL '+error.message+' '+error.stack);quit(1);});

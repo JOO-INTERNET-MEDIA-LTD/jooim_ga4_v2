@@ -80,5 +80,235 @@
       "title": "Autors un atbalsts",
       "text": "Bezmaksas GitHub modulis neietver individuālu tehnisko atbalstu. Instalēšana, konfigurācija, ražošanas testi, atjauninājumi un problēmu novēršana ir maksas Joobox PrestaShop Cloud pakalpojumi vai saskaņoti ar JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Mērīšana",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Iespējot uzskaiti",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Ieslēgts: modulis var mērīt atbalstītos apmeklējumus un pasūtījumus, bet tikai pēc nepieciešamās piekrišanas. Izslēgts: modulis pārtrauc izsekošanas notikumu veidošanu. Ieslēdziet pēc pareizā konta/atslēgas ievades un piekrišanas pārbaudes; ieslēgšana pati nepiešķir piekrišanu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Atkļūdošanas / testa režīms",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Ieslēgts: atzīmējiet GA4 notikumus DebugView, lai pārbaudēs pārbaudītu notikumu nosaukumus, preces un vērtības. Izslēgts: parasti mērījumi bez moduļa atkļūdošanas karoga. Izslēdziet pēc pārbaudēm; atkļūdošanas režīms nav atsevišķs GA4 konts un neapiet piekrišanu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4 mērījuma ID",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Ievadiet šī veikala GA4 tīmekļa datu straumes mērījuma ID ar sākumu G-. Tas nosaka, kurš GA4 īpašums saņem notikumus. Tas nav GTM konteinera ID, Google Ads ID vai API noslēpums. Kopējiet no GA4 straumes iestatījumiem; tikai derīgs formāts nepierāda pareizo kontu.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Piekrišanas avots",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automātiski (iebūvēts Joobox vai pārbaudīts Cookiebot)",
+                "meaning": "auto",
+                "text": "Vispirms izmantojiet esošo vietējo JOObox API, pretējā gadījumā nepārprotami noteiktu Cookiebot. Izvēlieties standarta integrētajai konfigurācijai; neviens piekrišanas pārvaldnieks netiek instalēts.",
+                "text_language": "lv"
+              },
+              {
+                "value": "joobox",
+                "label": "VDAR sīkdatņu piekrišana un Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Pieprasiet JOObox sīkdatņu reklāmkarogu un tā faktisko piekrišanas lēmumu. Izvēlieties, ja piekrišanu pārvalda šis reklāmkarogs; ja API nav pieejams, izvēles izsekošana paliek bloķēta.",
+                "text_language": "lv"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Izmantojiet atsevišķi instalētu Cookiebot un tā nepārprotamos kategoriju lēmumus. JOObox nerāda otru vietējo reklāmkarogu un nepārņem Cookiebot Google piekrišanas komandas. Konfigurējiet un pārbaudiet Cookiebot atsevišķi.",
+                "text_language": "lv"
+              },
+              {
+                "value": "custom",
+                "label": "Pielāgots CMP adapteris",
+                "meaning": "custom",
+                "text": "Citu CMP izmantojiet tikai ar apzināti ieviestu adapteri, kas publicē tās pārbaudītos lēmumus. Tas paredzēts integratoram, nevis jebkura sīkdatņu spraudņa automātiskai noteikšanai. Bez adaptera, kas publicē lēmumus, izsekošana paliek bloķēta.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Atlasiet šī veikala faktiski izmantoto piekrišanas pārvaldnieku un to pašu avotu sadarbības moduļos. Trūkstošs vai konfliktējošs avots saglabā izvēles izsekošanu bloķētu; neizvēlieties citu avotu tikai mērījumu piespiešanai.",
+            "text_language": "lv"
+          },
+          {
+            "name": "category_mode",
+            "label": "Produktu kategorijas",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Bez kategorijām",
+                "meaning": "none",
+                "text": "Nesūtiet kategoriju laukus. Produktu un pirkumu izsekošana joprojām darbojas.",
+                "text_language": "lv"
+              },
+              {
+                "value": "default",
+                "label": "Noklusējuma kategorija",
+                "meaning": "default_category",
+                "text": "Sūtiet produkta galveno/noklusējuma kategoriju veikala valodā. Izmantojiet vienkāršam kategoriju pārskatam.",
+                "text_language": "lv"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Kategoriju hierarhija",
+                "meaning": "hierarchy",
+                "text": "Sūtiet kategorijas ceļu līdz pieciem līmeņiem bez saknes/sākuma. Izmantojiet, ja kategoriju koks ir nozīmīgs pārskatiem.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties, cik kategoriju informācijas GA4 saņem ar produktu precēm. Tas maina pārskatu detalizāciju, nevis veikala kategorijas, produktu izvietojumu vai cenas. Saglabājiet noklusējumu, ja kategoriju pārskati nav vajadzīgi.",
+            "text_language": "lv"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Pasūtījumi",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Pasūtījuma identifikators",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Pasūtījuma ID",
+                "meaning": "order_id",
+                "text": "Izmantojiet iekšējo skaitlisko pasūtījuma ID ar veikala identitāti. Ieteicams esošās darījumu pieejas saglabāšanai.",
+                "text_language": "lv"
+              },
+              {
+                "value": "reference",
+                "label": "Pasūtījuma atsauce",
+                "meaning": "reference",
+                "text": "Iekļaujiet lasāmo pasūtījuma atsauci kopā ar iekšējo pasūtījuma identitāti. Noder pārskatu salīdzināšanai ar Back Office; klienta vārds netiek identificēts vai nosūtīts.",
+                "text_language": "lv"
+              }
+            ],
+            "text": "Izvēlieties darījuma identifikatoru, ar kuru GA4 atšķir pirkumus. Veikala un iekšējā pasūtījuma identitāte paliek iekļauta sadursmju novēršanai. Uzturiet izvēli stabilu: maiņa var likt tam pašam pasūtījumam izskatīties kā jaunam pirkumam; PrestaShop pasūtījumi netiek pārdēvēti.",
+            "text_language": "lv"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Sūtīt pasūtījumus no ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Ievadiet 0 bez apakšējās robežas vai nenegatīvu iekšējo pasūtījuma ID. Atbilst tikai no jauna attēloti pirkuma apstiprinājumi ar ID vismaz šajā vērtībā. Piemērs: 5000 izslēdz 4999, bet atļauj 5000. Tas nesūta vecus pasūtījumus, neplāno vēsturisko datu papildināšanu un neieslēdz atmaksas.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Papildu",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Iespējot User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Ieslēgts: atbilstoši pieteikušies klienti var saņemt veikalam specifisku pseidonīmu User-ID, lai GA4 sasaistītu viņu apmeklējumus. Viesiem nav User-ID. Izslēgts: nav moduļa User-ID. Prasa analytics un ad_user_data piekrišanu un Google/GTM konfigurāciju; ieslēdziet tikai apzinātai vajadzībai. Kā User-ID netiek sūtīts neapstrādāts epasts vai klienta vārds.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Uzlabotie pirkumu reklāmguvumi",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Ieslēgts: autorizēts pirkums var ietvert normalizētu, ar SHA-256 jauktu epastu Google uzlabotajai mērīšanai, tikai ar analytics un ad_user_data piekrišanu. Izslēgts: nav uzlabota pirkuma identifikatora. Jaukšana nav anonimitāte. Arī Google/GTM jākonfigurē; šis slēdzis viens neaktivizē funkciju Google kontā.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Darbības",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Saglabāt",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Saglabāt piemēro pašreizējo veidlapu atlasītajam veikalam; tikai slēdža vai izvēles maiņa nesaglabā. GA4 saglabāšana kopā aptver Mērījumus, Pasūtījumus un Papildu; reklāmkaroga atsevišķās veidlapas tiek saglabātas neatkarīgi.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika apraksta saglabāto konfigurāciju un atpazītus dublikātmoduļu nosaukumus, nevis pašreizējā apmeklētāja piekrišanu vai piegādes pierādījumu. Pārbaudiet īsto veikalu, tīklu un piegādātāja kontu. Atpazīta dublikāta trūkums nepierāda, ka motīvā, GTM vai trešās puses integrācijā nav dublikāta.",
+            "text_language": "lv",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Atjauninājumu pārbaude",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Pārbaudiet jaunākā stabilā GitHub laidiena metadatus. Kods netiek lejupielādēts vai instalēts. Instalētā versija, jaunākā versija un UTC pārbaudes laiks ir atšķirīgas vērtības; nav pieejams nenozīmē atjaunināts. Instalējiet tikai laidiena instalācijas ZIP ar tā SHA256.",
+            "text_language": "lv",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Atrodiet to pašu cilni un iestatījuma nosaukumu kā konfigurācijas veidlapā. Katrs ieraksts izskaidro ietekmi, ievadāmo vērtību un pieejamās izvēles. Mainiet viena veikala iestatījumus un pēc tam izmantojiet attiecīgās sadaļas pogu Saglabāt.",
+      "default": "Noklusējuma vērtība",
+      "expected": "Ko ievadīt / izvēlēties",
+      "choices": "Pieejamās iespējas",
+      "on": "Ieslēgts",
+      "off": "Izslēgts",
+      "empty": "Tukšs",
+      "action": "Darbība; vērtība netiek saglabāta",
+      "dynamic": "Atkarīgs no veikala / izvēlētās valodas"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

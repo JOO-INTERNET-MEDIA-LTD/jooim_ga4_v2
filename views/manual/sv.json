@@ -80,5 +80,235 @@
       "title": "Författare och support",
       "text": "Denna kostnadsfria GitHub-modul saknar individuell teknisk support. Installation, konfiguration, produktionstester, uppdateringar och felsökning är betalda Joobox PrestaShop Cloud-tjänster eller avtalas med JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Mätning",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Aktivera spårning",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "På: modulen får mäta stödda besök och beställningar, men endast efter erforderligt samtycke. Av: modulen slutar skapa spårningshändelser. Aktivera efter att rätt konto/nyckel angetts och samtycke testats; aktivering ger inte i sig samtycke.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Felsöknings- / testläge",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "På: märk GA4-händelser för DebugView så att händelsenamn, artiklar och värden kan kontrolleras under tester. Av: normal mätning utan modulens debugflagga. Stäng av efter test; debugläge är inget separat GA4-konto och kringgår inte samtycke.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "GA4-mätnings-ID",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Ange mätnings-ID för butikens GA4-webbdataström, med början G-. Det avgör vilken GA4-egendom som tar emot händelser. Detta är inget GTM-container-ID, Google Ads-ID eller API-hemlighet. Kopiera det från GA4-ströminställningarna; enbart giltigt format bevisar inte rätt konto.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Samtyckeskälla",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatiskt (inbyggd Joobox eller verifierad Cookiebot)",
+                "meaning": "auto",
+                "text": "Använd först befintligt inbyggt JOObox-API, annars en entydigt identifierad Cookiebot. Välj detta för standarduppsättningen med integrering; ingen av samtyckeshanterarna installeras.",
+                "text_language": "sv"
+              },
+              {
+                "value": "joobox",
+                "label": "GDPR-cookiesamtycke och Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Kräv JOObox-cookiebannern och dess faktiska samtyckesbeslut. Välj när den bannern hanterar samtycke; om dess API är otillgängligt förblir valfri spårning blockerad.",
+                "text_language": "sv"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Använd separat installerad Cookiebot och dess uttryckliga kategoribeslut. JOObox visar ingen andra inbyggd banner och tar inte över Cookiebots Google-samtyckeskommandon. Konfigurera och testa Cookiebot separat.",
+                "text_language": "sv"
+              },
+              {
+                "value": "custom",
+                "label": "Anpassad CMP-adapter",
+                "meaning": "custom",
+                "text": "Använd en annan CMP endast genom en avsiktligt implementerad adapter som publicerar dess verifierade beslut. Detta är avsett för en integratör, inte automatisk identifiering av valfritt cookieplugin. Utan en adapter som publicerar beslut förblir spårningen blockerad.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj den samtyckeshanterare som butiken faktiskt använder och samma källa i samverkande moduler. En saknad eller motstridig källa håller valfri spårning blockerad; välj inte en annan källa enbart för att tvinga fram mätning.",
+            "text_language": "sv"
+          },
+          {
+            "name": "category_mode",
+            "label": "Produktkategorier",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Inga kategorier",
+                "meaning": "none",
+                "text": "Skicka inga kategorifält. Produkt- och köpspårning fungerar fortfarande.",
+                "text_language": "sv"
+              },
+              {
+                "value": "default",
+                "label": "Standardkategori",
+                "meaning": "default_category",
+                "text": "Skicka produktens huvud-/standardkategori på butikens språk. Använd för enkel kategorirapportering.",
+                "text_language": "sv"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Kategorihierarki",
+                "meaning": "hierarchy",
+                "text": "Skicka kategorisökvägen i upp till fem nivåer, utan rot/hem. Använd när kategoriträdet är meningsfullt för rapportering.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj hur mycket kategoriinformation GA4 får med produktartiklar. Detta ändrar rapportdetaljer, inte butikskategorier, produktplacering eller priser. Behåll standardvärdet om kategorirapporter inte behövs.",
+            "text_language": "sv"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Beställningar",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Beställningsidentifierare",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "Beställnings-ID",
+                "meaning": "order_id",
+                "text": "Använd internt numeriskt beställnings-ID tillsammans med butiksidentitet. Rekommenderat för att behålla befintlig transaktionskonvention.",
+                "text_language": "sv"
+              },
+              {
+                "value": "reference",
+                "label": "Beställningsreferens",
+                "meaning": "reference",
+                "text": "Inkludera den läsbara beställningsreferensen tillsammans med intern beställningsidentitet. Användbart för jämförelse med Back Office; kundnamnet identifieras eller skickas inte.",
+                "text_language": "sv"
+              }
+            ],
+            "text": "Välj transaktionsidentifieraren som GA4 använder för att särskilja köp. Butiksidentitet och intern beställningsidentitet ingår fortfarande för att undvika kollisioner. Håll valet stabilt: en ändring kan få samma beställning att framstå som ett nytt köp; beställningar i PrestaShop byter inte namn.",
+            "text_language": "sv"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Skicka beställningar från ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Ange 0 för ingen nedre gräns eller ett icke-negativt internt beställnings-ID. Endast nyvisade köpbekräftelser med minst detta ID är berättigade. Exempel: 5000 utesluter 4999 men tillåter 5000. Detta skickar inte gamla beställningar, schemalägger ingen historisk återfyllnad och aktiverar inte återbetalningar.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Avancerat",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Aktivera User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "På: berättigade inloggade kunder kan få ett butiksspecifikt pseudonymt User-ID så att GA4 kan koppla deras besök. Gäster har inget User-ID. Av: inget User-ID från modulen. Kräver samtycke för analytics och ad_user_data samt Google-/GTM-konfiguration; aktivera endast när funktionen behövs avsiktligt. Ingen rå e-postadress eller kundnamn skickas som User-ID.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Förbättrade konverteringar för köp",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "På: ett auktoriserat köp får innehålla en normaliserad, SHA-256-hashad e-postadress för Googles förbättrade mätning, endast med samtycke för analytics och ad_user_data. Av: ingen förbättrad köpidentifierare. Hashning innebär inte anonymitet. Google/GTM måste också konfigureras; omkopplaren ensam aktiverar inte funktionen i Google-kontot.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Åtgärder",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Spara",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Spara tillämpar det aktuella formuläret på vald butik; enbart ändring av en omkopplare eller ett val sparar ingenting. I GA4 sparas Mätning, Beställningar och Avancerat tillsammans; bannerns separata formulär sparas oberoende.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostik",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostik beskriver sparad konfiguration och identifierade namn på dubblettmoduler, inte en aktuell besökares samtycke eller leveransbevis. Kontrollera den riktiga butiken, nätverket och leverantörskontot. Avsaknad av identifierad dubblett bevisar inte att ingen dubblett finns i tema, GTM eller tredjepartsintegration.",
+            "text_language": "sv",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Sök efter uppdateringar",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Kontrollera metadata för den senaste stabila GitHub-versionen. Ingen kod hämtas eller installeras. Installerad version, senaste version och kontrolltid i UTC är olika värden; otillgänglig betyder inte aktuell. Installera endast versionens installations-ZIP med dess SHA256.",
+            "text_language": "sv",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Hitta samma flik och inställningsnamn som i konfigurationsformuläret. Varje post förklarar effekten, vad som ska anges och tillgängliga val. Ändra inställningarna för en butik och använd sedan avsnittets Spara-knapp.",
+      "default": "Standardvärde",
+      "expected": "Vad du ska ange / välja",
+      "choices": "Tillgängliga alternativ",
+      "on": "På",
+      "off": "Av",
+      "empty": "Tomt",
+      "action": "Åtgärd; inget sparat värde",
+      "dynamic": "Beror på butiken / det valda språket"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

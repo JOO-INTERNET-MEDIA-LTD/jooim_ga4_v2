@@ -80,5 +80,235 @@
       "title": "Autor i wsparcie",
       "text": "Bezpłatny moduł GitHub nie obejmuje indywidualnej pomocy technicznej. Instalacja, konfiguracja, testy produkcyjne, aktualizacje i naprawy to płatne usługi Joobox PrestaShop Cloud lub uzgodnione z JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Pomiar",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Włącz śledzenie",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Włączone: moduł może mierzyć obsługiwane wizyty i zamówienia, ale tylko po wymaganej zgodzie. Wyłączone: moduł przestaje tworzyć zdarzenia śledzenia. Włącz po podaniu właściwego konta lub klucza i przetestowaniu zgody; samo włączenie nie udziela zgody.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Tryb debugowania / testowy",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Włączone: oznaczaj zdarzenia GA4 dla DebugView, aby podczas testów sprawdzać nazwy, pozycje i wartości. Wyłączone: zwykły pomiar bez flagi debugowania modułu. Wyłącz po testach; tryb debugowania nie jest osobnym kontem GA4 i nie omija zgody.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "Identyfikator pomiaru GA4",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Wpisz identyfikator pomiaru strumienia danych internetowych GA4 tego sklepu, zaczynający się od G-. Określa usługę GA4 odbierającą zdarzenia. To nie identyfikator kontenera GTM, Google Ads ani sekret API. Skopiuj z ustawień strumienia GA4; sam poprawny format nie dowodzi poprawności konta.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Źródło zgody",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automatycznie (natywny Joobox lub zweryfikowany Cookiebot)",
+                "meaning": "auto",
+                "text": "Najpierw użyj istniejącego natywnego API JOObox, a w przeciwnym razie jednoznacznie wykrytego Cookiebot. Wybierz dla standardowej zintegrowanej konfiguracji; nie instaluje żadnego menedżera zgód.",
+                "text_language": "pl"
+              },
+              {
+                "value": "joobox",
+                "label": "Zgoda na pliki cookie RODO i Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Wymagaj banera cookie JOObox i jego rzeczywistej decyzji o zgodzie. Wybierz, gdy ten baner zarządza zgodą; jeśli jego API jest niedostępne, opcjonalne śledzenie pozostaje zablokowane.",
+                "text_language": "pl"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Użyj osobno zainstalowanego Cookiebot i jego wyraźnych decyzji dotyczących kategorii. JOObox nie wyświetla drugiego natywnego banera ani nie przejmuje poleceń zgody Google należących do Cookiebot. Skonfiguruj i przetestuj Cookiebot osobno.",
+                "text_language": "pl"
+              },
+              {
+                "value": "custom",
+                "label": "Własny adapter CMP",
+                "meaning": "custom",
+                "text": "Używaj innej CMP tylko przez celowo wdrożony adapter publikujący zweryfikowane decyzje. To rozwiązanie dla integratora, a nie automatyczne wykrywanie dowolnej wtyczki cookie. Bez adaptera publikującego decyzje śledzenie pozostaje zablokowane.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz menedżera zgód faktycznie używanego w sklepie i to samo źródło w współpracujących modułach. Brak lub konflikt źródła blokuje opcjonalne śledzenie; nie wybieraj innego źródła tylko po to, by wymusić pomiar.",
+            "text_language": "pl"
+          },
+          {
+            "name": "category_mode",
+            "label": "Kategorie produktów",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Bez kategorii",
+                "meaning": "none",
+                "text": "Nie wysyłaj pól kategorii. Śledzenie produktów i zakupów nadal działa.",
+                "text_language": "pl"
+              },
+              {
+                "value": "default",
+                "label": "Domyślna kategoria",
+                "meaning": "default_category",
+                "text": "Wyślij główną lub domyślną kategorię produktu w języku sklepu. Użyj do prostego raportu kategorii.",
+                "text_language": "pl"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Hierarchia kategorii",
+                "meaning": "hierarchy",
+                "text": "Wyślij ścieżkę kategorii do pięciu poziomów, bez kategorii głównej i strony domowej. Użyj, gdy drzewo kategorii ma znaczenie dla raportowania.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz ilość informacji o kategoriach wysyłanych do GA4 z pozycjami produktów. Zmienia szczegółowość raportów, a nie kategorie sklepu, rozmieszczenie produktów lub ceny. Zachowaj domyślnie, jeśli raporty kategorii są zbędne.",
+            "text_language": "pl"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Zamówienia",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Identyfikator zamówienia",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "ID zamówienia",
+                "meaning": "order_id",
+                "text": "Użyj wewnętrznego numerycznego ID zamówienia z tożsamością sklepu. Zalecane dla zachowania dotychczasowej konwencji transakcji.",
+                "text_language": "pl"
+              },
+              {
+                "value": "reference",
+                "label": "Numer referencyjny zamówienia",
+                "meaning": "reference",
+                "text": "Dołącz czytelną referencję zamówienia razem z wewnętrzną tożsamością zamówienia. Pomaga dopasować raporty do zaplecza; nie identyfikuje ani nie wysyła imienia klienta.",
+                "text_language": "pl"
+              }
+            ],
+            "text": "Wybierz identyfikator transakcji, którym GA4 rozróżnia zakupy. Tożsamość sklepu i wewnętrzna tożsamość zamówienia pozostają dołączone, aby uniknąć kolizji. Zachowaj stały wybór: zmiana może pokazać to samo zamówienie jako nowy zakup; nie zmienia nazw zamówień w PrestaShop.",
+            "text_language": "pl"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Wysyłaj zamówienia od ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Wpisz 0 dla braku dolnego limitu lub nieujemne wewnętrzne ID zamówienia. Kwalifikują się tylko nowo wyświetlane potwierdzenia zakupu z ID co najmniej tej wartości. Przykład: 5000 wyklucza 4999, ale dopuszcza 5000. Nie wysyła starych zamówień, nie planuje uzupełnienia historii ani nie włącza zwrotów.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Zaawansowane",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Włącz User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Włączone: uprawnieni zalogowani klienci mogą otrzymać pseudonimowy User-ID właściwy dla sklepu, aby GA4 łączyło ich wizyty. Goście nie mają User-ID. Wyłączone: brak User-ID modułu. Wymaga zgody analytics i ad_user_data oraz konfiguracji Google/GTM; włącz tylko przy świadomej potrzebie. Nie wysyła surowego e-maila ani imienia klienta jako User-ID.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Konwersje rozszerzone zakupów",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Włączone: uprawniony zakup może zawierać znormalizowany e-mail haszowany SHA-256 dla rozszerzonego pomiaru Google, wyłącznie ze zgodą analytics i ad_user_data. Wyłączone: brak rozszerzonego identyfikatora zakupu. Haszowanie nie oznacza anonimowości. Wymagana jest też konfiguracja Google/GTM; sam przełącznik nie aktywuje funkcji na koncie Google.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operacje",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Zapisz",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Zapisz stosuje bieżący formularz do wybranego sklepu; sama zmiana przełącznika lub listy nie zapisuje danych. W GA4 zapis obejmuje razem Pomiar, Zamówienia i Zaawansowane; oddzielne formularze banera zapisuje się niezależnie.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostyka",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostyka opisuje zapisaną konfigurację i rozpoznane nazwy zduplikowanych modułów, a nie zgodę aktualnego odwiedzającego lub dowód dostarczenia. Sprawdź rzeczywistą witrynę, sieć i konto dostawcy. Brak rozpoznanego duplikatu nie dowodzi braku duplikatu w motywie, GTM lub innej integracji.",
+            "text_language": "pl",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Sprawdzanie aktualizacji",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Sprawdź metadane najnowszego stabilnego wydania GitHub. Nie pobiera ani nie instaluje kodu. Wersja zainstalowana, najnowsza wersja i czas sprawdzenia UTC to różne wartości; niedostępność nie oznacza aktualności. Instaluj wyłącznie instalacyjny plik ZIP wydania z jego SHA256.",
+            "text_language": "pl",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Znajdź tę samą kartę i nazwę ustawienia co w formularzu konfiguracji. Każdy wpis wyjaśnia działanie, wymaganą wartość i dostępne opcje. Zmień ustawienia jednego sklepu, a następnie użyj przycisku Zapisz w danej sekcji.",
+      "default": "Wartość domyślna",
+      "expected": "Co wpisać / wybrać",
+      "choices": "Dostępne opcje",
+      "on": "Włączone",
+      "off": "Wyłączone",
+      "empty": "Puste",
+      "action": "Działanie; bez zapisywanej wartości",
+      "dynamic": "Zależnie od sklepu / wybranego języka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }

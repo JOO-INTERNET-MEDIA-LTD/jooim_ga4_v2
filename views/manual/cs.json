@@ -80,5 +80,235 @@
       "title": "Autor a podpora",
       "text": "Bezplatný modul nemá individuální technickou podporu. Instalace, konfigurace, produkční testy, aktualizace a řešení problémů jsou placené služby Joobox PrestaShop Cloud nebo služby výslovně dohodnuté s JOO INTERNET MEDIA LTD."
     }
-  ]
+  ],
+  "configuration": {
+    "schema": 2,
+    "groups": [
+      {
+        "id": "measurement",
+        "title": "Měření",
+        "fields": [
+          {
+            "name": "enabled",
+            "label": "Povolit měření",
+            "type": "switch",
+            "default": false,
+            "meaning": "measure",
+            "text": "Zapnuto: modul může měřit podporované návštěvy a objednávky, ale teprve po požadovaném souhlasu. Vypnuto: modul přestane vytvářet své sledovací události. Zapněte po zadání správného účtu nebo klíče a otestování souhlasu; samotné zapnutí souhlas neuděluje.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "debug",
+            "label": "Režim ladění / testování",
+            "type": "switch",
+            "default": false,
+            "meaning": "debug",
+            "text": "Zapnuto: označujte události GA4 pro DebugView, abyste při testování mohli kontrolovat názvy událostí, položky a hodnoty. Vypnuto: běžné měření bez ladicího příznaku modulu. Po testování vypněte; režim Debug není samostatný účet GA4 a neobchází souhlas.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "measurement_id",
+            "label": "Identifikátor měření GA4",
+            "type": "text",
+            "default": "",
+            "meaning": "measurement",
+            "expected": "G-ABCD123456",
+            "text": "Zadejte ID měření webového datového streamu GA4 patřícího tomuto obchodu, začínající G-. Určuje, která služba GA4 dostává události. Není to ID kontejneru GTM, ID Google Ads ani tajný klíč API. Zkopírujte je z nastavení streamu GA4; samotný platný formát nedokazuje správný účet.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "consent_source",
+            "label": "Zdroj souhlasu",
+            "type": "select",
+            "default": "auto",
+            "meaning": "source",
+            "options": [
+              {
+                "value": "auto",
+                "label": "Automaticky (nativní Joobox nebo ověřený Cookiebot)",
+                "meaning": "auto",
+                "text": "Nejprve použijte existující nativní API JOObox, jinak jednoznačně rozpoznaný Cookiebot. Vyberte pro standardní integrované nastavení; tato možnost neinstaluje ani jednoho správce souhlasu.",
+                "text_language": "cs"
+              },
+              {
+                "value": "joobox",
+                "label": "Souhlas s cookies podle GDPR a Google Consent Mode v2",
+                "meaning": "joobox",
+                "text": "Vyžadujte cookie banner JOObox a jeho skutečné rozhodnutí o souhlasu. Vyberte, když souhlas spravuje tento banner; není-li jeho API dostupné, volitelné sledování zůstane zablokované.",
+                "text_language": "cs"
+              },
+              {
+                "value": "cookiebot",
+                "label": "Cookiebot",
+                "meaning": "cookiebot",
+                "text": "Použijte samostatně nainstalovaný Cookiebot a jeho výslovná rozhodnutí podle kategorií. JOObox nezobrazuje druhý nativní banner ani nepřebírá příkazy souhlasu Google od Cookiebotu. Cookiebot nastavte a otestujte samostatně.",
+                "text_language": "cs"
+              },
+              {
+                "value": "custom",
+                "label": "Vlastní adaptér CMP",
+                "meaning": "custom",
+                "text": "Jinou CMP použijte pouze přes záměrně implementovaný adaptér, který zveřejňuje její ověřená rozhodnutí. Je to možnost pro integrátora, nikoli automatická detekce libovolného cookie pluginu. Bez adaptéru zveřejňujícího rozhodnutí zůstane sledování zablokované.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte správce souhlasu, kterého tento obchod skutečně používá, a stejný zdroj ve spolupracujících modulech. Chybějící nebo rozporný zdroj ponechá volitelné sledování zablokované; nevybírejte jiný zdroj jen kvůli vynucení měření.",
+            "text_language": "cs"
+          },
+          {
+            "name": "category_mode",
+            "label": "Kategorie produktů",
+            "type": "select",
+            "default": "none",
+            "meaning": "categories",
+            "options": [
+              {
+                "value": "none",
+                "label": "Bez kategorií",
+                "meaning": "none",
+                "text": "Neodesílejte žádná pole kategorií. Sledování produktů a nákupů funguje dál.",
+                "text_language": "cs"
+              },
+              {
+                "value": "default",
+                "label": "Výchozí kategorie",
+                "meaning": "default_category",
+                "text": "Odesílejte hlavní neboli výchozí kategorii produktu v jazyce obchodu. Použijte pro jednoduchý report kategorií.",
+                "text_language": "cs"
+              },
+              {
+                "value": "hierarchy",
+                "label": "Hierarchie kategorií",
+                "meaning": "hierarchy",
+                "text": "Odesílejte cestu kategorie až v pěti úrovních bez kořenové a domovské kategorie. Použijte, když má strom kategorií pro reportování význam.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte množství informací o kategoriích, které GA4 dostává s produktovými položkami. Mění to podrobnost reportů, nikoli kategorie obchodu, umístění produktů nebo ceny. Ponechte výchozí hodnotu, pokud reporty kategorií nepotřebujete.",
+            "text_language": "cs"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "Objednávky",
+        "fields": [
+          {
+            "name": "order_identifier",
+            "label": "Identifikátor objednávky",
+            "type": "select",
+            "default": "id",
+            "meaning": "order_identifier",
+            "options": [
+              {
+                "value": "id",
+                "label": "ID objednávky",
+                "meaning": "order_id",
+                "text": "Použijte interní číselné ID objednávky s identitou obchodu. Doporučeno pro zachování stávající transakční konvence.",
+                "text_language": "cs"
+              },
+              {
+                "value": "reference",
+                "label": "Reference objednávky",
+                "meaning": "reference",
+                "text": "Zahrňte čitelnou referenci objednávky spolu s interní identitou. Užitečné pro párování reportů s administrací; neidentifikuje ani neodesílá jméno zákazníka.",
+                "text_language": "cs"
+              }
+            ],
+            "text": "Vyberte identifikátor transakce, kterým GA4 rozlišuje nákupy. Identita obchodu a interní identita objednávky zůstávají zahrnuté kvůli zabránění kolizím. Zachovejte stálou volbu: její změna může stejnou objednávku prezentovat jako nový nákup; nepřejmenovává objednávky v PrestaShopu.",
+            "text_language": "cs"
+          },
+          {
+            "name": "min_order_id",
+            "label": "Odesílat objednávky od ID",
+            "type": "number",
+            "default": 0,
+            "meaning": "minimum",
+            "expected": "0–2147483647",
+            "text": "Zadejte 0 pro žádnou dolní hranici nebo nezáporné interní ID objednávky. Způsobilá jsou pouze nově vykreslená potvrzení nákupu s ID alespoň této hodnoty. Příklad: 5000 vyloučí 4999, ale povolí 5000. Neodesílá staré objednávky, neplánuje zpětné doplnění ani nepovoluje refundace.",
+            "text_language": "cs",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "title": "Pokročilé",
+        "fields": [
+          {
+            "name": "user_id",
+            "label": "Povolit User-ID",
+            "type": "switch",
+            "default": false,
+            "meaning": "user_id",
+            "text": "Zapnuto: způsobilí přihlášení zákazníci mohou získat pseudonymní User-ID specifické pro obchod, aby GA4 spojovalo jejich návštěvy. Hosté nemají User-ID. Vypnuto: modul žádné User-ID nevytváří. Vyžaduje souhlas s analytics a ad_user_data a nastavení Google/GTM; zapněte pouze při záměrné potřebě této funkce. Jako User-ID se neodesílá nezpracovaný e-mail ani jméno zákazníka.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "enhanced",
+            "label": "Rozšířené konverze nákupů",
+            "type": "switch",
+            "default": false,
+            "meaning": "enhanced",
+            "text": "Zapnuto: povolený nákup může obsahovat normalizovaný e-mail hashovaný pomocí SHA-256 pro rozšířené měření Google, pouze se souhlasem analytics a ad_user_data. Vypnuto: žádný rozšířený identifikátor nákupu. Hashování není anonymita. Google/GTM musí být také nastaveno; samotný přepínač funkci v účtu Google neaktivuje.",
+            "text_language": "cs",
+            "options": []
+          }
+        ]
+      },
+      {
+        "id": "operations",
+        "title": "Operace",
+        "fields": [
+          {
+            "name": "@save",
+            "label": "Uložit",
+            "type": "action",
+            "default": null,
+            "meaning": "save",
+            "text": "Uložit použije aktuální formulář pro vybraný obchod; samotné přepnutí přepínače nebo změna výběru nic neuloží. V GA4 se společně ukládají Měření, Objednávky a Pokročilé; oddělené formuláře banneru se ukládají samostatně.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "@diagnostics",
+            "label": "Diagnostika",
+            "type": "action",
+            "default": null,
+            "meaning": "diagnostics",
+            "text": "Diagnostika popisuje uloženou konfiguraci a rozpoznané názvy duplicitních modulů, nikoli souhlas aktuálního návštěvníka nebo důkaz doručení. Ověřte skutečnou výlohu, síť a účet dodavatele. Nepřítomnost rozpoznané duplicity nedokazuje, že neexistuje duplicita v šabloně, GTM nebo u třetí strany.",
+            "text_language": "cs",
+            "options": []
+          },
+          {
+            "name": "@updates",
+            "label": "Kontrola aktualizací",
+            "type": "action",
+            "default": null,
+            "meaning": "update",
+            "text": "Zkontrolujte metadata nejnovějšího stabilního vydání na GitHubu. Kód se nestahuje ani neinstaluje. Nainstalovaná verze, nejnovější verze a čas kontroly UTC jsou různé hodnoty; nedostupné není totéž co aktuální. Instalujte pouze instalační ZIP vydání s jeho SHA256.",
+            "text_language": "cs",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "captions": {
+      "intro": "Najděte stejnou záložku a název nastavení jako v konfiguračním formuláři. Každá položka vysvětluje její účinek, co zadat a dostupné možnosti. Změňte nastavení jednoho obchodu a pak použijte tlačítko Uložit v příslušné části.",
+      "default": "Výchozí hodnota",
+      "expected": "Co zadat / zvolit",
+      "choices": "Dostupné možnosti",
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "empty": "Prázdné",
+      "action": "Akce; neukládá vlastní hodnotu",
+      "dynamic": "Podle obchodu / vybraného jazyka"
+    },
+    "missing_translations": [],
+    "source_language": "en"
+  }
 }
