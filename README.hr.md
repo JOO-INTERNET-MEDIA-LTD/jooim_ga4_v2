@@ -1,10 +1,12 @@
-# Google Analytics 4 – Ecommerce Tracking
+# Praćenje e-trgovine
+
+Mjerite događaje u trgovini i kupnje s Google Analytics 4 na temelju pristanka za analitiku.
 
 [English](README.md) · [Slovenčina](README.sk.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Polski](README.pl.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Nederlands](README.nl.md) · [Dansk](README.da.md) · [Svenska](README.sv.md) · [Norsk bokmål](README.nb.md) · [Suomi](README.fi.md) · [Українська](README.uk.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Slovenščina](README.sl.md) · [Magyar](README.hu.md) · [Română](README.ro.md) · [Ελληνικά](README.el.md) · [Eesti](README.et.md) · [Latviešu](README.lv.md) · [Lietuvių](README.lt.md) · [Íslenska](README.is.md) · [Lëtzebuergesch](README.lb.md) · [Gaeilge](README.ga.md) · [Malti](README.mt.md)
 
 `en-us` → [English](README.md) · `en-ca` → [English](README.md) · `en-ie` → [English](README.md) · `fr-fr` → [Français](README.fr.md) · `fr-be` → [Français](README.fr.md) · `fr-ca` → [Français](README.fr.md) · `fr-lu` → [Français](README.fr.md) · `de-de` → [Deutsch](README.de.md) · `de-be` → [Deutsch](README.de.md) · `de-lu` → [Deutsch](README.de.md) · `nl-nl` → [Nederlands](README.nl.md) · `nl-be` → [Nederlands](README.nl.md) · `lb-lu` → [Lëtzebuergesch](README.lb.md) · `nb-no` → [Norsk bokmål](README.nb.md) · `no` → [Norsk bokmål](README.nb.md) · `nn` → [Norsk bokmål](README.nb.md) · `nn-no` → [Norsk bokmål](README.nb.md) · `is-is` → [Íslenska](README.is.md)
 
-`jooim_ga4_v2` · `1.01.01`
+`jooim_ga4_v2` · `1.01.02`
 
 Korisnički vodič zajednički regionalnim inačicama; bez provjere izvornog govornika. Dodatni razvojni detalji nalaze se u engleskoj tehničkoj dokumentaciji.
 
@@ -90,7 +92,7 @@ Besplatni GitHub modul nema pojedinačnu tehničku podršku. Instalacija, postav
 <!-- user-guide:example -->
 ```text
 PrestaShop 8.x / 9.x
-jooim_ga4_v2 1.01.01
+jooim_ga4_v2 1.01.02
 ```
 
 ```js

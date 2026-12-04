@@ -4,7 +4,7 @@ class JooimGa4V2TranslationSources
 {
     public static function extract($translator)
     {
-        $translator->trans('Track website interactions, product activity, checkout events and purchases in Google Analytics 4 with ecommerce tracking and consent-aware integration.', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Measure store events and purchases with Google Analytics 4 based on analytics consent.', [], 'Modules.Jooimga4v2.Admin');
         $translator->trans('This free GitHub module is provided without individual technical support. Installation, configuration, production testing, updates and troubleshooting are available to customers of Joobox PrestaShop Cloud or another paid service expressly agreed with JOO INTERNET MEDIA LTD.', [], 'Modules.Jooimga4v2.Admin');
         $translator->trans('Get Joobox support', [], 'Modules.Jooimga4v2.Admin');
         $translator->trans('PrestaShop module by', [], 'Modules.Jooimga4v2.Admin');
@@ -52,7 +52,7 @@ class JooimGa4V2TranslationSources
         $translator->trans('Possible duplicate tracking', [], 'Modules.Jooimga4v2.Admin');
         $translator->trans('Public consent protocol', [], 'Modules.Jooimga4v2.Admin');
         $translator->trans('Google signal owner', [], 'Modules.Jooimga4v2.Admin');
-        $translator->trans('Google Analytics 4 – Ecommerce Tracking', [], 'Modules.Jooimga4v2.Admin');
+        $translator->trans('Ecommerce Tracking', [], 'Modules.Jooimga4v2.Admin');
         $translator->trans('Module sections', [], 'Modules.Jooimga4v2.Admin');
         $translator->trans('Appearance & Colors', [], 'Modules.Jooimga4v2.Admin');
         $translator->trans('This module has no customer-facing banner or dialog. Its footer credit follows the storefront theme. Configure consent appearance in your CMP.', [], 'Modules.Jooimga4v2.Admin');

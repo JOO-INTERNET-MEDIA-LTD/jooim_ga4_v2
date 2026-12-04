@@ -20,7 +20,7 @@ class Jooim_ga4_v2 extends Module
     {
         $this->name = 'jooim_ga4_v2';
         $this->tab = 'analytics_stats';
-        $this->version = '1.01.01';
+        $this->version = '1.01.02';
         $this->author = 'JOO INTERNET MEDIA LTD';
         $this->bootstrap = true;
         $this->need_instance = 0;
